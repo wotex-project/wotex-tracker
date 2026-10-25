@@ -2,8 +2,8 @@ family: WTR
 package: wotex_tracker
 status: target-contracts
 implementation_status: in-progress
-executed_evidence: [docs/evidence/implementation.md]
-updated: 2026-10-10
+executed_evidence: [docs/evidence/implementation.md, verification/quality-gates-20261025.json]
+updated: 2026-10-25
 
 principles:
   - headless-first
@@ -94,12 +94,17 @@ contracts:
     depends_on: [WTR.00, WTR.06, WTR.07, WTR.08, WTR.09, WTR.10, WTR.11, WTR.12, WTR.13, WTR.15, WTR.16]
   - id: WTR.15
     file: WTR.15-product-and-mobile-applications.md
-    owns: complete shared application, native mobile companion and distribution gates
+    owns: Lab-style single-device map journeys, shared application, Figma organization, native mobile companion and distribution gates
     depends_on: [WTR.00, WTR.05, WTR.06, WTR.07, WTR.08, WTR.09, WTR.10, WTR.13, WTR.14, WTR.16]
   - id: WTR.16
     file: WTR.16-metrics-and-prompted-analytics.md
     owns: operational metrics, authorized queries, prompted analytics and dynamic graphs
     depends_on: [WTR.01, WTR.05, WTR.06, WTR.07, WTR.08, WTR.10, WTR.11, WTR.12, WTR.13, WTR.15]
+
+  - id: WTR.17
+    file: WTR.17-route-recording-history-and-replay.md
+    owns: automatic recording, association epochs, bounded route history and guided playback
+    depends_on: [WTR.01, WTR.03, WTR.05, WTR.06, WTR.07, WTR.08, WTR.12, WTR.13, WTR.15]
 
 # Delivery prerequisites are acceptance edges, distinct from contract references.
 # All targets are required for complete product acceptance. Status and linked
@@ -119,7 +124,7 @@ delivery_targets:
     acceptance: pure fixture-to-TD, complete gate, clean optional-absent archive consumers
   - id: headless_service
     required_for_product: true
-    contracts: [WTR.06, WTR.07, WTR.08, WTR.13]
+    contracts: [WTR.06, WTR.07, WTR.08, WTR.13, WTR.17]
     requires: [core_library]
     implementation_status: in-progress
     development_status: complete
@@ -143,7 +148,7 @@ delivery_targets:
     acceptance: qualified TAT140 direct cellular and BLE-sensor paths plus complete smart-bike capability coverage
   - id: shared_application
     required_for_product: true
-    contracts: [WTR.07, WTR.08, WTR.15]
+    contracts: [WTR.07, WTR.08, WTR.15, WTR.17]
     requires: [headless_service, analytics]
     implementation_status: in-progress
     development_status: complete
@@ -179,7 +184,7 @@ delivery_targets:
     acceptance: physical boot, target-runtime proof, durable storage and firmware/data recovery without UI
   - id: pi5_panel
     required_for_product: true
-    contracts: [WTR.08, WTR.14, WTR.15, WTR.16]
+    contracts: [WTR.08, WTR.14, WTR.15, WTR.16, WTR.17]
     requires: [pi5_headless, shared_application, analytics]
     implementation_status: in-progress
     development_status: complete
@@ -191,7 +196,7 @@ delivery_targets:
     acceptance: physical display/touch, complete shared workflows, offline use and isolated browser failure
   - id: ios_companion
     required_for_product: true
-    contracts: [WTR.08, WTR.09, WTR.15, WTR.16]
+    contracts: [WTR.08, WTR.09, WTR.15, WTR.16, WTR.17]
     requires: [tracking_hardware, shared_application, analytics]
     implementation_status: in-progress
     development_status: complete
@@ -203,7 +208,7 @@ delivery_targets:
     acceptance: real iPhone, native secure storage/BLE/push/lifecycle, signed install and distribution evidence
   - id: integrated_product
     required_for_product: true
-    contracts: [WTR.07, WTR.09, WTR.12, WTR.14, WTR.15, WTR.16]
+    contracts: [WTR.07, WTR.09, WTR.12, WTR.14, WTR.15, WTR.16, WTR.17]
     requires: [core_library, headless_service, tracking_hardware, shared_application, analytics, pi5_headless, pi5_panel, ios_companion]
     implementation_status: in-progress
     development_status: complete

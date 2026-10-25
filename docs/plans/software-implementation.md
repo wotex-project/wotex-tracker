@@ -1,9 +1,12 @@
 # Software implementation sequence
 
-This plan orders accepted work by executable dependency. The Phase 0–2 pure software implementation is present; the public-release consumer
-gate remains unpassed. Service, rule and analytics foundations are present, and
-the first shared browser workflow is implemented. The current executed scope and unpassed
-gates are recorded in [implementation evidence](../evidence/implementation.md).
+This plan orders accepted work by executable dependency. Repository-owned core,
+service, rules, analytics, shared application and host development now have local
+acceptance recorded in the [catalogue](../specs/catalogue.yaml) and
+[implementation evidence](../evidence/implementation.md). Completed follow-ups
+cover automatic live projection, world-map caching, retained recordings,
+smooth replay and the independent container tracker. Physical/provider
+qualification and public/signed distribution remain separate unpassed axes.
 The milestones below remain target acceptance criteria; their presence does not
 claim implementation or hardware qualification. [WTR.13](../specs/WTR.13-elixir-otp-and-verification.md)
 applies from the first line of code.
@@ -20,10 +23,9 @@ missing device, SIM, carrier, public-provider credential, Apple membership or
 registry entitlement never blocks code that can be implemented locally. Record
 that external work only on the qualification or distribution axis.
 
-This is a greenfield codebase. Apply WTR.13's Zig boundary while implementing:
-replace the standalone Rust protocol consumer with Zig, emit generated C-ABI
-registration tables as Zig, and consolidate duplicated Zig mobile build logic.
-Keep typed Apple-framework lifecycle code in Objective-C/Swift and do not rewrite
+The delivered native boundary follows WTR.13: the independent protocol consumer
+and generated C-ABI registration tables use Zig, with shared mobile build-graph
+logic. Keep typed Apple-framework lifecycle code in Objective-C/Swift and do not rewrite
 Elixir/OTP orchestration, SQL or POSIX launchers merely for language uniformity.
 
 ## Dependency and repository layout
@@ -92,7 +94,8 @@ Acceptance: clean compile with warnings as errors, full configured gate,
 documentation build and inspected archive. An isolated consumer starts no Tracker
 process and imports no optional host/runtime code. Missing available upstream
 releases are reported without overriding constraints. Development paths use
-`WOTEX_PATH_DEPS=1` only under WTR.10. A fixture pipeline is not yet claimed.
+`WOTEX_PATH_DEPS=1` only under WTR.10. This foundation milestone alone does not
+establish the fixture pipeline implemented in the later phases.
 
 ## Phase 1 — observation, resolution and reference-fixture decoder
 

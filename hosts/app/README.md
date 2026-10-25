@@ -35,6 +35,13 @@ Development uses `WOTEX_PATH_DEPS=1 MIX_ENV=test mise exec -- mix check --no-ret
 Tests explicitly start dependencies and test host startup; the test runner does
 not boot an unconfigured service. Production rejects the path-dependency switch.
 
+For hardware-free live tracking, the
+container simulator (`scripts/simulator/README.md` in the repository) provides an independent
+TCP tracker peer and disposable browser/service setup. Build UI assets, then run
+`WOTEX_PATH_DEPS=1 WOTEX_TRACKER_UI=1 MIX_ENV=dev mix run --no-start scripts/tracker_simulator.exs`.
+Open the printed URL and use the printed scope/token. The stream is finite;
+the application stays open for history and replay until stopped.
+
 ## Optional cellular listener
 
 Selecting `teltonika.tat140.codec8e` or `teltonika.atc700.codec8e` in the main
@@ -423,10 +430,13 @@ WOTEX_PATH_DEPS=1 WOTEX_TRACKER_UI=1 MIX_ENV=test \
 
 The version-one document starts without geographic context. To configure an
 operator-controlled offline layer, use schema `wtr.browser.v2` and add a
-`map_pack` containing the closed `wtr.map-pack.v1` document specified by the
-repository's `docs/contracts/map-pack-v1.md`. The complete
+`map_pack` containing a closed `wtr.map-pack.v1` or `wtr.map-pack.v2` document
+under the repository's map-pack contracts. The complete
 private browser file remains subject to the existing 64 KiB limit. Invalid or
-unknown map content fails startup; the host makes no tile or map-provider request.
+unknown map content fails startup. Admitting the offline pack makes no provider
+request. The browser's separate world-cartography layer loads through closed
+host proxy paths and automatically caches viewed resources under the configured
+data directory; see the repository's `docs/contracts/map-cache.md` contract.
 
 Open `http://127.0.0.1:4040`, sign in with scope `workshop` and the private
 operator token, then choose Setup. Choose a preformed Observation JSON capture

@@ -1,7 +1,12 @@
 # Implementation evidence
 
-This log distinguishes implemented software from accepted delivery targets.
-No hardware, application, release distribution or conformance claim is made.
+This chronological log distinguishes implemented software, local acceptance,
+physical/provider qualification and distribution. Each entry establishes only
+its named scope and executed checks. Later entries supersede earlier descriptions
+of unfinished work; historical commands, counts and artifact identities remain
+dated evidence. Current delivery status is in the specification catalogue and
+the latest quality-gate refresh below. Software and simulator results alone do
+not establish physical qualification, published distribution or conformance.
 
 ## Foundation — 2026-09-15
 
@@ -6174,3 +6179,619 @@ This evidence covers only deterministic software. No regional ATC700 SKU,
 firmware, SIM, Swedish carrier, physical SMS/TCT write, live IMEI packet, modem
 ACK, sleep/wake, offline buffer, recovery or BLE behavior was exercised or
 claimed.
+
+## Lab-style Tracker workspace and Figma organization — 2026-10-24
+
+Tracker now centers on one selected device in a persistent geographic workspace.
+The copied Lab foundations live in `packages/tracker_ui`; no shared UI package
+or Lab runtime dependency was introduced. LiveView owns task routes, authority
+and service operations. One Svelte 5 island owns local map gestures, actual-report
+selection and boundary previews. Vite builds packaged assets and Phoenix Assets
+resolves the manifest. Browser, kiosk and mobile hosts serve that same artifact.
+
+The home prioritizes finding the tracker, reviewing movement, setting protection
+and investigating an alert. Map-drawn circles remain drafts until a separate
+review and confirmation. Returning to conditions retains the admitted draft.
+Success exits draft mode; a saved service rule is not a claim of hardware contact
+or a notification. Exact positions, route gaps, offline cache labels, evidence
+provenance, authorization and recoverable receipts remain available.
+
+[02 WoTEx Tracker — Application](https://www.figma.com/design/oNkOpwmsUvZUyGUrlhZdVD?node-id=1-231)
+is in the [WoTEx Figma group](https://www.figma.com/files/team/1693929646446828563/project/676734219),
+alongside Lab and Brand. Its two pages contain eleven editable journey frames
+and Tracker-owned components. Native transfer preserved eleven original shared
+component keys and fifteen shared variable keys as remote references. The file
+contains 216 component instances, zero raster-image nodes and 76 prototype links
+with valid destinations. The temporary Tracker page was removed from Lab.
+
+Executed locally: frontend typecheck (zero errors/warnings), five protocol and
+geographic tests, production build; full UI gate (216 tests, 95.1% coverage);
+full service gate (396 tests, two properties, 95.2% coverage); 48 browser-host,
+56 kiosk-host and 94 mobile tests. Mobile ran on Elixir 1.20.4 / OTP 29.1.2.
+Compiler, formatter, strict Credo, Dialyzer, docs, archive, license, language and
+dependency audit gates passed for UI and service. The server dependencies are
+now Bandit 1.13.1 / Thousand Island 1.6.0 and obsolete advisory ignores are gone.
+The patched range is recorded in the [Bandit advisory catalogue](https://hex.pm/packages/bandit/advisories).
+
+Browser review exercised desktop and 390×844 layouts, panning then selecting a
+marker, task navigation, boundary placement, radius changes, review, retained
+conditions and explicit save using disposable development evidence. A successful
+commit displayed Rule saved and the exact 125 m definition, without asserting
+that the unqualified fixture position had been evaluated.
+
+These checks do not rerun physical hardware, signed iPhone distribution, live
+providers or public artifact publication. The source plan and copy boundary are
+in the [refactor record](../plans/lab-frontend-and-figma.md).
+
+## Geographic workspace correction — 2026-10-24
+
+The abstract sample linework was replaced by attributed, generalized OpenStreetMap
+cartography for Södermalm: street hierarchy, building footprints and courtyards,
+parks, waterfronts and 44 geographic names. The offline dataset has 927 features
+and 14,401 coordinates; its separate ODbL provenance and source hash are packaged
+in `packages/tracker_ui/priv/maps/NOTICE`. Runtime rendering requests no map tiles.
+The larger dataset is loaded directly by the development host; private browser
+configuration retains its existing 64 KiB budget and does not silently admit it.
+
+The closed [version-two pack](../contracts/map-pack-v2.md) retains version-one
+compatibility and independently bounds features, paths, vertices and labels.
+The workspace uses uniformly scaled Mercator coordinates, antimeridian unwrapping
+and geodesic metre-based boundary previews. Polar evidence outside the supported
+projection receives no displaced marker. Exact panel coordinates remain intact.
+Pins and labels retain their screen size; geographic names use collision culling
+on compact screens. Light, Dark and compact attribution placement were reviewed.
+A CSS specificity correction lets an explicit workspace appearance override the
+outer system theme without changing copied WoTEx token values.
+
+The Tracker Figma file contains editable vectors and text derived from this same
+dataset. All eleven journey frames use the corrected background master. Three
+boundary frames now use equal 321.43 px axes for their 250 m previews, with shared
+semantic map ink and native radius captions. The map has 28 primitive color
+variables and 14 semantic roles with Light/Dark modes. Existing WoTEx controls
+retain their shared references; all 76 prototype destinations remain valid and
+there are no image fills.
+
+Validation: 223 UI tests at 95.1% line coverage; seven frontend protocol,
+projection and label-layout tests; zero Svelte errors or warnings; production
+asset build; 48 browser-host tests; documentation/link checks. Compiler, formatter,
+strict Credo, Dialyzer, docs, dependency audits, archive, licensing and language
+checks passed. Both disposable TAT140 and ATC700 preview hosts seeded successfully.
+Browser review exercised marker selection, boundary placement, radius changes,
+zoom and 390×844 layout. The 250 m boundary's rendered width/height ratio remained
+within 0.000001 of one at default zoom, increased zoom and compact size.
+
+This is regional example coverage, with explicit outside-coverage states. These
+checks do not qualify global maps, physical devices or application distribution.
+
+## Guided protection and boundary recovery — 2026-10-24
+
+Protection now uses one server-held draft for map placement and typed fields.
+Dragging the round map handle adjusts a circle in metre-based increments, with
+exact coordinates, radius and polygon input still available in the side panel.
+Invalid geometry clears the old overlay. Changes to evaluation settings survive
+moving the boundary. Review freezes geographic edits until Change conditions is
+chosen and shows the same geometry that confirmation sends to the service.
+
+The closed internal `wtr.workspace-map.v3` scene adds bounded circle/polygon
+geometry with explicit draft, review, saved and unknown states. Geometry comes
+from admitted form input or a verified service definition. A saved outline stays
+visible after confirmation and can be recovered from the operation URL. A lost
+reply keeps an unknown outline until receipt verification succeeds. None of
+these states asserts a current position, device contact or successful delivery.
+A boundary can frame an otherwise empty map without inventing a tracker marker.
+
+The panel moves exact geometry and advanced evaluation settings into disclosures,
+keeps its main action visible in a sticky footer and returns focus and scroll to
+the heading on step changes. Ordinary field edits keep their input focus. Task
+navigation remains available after the guided operation finishes. Operation
+recovery, existing definitions and alerts remain accessible.
+
+Figma now has twelve editable journey frames and 84 prototype links with valid
+destinations. The new interrupted-save screen is
+[Recover an interrupted save](https://www.figma.com/design/oNkOpwmsUvZUyGUrlhZdVD?node-id=17-12593).
+Its shared Compact buttons retain native remote references, including the
+Secondary variant for alternative actions. The journey page has 225 instances;
+the recovery frame has editable vectors/text, no image fills, and Inter text.
+The review coordinate was corrected to match the geographic example.
+
+Executed locally: the complete UI gate passed 228 tests at 95.1% line coverage,
+with compiler, formatter, strict Credo, Dialyzer, documentation, dependency audit,
+archive, licensing and language checks. Frontend checks passed nine protocol,
+geography, boundary and label tests with zero Svelte errors/warnings and a
+successful production build. The browser-host suite passed 48 tests.
+
+Browser review exercised typed valid/invalid radii, map-handle resizing from
+250 m to 350 m, review/edit preservation, explicit save and operation-URL reload.
+The compact 390×844 review kept its actions visible. The heading received focus
+with panel scroll zero on review; typing retained focus on the radius field.
+The final disposable 250 m definition reloaded with the same coordinates and a
+verified saved outline. Figma draft and recovery compositions were rendered and
+reviewed after their text, handle and button hierarchy updates.
+
+## Route specification and map controls — 2026-10-24
+
+Added WTR.17 and its ordered delivery plan after auditing `Import`,
+`Materialize`, `RouteHistory`, Teltonika record import and the core replay clock
+policy. The audit found that durable capture retention does not yet provide
+automatic per-Thing route recording: v1 pages materialised Thing evidence,
+multi-record position bundles can be excluded as ambiguous, and untrusted
+device fix clocks are deliberately ineligible under the existing policies.
+The new contract defines an atomic per-record archive, immutable association
+epochs, a separate v2 history boundary, explicit reported-time presentation,
+guided history, timed exact-report playback and negative acceptance cases. Its
+known-answer fixture and counts are specification expectations, not executed
+route-archive evidence. The affected service/application/host catalogue axes
+are reopened; the new archive, player and Figma history variants remain pending.
+
+Separately completed the map/control corrections: concentric tracker symbols
+are centred on their geographic coordinate; subdued cartographic roles replace
+the beige major roads; all road casings render before their interiors; route
+ink has a teal stroke, surface casing and report waypoints. No road matching or
+new route evidence was introduced. All native selects in the UI source were
+replaced with the Tracker-owned WoTEx listbox, with form-backed values, disabled
+options, keyboard navigation, typeahead, Escape/focus return and a top-layer
+popup. Protection disclosures preserve their open state across live patches.
+
+Executed locally on macOS arm64, Elixir 1.20.2 / OTP 28.5.0.5:
+
+- `WOTEX_PATH_DEPS=1 MIX_ENV=test mix check --no-retry` in `packages/tracker_ui`:
+  228 tests, 95.2% line coverage and the complete configured gate passed.
+- `pnpm run check` in `packages/tracker_ui`: zero Svelte errors/warnings,
+  11 frontend tests and a successful production build. Final artifacts:
+  `tracker-C856eD1_.css` (45.32 kB) and `tracker-FBQeYj62.js` (72.01 kB,
+  27.09 kB gzip).
+- `WOTEX_PATH_DEPS=1 WOTEX_TRACKER_UI=1 MIX_ENV=test mix test --no-start`
+  in `hosts/app`: 48 tests passed.
+- Root catalogue, delivery graph, evidence/local-link checker and
+  `git diff --check` passed.
+
+Browser review used the real disposable local service: mouse and keyboard theme
+selection committed through LiveView, the page contained zero native selects,
+and the listbox stayed within a 390×844 viewport with no horizontal overflow.
+A 250 m circle centred at the reported coordinate differed from the visible
+marker centre by 0.0066 screen pixels. Light/Dark map composition and the compact
+popup were reviewed. Screenshots were saved locally as
+`/tmp/tracker-map-controls-2026-10-24.png` and
+`/tmp/tracker-map-controls-compact-2026-10-24.png`.
+
+These checks establish the corrected controls/map and documentation integrity.
+They do not establish acceptance of the unimplemented recording archive,
+versioned history API, timed player or new Figma history states.
+
+## Recorded history and exact-report replay — 2026-10-24
+
+Completed the local WTR.17 slice after the preceding specification-only entry.
+Schema 10 indexes individual admitted cellular protocol records in the existing
+writer transaction, including missing-position records. Enrollment, replacement
+and unenrollment maintain exclusive source-association epochs. Duplicate imports
+and recovered receipts do not duplicate recording rows. Explicit association can
+restore its one selected legacy capture from saved decoder output; migration
+does not invent earlier ownership. Separate capture/index generations keep such
+restoration out of already pinned snapshots. Scope deletion includes both indexes.
+
+The compatible route endpoint now admits the closed v2 history request/result;
+daily availability, bounded event-time pages, public report anchors and encrypted
+caller/filter/snapshot-bound continuations use the service/HTTP boundary. The
+independently specified sequence exercises seven reports/five eligible points
+before the late upload, then eight/six with segment sizes `[3,1,2]`. Missing,
+future, equal-time and untrusted-clock cases retain their stated qualifications.
+Limits include 100 reports, 1,000 candidate positions and a 1 MB response. Damaged
+or oversized derived documents produce typed errors without crashing the reader.
+
+The guided UI provides UTC day/calendar navigation, chronological segment and gap
+rows, bidirectional map selection, exact report inspection, alert-day context,
+page navigation/deep links and reauthorized page export. The bounded Svelte map
+scene is v4; its pure player uses actual event-time differences at 1×/10×/60×,
+steps/scrubs exact reports, stops at discontinuities and requires explicit gap
+continuation. It cancels advancement on lifecycle/page changes. Positions are
+never interpolated and playback does not evaluate rules or dispatch Actions.
+Compact/medium layouts use a map with a bottom sheet; the condensed heading
+leaves movement rows visible and framing reserves space for the player. Expanded
+layouts keep the guided panel at the right. Controls use the copied WoTEx system.
+
+Executed local checks:
+
+- `WOTEX_PATH_DEPS=1 MIX_ENV=test mix check --no-retry` in
+  `packages/tracker_service`: 416 passed (414 tests and two properties), 95.2%
+  line coverage; all configured checks passed.
+- The same complete gate in `packages/tracker_ui`: 243 tests, 95.1% line
+  coverage; all configured checks passed.
+- `pnpm run check`: zero Svelte errors/warnings, 16 frontend tests passed and
+  production assets built. CSS `tracker-BSFVH6xo.css` SHA-256
+  `a15c24fcd3b40cfb0f16b872fa8f664808ceb0db36e3a25fab635a080bf4bec2`;
+  JavaScript `tracker-CRfSNwSW.js` SHA-256
+  `35853c2ba8274199e957b7f4cab8d3adbdc3a71fa9c02c2b26b3bbebe29ea79c`
+  (83.84 kB, 30.50 kB gzip).
+- Browser host `WOTEX_PATH_DEPS=1 WOTEX_TRACKER_UI=1 MIX_ENV=test mix test --no-start`:
+  48 passed. Nerves host used the same switches plus
+  `MIX_ARCHIVES=/tmp/tracker-nerves-archives`: 56 passed. These ran on macOS arm64,
+  Elixir 1.20.2 / OTP 28.5.0.5.
+- Mobile host `mise exec elixir@1.20.4-otp-29 erlang@29.1.2 -- env WOTEX_PATH_DEPS=1 MIX_ENV=test mix test --no-start`:
+  94 passed, including the availability projection's existing map-cache lease.
+- The independent Elixir HTTP consumer constructs synthetic Codec 8E bytes and
+  CRC without invoking a production decoder or route algorithm. It uploads,
+  enrolls and retries through HTTP, validates every exchange against OpenAPI,
+  restarts the server/store and reads the same four reports/two segments. It
+  verifies trusted-only rejection and absence of private source/observation IDs.
+
+Browser acceptance used the real disposable development host and service. Its
+synthetic 32-report fixture spans yesterday/today; today's 24 reports contain
+23 positions in three segments. Native Elixir sampling follows six attributed
+map vertices; timestamps, positions and CRC updates are explicitly synthetic,
+and fix clocks remain untrusted. No route arrays are injected into the browser.
+Review exercised 60× timing, stopping at a missing report, explicit continuation,
+map/row selection, exact report/Back, empty date selection, final-report stop and
+reload without auto-resume. Desktop 1784 px, medium 768×1024 and compact 390×844
+compositions were reviewed, including Light/Dark/Contrast. The final page had
+zero native selects, no horizontal overflow and no captured JavaScript errors.
+Screenshots: `/tmp/tracker-history-desktop-2026-10-24.png` and
+`/tmp/tracker-history-compact-2026-10-24.png`.
+
+Updated the separate [Tracker Figma file](https://www.figma.com/design/oNkOpwmsUvZUyGUrlhZdVD)
+in WoTEx. `20 History and replay` contains 14 editable states: day, selection,
+playing/paused, exact report, explicit gap, empty, trusted-clock unavailable,
+offline, revoked, calendar and compact/medium/expanded representatives. The
+final page contains 482 component instances, 110 valid prototype links, Inter
+text and zero image fills. Original WoTEx control/token references remain in
+use. Tracker-owned calendar, timeline, replay and centred marker components
+bind existing foundations; map semantics match the quieter code palette. Route
+geometry uses the development fixture's actual 8/7/8 eligible report samples
+and leaves the missing-report break open. The original movement entry frame
+`1:264` remains stable and now uses this composition. Desktop and compact
+renders were inspected; the final compact replay uses small secondary controls
+and a primary Play action. Local Figma renders are
+`/tmp/tracker-history-figma-desktop.png` and
+`/tmp/tracker-history-figma-compact.png`.
+
+Catalogue development/local-acceptance axes are reconciled to this executed
+source slice. Physical tracker/carrier, Pi touch/display, real iPhone lifecycle,
+signed distribution and geographic coverage beyond the bundled regional pack
+remain separate work. Selective capture-expiry and whole-history exports are
+not supplied by this revision. These checks do not establish those claims.
+
+## Live projection, automatic world maps and retained history — 2026-10-25
+
+Completed the three follow-up development slices. Configured cellular uploads
+advance the actively associated, provisioned Thing's current state, battery and
+receiver last-seen time in the same writer transaction as archive admission,
+protection evaluation, alerts and notifications. A stable binding observation
+keeps provisioning separate from the latest report. Older receiver observations
+remain in history without regressing current state; a final record without a
+fix clears current position rather than borrowing an earlier one. Ingest-only
+authority cannot enroll, choose another Thing or edit protection definitions.
+Device time remains untrusted where declared by the decoder, so position rules
+retain their existing clock requirements. The workspace polls its scoped event
+cursor before refreshing current summaries and preserves drafts/replay state.
+
+MapLibre supplies attributed world cartography behind the existing SVG product
+geometry. Closed, session-authorized host proxy paths fetch OpenFreeMap assets
+with verified TLS. The provider sees requested tile areas and host IP, never
+service credentials or tracker records. Each presentation host automatically
+persists viewed tiles/glyphs under its data directory with a default 250 MB
+quota, 10,000-resource cap, atomic writes, restart recovery and oldest eviction.
+Maps exposes quota and cache clearing; no manual region download or browser
+storage is required. Cached coverage is opportunistic, and unavailable areas
+are disclosed. The bundled Södermalm fallback remains. Compact and medium map
+surfaces now share the same dimensions, correcting background/overlay drift
+when the history bottom sheet appears. WoTEx tokens also control world-map
+colors and the copied secondary controls.
+
+Administrator APIs and the guided history panel support 1–3650 receiver days of
+retention (or until deleted), bounded selective deletion with explicit review,
+and complete-window JSON export. Removal scrubs route-history position copies,
+retains position-free exclusion markers and invalidates old cursors; retained
+operational evidence cannot reconstruct removed routes through v1 history.
+One reserved private revision row per Thing bounds privacy metadata and permits
+expiry under a full store; capacity failures roll back the entire mutation.
+Complete export reauthorizes every page, pins one generation, preserves gaps
+across pages and returns no cursor. It fails explicitly beyond 2,000 reports or
+3 MB instead of claiming a partial route is complete. Native sharing admits
+that full-route file without widening raw-evidence sharing limits. Successful
+or unknown history mutations invalidate that mobile account's cached map
+projections; cache-purge failure fails closed for that account.
+
+Executed on macOS arm64:
+
+- Service `WOTEX_PATH_DEPS=1 MIX_ENV=test mix check --no-retry`: 428 passed
+  (426 tests and two properties), 95.1% line coverage; all configured gates
+  passed, including OpenAPI and the independent HTTP history-management
+  consumer. It exercises retention/deletion authority, rollback, idempotency,
+  cursor expiry, legacy removal guards and complete/oversized exports.
+- UI same complete gate: 252 tests, 95.1% coverage; all configured checks
+  passed. New cases cover live home-map advancement with replay preservation,
+  operation recovery, full export, persistent map cache and closed proxy paths.
+- `pnpm run check`: zero Svelte errors/warnings, 18 frontend tests passed and
+  production build succeeded. Final CSS `tracker-Ch5XRLS6.css` SHA-256
+  `a34dc10b05ddef5610e57b1fe0bd71d53a3d9c70245157b4ec62c2cc88be70ee`;
+  entry `tracker-DNvGtIN0.js` SHA-256
+  `02cec5b777260185e33d7eadf07b7c0b4ebcb753f4f38e63bb659eb51effd1b0`
+  (116.51 kB, 36.85 kB gzip). MapLibre is lazy-loaded as a separate 1,045.95 kB
+  chunk (284.59 kB gzip) with a separately served 518.42 kB worker; Vite retains
+  its large-vendor-chunk warning.
+- Browser host `WOTEX_PATH_DEPS=1 WOTEX_TRACKER_UI=1 MIX_ENV=test mix test --no-start`:
+  48 passed. Nerves same command with
+  `MIX_ARCHIVES=/tmp/tracker-nerves-archives`: 56 passed. Service, UI and these
+  host checks used Elixir 1.20.2 / OTP 28.5.0.5.
+- Mobile `mise exec elixir@1.20.4-otp-29 erlang@29.1.2 -- env WOTEX_PATH_DEPS=1 MIX_ENV=test mix check --no-retry`:
+  96 passed, 95.1% coverage, complete configured gate passed, including native
+  compile/format/driver-table/tests and the integrated-product scenario.
+- Logs are `/tmp/tracker-live-history-service-gate.log`,
+  `/tmp/tracker-live-history-ui-gate.log`, `/tmp/tracker-live-maps-frontend.log`,
+  `/tmp/tracker-live-mobile-gate.log`, `/tmp/tracker-live-app-tests.log` and
+  `/tmp/tracker-live-nerves-tests.log`.
+
+Browser acceptance used real disposable service uploads, not injected map state.
+A synthetic Berlin upload advanced the home report and displayed Berlin streets
+outside the regional pack; a later synthetic Stockholm upload restored the
+fixture. The final preview verified custom retention controls, deletion review
+without performing the irreversible deletion, automatic map storage (1.8 MB
+cached), and desktop/900×900/390×844 compositions. SVG and world canvas shared
+405 px height in the compact view and 432 px at medium width, with no horizontal
+overflow. The complete-day control downloaded `wotex-recorded-route.json`:
+35,483 bytes, 24 reports, three segments, `complete_for_window`,
+`complete_window` and no continuation cursor. The browser automation's download
+event timed out, but the actual downloaded file was independently read and
+validated. Final screenshots include
+`/tmp/tracker-live-history-final-2026-10-25.png`,
+`/tmp/tracker-live-history-compact-final-2026-10-25.png`,
+`/tmp/tracker-live-history-settings-compact-final-2026-10-25.png` and
+`/tmp/tracker-live-map-storage-final-2026-10-25.png`.
+
+The separate Tracker Figma file in WoTEx now has 17 editable history states.
+Added automatic map storage (`54:30802`), retained-history settings (`54:32089`)
+and deletion review (`54:33376`) using copied WoTEx component/token references,
+Inter text and editable map geometry. The page has no overlapping top-level
+frames and 135 valid prototype links with zero invalid links. Final renders are
+`/tmp/tracker-figma-map-storage-2026-10-25.png`,
+`/tmp/tracker-figma-history-settings-2026-10-25.png` and
+`/tmp/tracker-figma-history-delete-2026-10-25.png`; node provenance is recorded in
+`/tmp/tracker-live-figma-final-2026-10-25.json`. No shared UI package was extracted.
+
+Catalogue development/local-acceptance statuses describe this executed source
+slice. Deletion does not purge retained operational evidence, backups, already
+exported files or disconnected copies on another device. World-map offline
+availability covers only cached resources. Physical tracker/carrier behavior,
+Pi WebGL/touch/storage pressure, iPhone lifecycle and signed distribution still
+require their separate qualification evidence.
+
+## Container tracker simulator — 2026-10-25
+
+Added a hardware-free wire acceptance and interactive development lane. The
+independent Elixir peer in `scripts/simulator/peer.exs` runs in a disposable
+Docker container and constructs IMEI login, Codec 8 Extended records and CRC
+without loading any Tracker module or production fixture. It receives no
+service credentials and has no database access or host mounts. The real TCP
+listener/decoder/writer/projection/rule evaluator admits the packets. Host-side
+bootstrap and acceptance inspect only public HTTP responses after explicit
+service configuration. The device credential is ingest-only; owner authority
+enrolls, materialises and installs the battery policy through HTTP.
+
+The known scenario has ten records, nine positions and two segments. Assertions
+cover fragmented TCP login/frame delivery, multi-record movement, final no-fix
+current position, low and recovered battery, a low-battery alert, missing GNSS,
+a reporting break, reconnects, exact retransmission idempotency, invalid CRC,
+unknown IMEI and a partial frame. The two-report page has a continuation, while
+complete export contains all ten reports and no cursor. Nine device clocks stay
+untrusted and the missing fix stays unknown; a trusted-clock query returns no
+positions and nine rejections. Stopping and reopening the real service/store
+retains current state and the exact export; retransmission after restart changes
+neither generation nor report count. A separate test closes the owning Docker
+client's stdin and verifies automatic container removal. Explicit cleanup also
+removes the scenario's container and private scratch store.
+
+The peer image uses the same multi-platform digest-pinned Hex runtime as the
+existing release builder. It runs as UID/GID 65532 with a read-only root,
+16 MB temporary filesystem, no capabilities, no-new-privileges, 64-process,
+256 MB memory and one-CPU limits. The image index supplies Linux arm64 and amd64.
+Only the synthetic TCP listener uses the Docker bridge address on Linux; HTTP
+and browser bind loopback. Remote/rootless engine variants are outside this
+local harness's supported configuration.
+
+Executed locally on macOS arm64 with Docker 29.8.2 / OrbStack and host
+Elixir 1.20.2 / OTP 28.5.0.5:
+
+- In `packages/tracker_service`,
+  `WOTEX_PATH_DEPS=1 MIX_ENV=test mix test test/container_simulator_test.exs --include container`:
+  two tests passed, including the wire scenario and disconnect cleanup.
+  Output: `CONTAINER_SIMULATOR_PASS reports=10 points=9 segments=2 restart=true duplicate=true protection=true`.
+- Same package `WOTEX_PATH_DEPS=1 MIX_ENV=test mix check --no-retry`: 428 passed
+  (426 tests, two properties), two explicitly excluded container tests, 95.1%
+  coverage. All configured checks passed; strict boundary Credo now includes the
+  simulator scripts. Docker is not silently substituted in the requested suite:
+  an unavailable engine fails that run. The service CI profile explicitly runs
+  the container tests after the ordinary gate. Linux CI execution is configured,
+  not claimed as locally executed Linux acceptance.
+- Browser host `WOTEX_PATH_DEPS=1 WOTEX_TRACKER_UI=1 MIX_ENV=test mix test --no-start`:
+  48 passed. Strict Credo for the new demo entry point passed.
+- Catalogue/documentation links and `git diff --check` passed.
+- Logs: `/tmp/tracker-container-simulator.log`,
+  `/tmp/tracker-container-service-gate.log`,
+  `/tmp/tracker-container-host-tests.log`,
+  `/tmp/tracker-container-demo-credo.log` and `/tmp/tracker-container-demo.log`.
+- [Executed machine-readable receipt](../../verification/tracker-container-simulator.json):
+  image `wotex-tracker-simulator:29479e00563a4544`, image ID
+  `sha256:22b337fe4cda1f39f213c6cb4754803fbe98f1208b42e6dba64fc28474200e80`.
+
+The [live demo command](../../scripts/simulator/README.md) starts the real browser
+application and emits a finite synthetic route through that same container.
+The reviewed run used 120 live reports with a 2000 ms inter-report delay; Docker
+exec/ACK overhead adds to this delay. The home map's last report advanced from
+02:42:46 to 02:43:45 UTC without pressing Refresh. Its history snapshot contained
+53 reports and two segments when opened. At 60× replay it stopped at position
+4/52 with the explicit missing-position/32-minute gap and Continue action,
+while later live uploads continued independently. Captured browser error/warning
+logs were empty. Screenshot:
+`/tmp/tracker-container-simulator-replay-2026-10-25.png`.
+
+Simulator source and tooling are not production package dependencies or release
+entry points. These results permit continued feature and journey development
+without physical trackers. They establish no radio/carrier, BLE, energy,
+physical Pi, iPhone OS or Apple-provider qualification claims.
+
+## Smooth replay and marker pulse — 2026-10-25
+
+Updated replay presentation following the requested continuous movement. The
+monotonic report clock still selects actual reports; a separate visual position
+interpolates projected coordinates between the adjacent eligible reports of
+one segment. The UTC marker clock and scrubber move continuously. Pause freezes
+the current visual fraction, and resuming or changing speed preserves it. Exact
+stepping/scrubbing and report inspection remain available. No animation crosses
+a missing-position break, source/segment change or page boundary. Estimated
+positions are labelled in the player and remain transient: they are never
+recordings, exported positions or inputs to protection rules.
+
+Corrected the camera competition behind the reported flicker. Route fitting
+now depends on stable page identity and viewport dimensions rather than each
+replacement review object from the server. Follow uses the same visual position
+on every animation frame. Repeated identical basemap cameras do not issue a new
+jump, and an individual map-resource error preserves the loaded world canvas
+instead of flashing back to the bundled renderer. During dense replay, report
+notifications are limited to one per 250 ms, with immediate final/pause/explicit
+selection delivery. Marker halos breathe over 3.6 seconds without moving the
+marker centre. Reduced motion disables interpolation and the breathing halo;
+disconnect pauses motion. The updated specification supersedes the earlier
+exact-step-only presentation requirement.
+
+Executed local verification:
+
+- `pnpm run check` in `packages/tracker_ui`: zero Svelte errors/warnings,
+  21 frontend tests passed and production assets built. New deterministic cases
+  cover fractional motion with exact report selection, pause/resume/speed
+  continuity, equal timestamps, gaps, ending, empty data and reduced motion.
+- `WOTEX_PATH_DEPS=1 MIX_ENV=test mix check --no-retry` in that package:
+  252 tests, 95.1% coverage and every configured check passed.
+- CSS `tracker-jJx_w6O8.css` SHA-256
+  `58e79884f0e3ec5d806d73a5b6b5b391e09d8cdbe6eb904d48ed725bcdf36219`;
+  entry `tracker-Cj4QfTqJ.js` SHA-256
+  `5156c1ca4ba05d7bd16918bb015ce456f84b095413b9254f50a7773c181362d7`
+  (118.08 kB, 37.38 kB gzip). The existing lazy MapLibre chunk/worker remain
+  separate and retain the vendor-size warning.
+- Logs: `/tmp/tracker-smooth-replay-frontend.log` and
+  `/tmp/tracker-smooth-replay-ui-gate.log`. Documentation/link and diff checks
+  passed.
+
+Browser review used the real container-generated route in the running service.
+Read-only frame sampling measured 120 distinct marker positions in 120 frames
+over 1,983.6 ms at 10× with Follow off; maximum per-frame movement was 0.341 px.
+The canvas was never replaced or hidden, and halo opacity varied from 0.05 to
+0.167 over the sample. Follow at 10× remained steady across two server selections
+in 482 frames/8,017 ms, with less than 0.0002 px marker drift. Dense 60× replay
+then reached the final report in 542 frames/9,018.4 ms with 19 server selections,
+no canvas replacement/hidden frame and less than 0.0003 px marker drift. Pausing
+held one position for 90 frames; the computed halo period was 3.6 seconds.
+Temporary reduced-motion emulation showed no interpolation and no pulse
+animation, and the emulation was removed afterward. At 390×844, both map
+surfaces had the same 390×405.117 px dimensions with no horizontal overflow.
+Screenshots and frame metrics are saved under
+`/tmp/tracker-smooth-replay-compact-2026-10-25.png`,
+`/tmp/tracker-smooth-replay-desktop-2026-10-25.png` and
+`/tmp/tracker-smooth-replay-browser-2026-10-25.json`.
+
+## Date-control alignment and theme corrections — 2026-10-25
+
+Removed the inherited details margin from the history calendar and gave its
+summary and both day arrows the same 30 px height. The popup aligns with the
+date trigger. Replaced remaining white surface backgrounds in the legacy task
+stylesheet with the copied semantic surface token, including dashboard empty
+states. The Tracker menu chevron uses the existing icon as a currentColor mask,
+so it follows Light/Dark/Contrast/System foregrounds without changing the logo.
+The outer interactive map suppresses its focus outline, tap highlight and text
+selection; descendant report/control focus styles remain intact.
+
+`pnpm run check` passed: zero Svelte errors/warnings, 21 tests and a successful
+asset build. Browser geometry confirmed identical 30 px control heights, tops
+and centres on desktop and 390×844, with no horizontal overflow. Theme review
+confirmed a dark empty-state background of `rgb(35, 41, 54)` with foreground
+`rgb(214, 219, 227)`, and a white surface/dark foreground in Light and Contrast.
+The menu arrow matches the computed foreground in every checked theme; System
+was restored. Clicking and dragging the map left it focused with outline style
+`none`, tap highlight `rgba(0, 0, 0, 0)` and no selected text. The calendar still
+opens and closes normally. Screenshot evidence:
+`/tmp/tracker-controls-date-alignment-2026-10-25.png` and
+`/tmp/tracker-controls-theme-dashboard-2026-10-25.png`.
+Frontend log: `/tmp/tracker-controls-theme-frontend.log`. Documentation and diff
+checks passed. These are presentation-only changes with no service/API changes.
+
+## Documentation reconciliation and full quality matrix — 2026-10-25
+
+Reconciled the current README, contribution commands, specification index,
+catalogue, application and route contracts, map-pack/cache descriptions, position
+guide, software/journey plans, source provenance, host READMEs and hardware
+ledger. Completed live projection, automatic world-map caching, retained route
+management, smooth visual replay and the container tracker are described as
+delivered software. Figma inventories distinguish twelve Guided journey states
+from the seventeen last-verified History states. Earlier baseline reviews,
+command counts and artifact receipts remain explicitly historical.
+
+All nine configured CI runtime/profile combinations passed locally on macOS
+27.0.1 arm64, alongside the frontend and explicit Docker scenario. The
+[machine-readable receipt](../../verification/quality-gates-20261025.json)
+records exact runtime selectors, commands, environment, exit codes, log hashes,
+lock identities, source identity and built assets. This is local execution of
+the workflow's commands, not a new remote GitHub Actions result.
+
+| Profile | Fresh executed result | Coverage |
+| --- | --- | --- |
+| Core, Elixir 1.18.4 / OTP 27.3.4.15 | 228 tests, 19 properties and one doctest passed | 95.1% |
+| Core, Elixir 1.20.4 / OTP 29.1.2 | 248 passed: the same tests, properties and doctest | 95.1% |
+| Service, floor runtime | 426 tests and two properties passed; two Docker tests explicitly excluded here | 95.1% |
+| UI, floor runtime | 252 tests passed | 95.1% |
+| App headless, floor runtime | 33 tests passed; CLI and Zig checks passed | 96.0% |
+| App UI, floor runtime | 48 tests passed; CLI and Zig checks passed | 96.1% |
+| Nerves headless, host target/floor runtime | 52 tests passed | Not coverage-gated |
+| Nerves UI, host target/floor runtime | 56 tests passed | Not coverage-gated |
+| Mobile, current runtime | 96 passed; native driver table, Zig consumer and integrated-product simulator passed | 95.1% |
+| Frontend, Node 24.13.0 / pnpm 12.14.0 | Frozen install, zero Svelte errors/warnings, 21 tests and production build passed | Not coverage-gated |
+| Explicit service container scenario, floor runtime | Two tests passed; real TCP/HTTP, restart, duplicates, live state and protection verified | Separate acceptance lane |
+
+Each Mix CI profile checked locked dependencies first. All configured `mix check
+--no-retry` tools passed, including strict compilation, formatting, coverage,
+Credo, Dialyzer, ExDoc, dependency/advisory audits, language policy and licenses;
+package archives, OpenAPI, CLI and native checks passed where configured. Both
+Nerves host profiles additionally passed strict Credo, Dialyzer, ExDoc, both
+dependency audits, unused-lock, language and license checks. Both QEMU target
+profiles passed dependency resolution and `--check-locked`; no new firmware
+build or QEMU boot is claimed.
+
+The fresh gates exposed and resolved these issues:
+
+- CI still selected the older WoTEx cohort although component locks expected
+  the current source's `doc_shell` 1.0.0. Both checkout pins, their regression
+  expectation and the root/Nerves headless/QEMU development locks now agree with
+  the clean remote WoTEx revision `ff614cff77b88f56d3b48b22b052042baa7ce7d9`.
+  Normal Nerves headless/QEMU resolution also selected `plug_crypto` 2.2.1.
+- The release asset probe had an invalid regex delimiter. It now matches the
+  hashed Vite assets correctly; it and the independent HTTP consumer compile
+  without diagnostics. Strict Credo also passed for the release probe and live
+  simulator entry point.
+- Root simulator/HTTP scripts, service history management and UI map geometry
+  had formatting drift. Formatting now agrees with the declared toolchains.
+  Repository-only links were corrected so standalone ExDoc builds pass.
+- The Runtime receiver-death test polled private readiness for only one second
+  and failed intermittently under full-suite coverage load. It now waits for
+  the actual public snapshot and cleans up its receiver on test exit. The
+  three-test suite passed `--repeat-until-failure 25` at seed `381173`; the full
+  service coverage suite passed that previously failing seed, then the complete
+  service gate passed again with a fresh seed. No production behavior, coverage
+  threshold or assertion was disabled.
+
+The frontend rebuild left all 26 static-file hashes unchanged. Entry
+`tracker-BOaBHMCF.js` is 118,088 bytes with SHA-256
+`5156c1ca4ba05d7bd16918bb015ce456f84b095413b9254f50a7773c181362d7`;
+`tracker-CV09nWm2.css` is 131,650 bytes with SHA-256
+`ce633560705089d0181dc828ee6bd94611b79b9bb7746f3d33d5fcb52aafe683`.
+Vite retains its informational runtime-icon resolution and large lazy MapLibre
+vendor-chunk notices; the build and configured frontend checks pass.
+
+The current receipt supersedes older local gate counts for this working tree.
+It does not refresh earlier browser/Figma reviews, release/iOS/firmware builds,
+QEMU boots, physical tracker/radio/carrier/Pi/iPhone qualification, public-provider
+acceptance, signing or distribution evidence. Those retain their independently
+tracked status and require their own execution.
+
+Commit preparation additionally checked all newly tracked frontend files. Removed
+one trailing source-file blank line and scoped Git's end-of-line whitespace rule
+for generated bundles and verbatim upstream license text. The fresh frozen
+frontend install, type check, all 21 tests and build passed; all 26 static-file
+hashes remained identical. The quality receipt records this follow-up and its
+source identity separately from the earlier complete matrix run.

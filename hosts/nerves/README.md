@@ -340,10 +340,14 @@ panel.
 
 Provisioning emits version two without map context. An operator can instead use
 schema `wtr.browser.v3` with the same `device_session` and one embedded
-`map_pack` following the closed `wtr.map-pack.v1` contract in the repository's
-`docs/contracts/map-pack-v1.md`. The complete
+`map_pack` following the closed `wtr.map-pack.v1` or `wtr.map-pack.v2` contract in
+the repository's map-pack documentation. The complete
 private browser file remains capped at 64 KiB. The pack is admitted before the
-kiosk endpoint starts and never triggers a tile or map-provider request.
+kiosk endpoint starts and loading it never triggers a tile or map-provider request.
+The shared world-map layer separately streams through the fixed host proxy and
+caches viewed resources automatically in the private persistent `map-cache`
+directory. Quota and clearing follow the
+repository's `docs/contracts/map-cache.md` contract.
 
 The host test executes the HTTP exchange, authenticated setup render, replay
 denial and controlled presentation restart while retaining the store. The QEMU

@@ -1,13 +1,13 @@
 # WoTEx Tracker mobile host
 
-This independent host will compose the shared LiveView UI, its versioned remote
+This independent host composes the shared LiveView UI, its versioned remote
 service client and narrow iOS integrations inside a Mob WebView. Its native
 development cohort is Elixir 1.20.4, OTP 29.1.2, Mob 0.9.18, MobDev 0.7.25
 and stable Zig 0.17.0. Mob's downloaded iOS runtime is a separate target artifact;
 host compilation alone does not qualify that runtime. The root library and
 other hosts retain their independent compatibility floors.
 
-The first executable seam is the bounded offline projection cache. It stores no
+The bounded offline projection cache stores no
 bearer credential, access proof, raw evidence, mutation or physical Action. A
 cache binding includes the canonical HTTPS origin, principal, scope, credential
 ID and a secure-storage installation ID. Switching any binding field purges the
@@ -20,11 +20,14 @@ to lose: an absent or OS-purged cache is an explicit first-use state. The host
 must reconstruct the binding from platform secure storage after process start;
 ordinary files, preferences and browser storage are not credential stores.
 
-The optional `:map_pack` startup value is a decoded `wtr.map-pack.v1` document,
-specified by the repository's `docs/contracts/map-pack-v1.md`. Startup admits
-its closed coverage, attribution and bounded line work before passing it to the
-loopback endpoint. It is packaged/operator content, not an account cache entry;
-it carries no service credential or retained route and causes no network fetch.
+The optional `:map_pack` startup value accepts a decoded `wtr.map-pack.v1` or
+`wtr.map-pack.v2` document under the repository's map-pack contracts. Startup
+admits its closed coverage, attribution and bounded geometry before passing it
+to the loopback endpoint. The pack carries no service credential or retained
+route, and loading it makes no network request. Separately, world cartography
+streams through the host's fixed proxy and caches automatically in persistent
+app storage; the Maps panel controls quota and clearing. See the
+repository's `docs/contracts/map-cache.md` contract for that boundary.
 
 The executable presentation seam runs the shared LiveView router behind a
 numeric IPv4 loopback-only Bandit listener. A fresh 32-byte capability appears

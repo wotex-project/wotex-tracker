@@ -5,7 +5,10 @@
 The confirmed specification gaps below are addressed in the revised contracts and
 implementation plan. This is **specification hardening**, not a completed Tracker
 library, performance optimization, firmware image or hardware qualification.
-All implementation milestones and catalogue evidence promotions remain not started.
+At that audit's baseline, implementation milestones and catalogue evidence
+promotions had not started. This document preserves that dated review; current
+implementation and acceptance status live in the [catalogue](../specs/catalogue.yaml)
+and [executed evidence](../evidence/implementation.md).
 
 The read-only audit preceded edits and its full findings were presented to the
 user. Baseline: `d1a54ec5eb9c30f068c9eb37f135f8655e379829`, a clean Tracker

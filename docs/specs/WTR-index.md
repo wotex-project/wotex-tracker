@@ -25,6 +25,13 @@ run without the external prerequisite MUST be completed first. Conversely, a
 simulator, screenshot, local APNs peer, unsigned iOS build or QEMU boot never
 promotes the corresponding physical/provider/distribution axis.
 
+Reconciled 2026-10-25: all nine delivery targets report development complete and
+local acceptance passed in the catalogue. The
+[current quality receipt](../../verification/quality-gates-20261025.json) records
+the fresh software matrix. Physical/provider qualification and distribution
+remain unpassed where required; older firmware and QEMU receipts retain their
+original dates and artifact identities.
+
 The language policy in WTR.13 also applies to every contract. For this greenfield
 product, Zig is the default language for bounded standalone native code and
 generated C-ABI surfaces where it is demonstrably safer and simpler. Platform
@@ -48,6 +55,7 @@ it with manual runtime calls would weaken type, ownership or lifecycle safety.
 - [WTR.14 Nerves firmware and Pi control panel](WTR.14-nerves-and-liveview-hosts.md)
 - [WTR.15 Tracking application and mobile companion](WTR.15-product-and-mobile-applications.md)
 - [WTR.16 Metrics, prompted analytics and dynamic graphs](WTR.16-metrics-and-prompted-analytics.md)
+- [WTR.17 Route recording, history and replay](WTR.17-route-recording-history-and-replay.md)
 
 The complete application, service distribution, Pi control panel, iPhone companion
 and interactive/prompted analytics are required deliverables. Their hosts remain
@@ -55,7 +63,7 @@ optional installations for library consumers. Required delivery targets and
 unexecuted evidence are recorded in the catalogue; a framework or funding gap
 cannot waive their gates. LoRaWAN and private Refpath remain optional integrations.
 
-[Primary source revisions](../provenance/primary-sources.md), [hardware qualification](../provenance/hardware-qualification.md), and future executed evidence are separate records.
+[Primary source revisions](../provenance/primary-sources.md), [hardware qualification](../provenance/hardware-qualification.md), and [executed evidence](../evidence/implementation.md) are separate records.
 
 The dated [ecosystem and hardware research](../provenance/ecosystem-research.md)
 records dependency candidates, current-source caveats and patterns to borrow.

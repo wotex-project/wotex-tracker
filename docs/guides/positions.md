@@ -237,7 +237,7 @@ joins across a rejection or excessive gap, never supplies a crossing time and
 does not claim map coverage, motion, trip membership or physical accuracy beyond
 the retained evidence. Its policy and complete projection are content-identified.
 
-## Retained service route pages
+## Compatible v1 materialisation-history pages
 
 `Service.route_history/5` exposes bounded replay through the read-only
 `POST …/routes/pages` boundary. A request names one Thing, a half-open time
@@ -258,7 +258,7 @@ returned in one page; it must not connect coordinates across page boundaries.
 Changing the Thing, window, policy, page size, principal, scope or instance makes
 an existing cursor invalid.
 
-The shared route-history screen exposes the closed window, clock, quality and gap
+The compatible v1 workflow exposes the closed window, clock, quality and gap
 controls. It draws one SVG path per returned service segment, uses the short
 antimeridian delta and provides the exact coordinates and gap records in tables
 and lists. A host can add a bounded, attributed
@@ -270,3 +270,27 @@ loss clears it. Previous and next pages are reloaded under current authority and
 are never visually joined. A route-page JSON export first reruns the exact
 request, requires the same page identity and omits the encrypted continuation
 cursor from the downloaded document.
+
+## Automatic recordings and smooth playback
+
+Configured cellular trackers use the independent per-record v2 archive instead
+of relying on repeated materialisation. Source association epochs determine
+ownership, and later admitted uploads update the current provisioned Thing as
+well as history. Missing fixes remain explicit records and break the route.
+The guided workspace supplies UTC day navigation, report/segment selection,
+historical replay and exact report inspection. Its marker moves smoothly between
+eligible reports within one segment; these estimated display coordinates are
+never evidence, rule inputs or exported report samples. Gaps pause playback.
+
+History retention uses receiver time. Administrators may keep recordings for
+1–3650 days or until deleted and selectively remove a bounded reception window;
+position-free markers remain and old cursors expire. Complete-window JSON export
+traverses every page at a pinned snapshot, up to 2,000 reports / 3 MB, and fails
+explicitly beyond that bound. Operational evidence and external copies have
+separate deletion policies. See [WTR.17](../specs/WTR.17-route-recording-history-and-replay.md).
+
+The offline pack performs no provider requests itself. The workspace's separate
+world layer streams and automatically caches viewed map resources, with explicit
+coverage and quota limits in the [map-cache contract](../contracts/map-cache.md).
+The [container simulator](../../scripts/simulator/README.md) exercises the real
+TCP/HTTP pipeline and can drive these journeys without tracker hardware.

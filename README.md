@@ -65,8 +65,7 @@ consumers understand.
 
 ## Current state
 
-All repository-owned development targets are complete and pass local acceptance.
-That means the full product can be developed and exercised with deterministic
+The product can be developed and exercised with deterministic
 simulators, including restart, offline, duplicate-ingress and authorization
 failure paths. It does not turn simulator results into claims about physical
 hardware or public providers.
@@ -77,7 +76,7 @@ hardware or public providers.
 | Ingress | Teltonika TCP/Codec 8 Extended, passive BLE, authorized GATT probing and imported HTTP observations |
 | Service | Durable SQLite state, recovery, scoped authorization, OpenAPI/HTTP, resumable SSE, Runtime interaction and store-and-forward |
 | Tracking | Position history, geofences, motion, trips, heartbeat, battery, suspicious-movement and transport-health rules |
-| Product UI | Enrollment, evidence review, maps, routes, protection rules, alerts, provisioning, telemetry and analytics |
+| Product UI | WoTEx Lab styling, one-device map workspace, guided side panels, movement review, boundary drafts and confirmed protection; existing evidence, setup and analytics workflows |
 | Hosts | Standalone service, shared browser application, Nerves headless/kiosk profiles and native iOS companion |
 | Independent use | A Zig HTTP/SSE consumer that imports no Tracker domain code |
 
@@ -86,14 +85,34 @@ client, Pi client, mobile cache/native boundary and Zig client. It proves durabl
 recovery, offline/reconnect behavior, credential revocation and idempotent replay
 without configuring a physical Action.
 
-Latest verification snapshot:
+The UI now uses LiveView with one Svelte map island, Vite and Phoenix Assets.
+Lab foundations are copied into Tracker. Its
+[editable Figma journeys](https://www.figma.com/design/oNkOpwmsUvZUyGUrlhZdVD?node-id=1-231)
+live in the WoTEx Figma group and reuse the original WoTEx components. The
+[refactor record](docs/plans/lab-frontend-and-figma.md) defines that boundary.
 
-| Gate | Result |
-|---|---|
-| Root | 217 tests, 19 generated properties, 1 doctest, 95.0% line coverage |
-| Mobile | 93 tests, 95.3% line coverage, Zig checks and integrated scenario |
-| Nerves | 52 headless tests and 56 kiosk tests |
-| ARM64 virtual kiosk | Fresh boot and reboot; all 28 shared routes rendered |
+Configured cellular uploads advance the provisioned tracker's current position,
+battery and last reception, evaluating its existing protection rules at the same
+commit. World cartography loads automatically; viewed areas cache in persistent
+app/host storage with quota and clear controls. History supports rolling
+retention, selected reception-day deletion and complete-day JSON export. See the
+[delivery plan](docs/plans/live-maps-and-history.md) and
+[map-cache contract](docs/contracts/map-cache.md) for limits and acceptance.
+
+No tracker hardware is needed for development: the
+[container tracker simulator](scripts/simulator/README.md) sends real Teltonika
+TCP packets to an isolated service, verifies live state/history/restart behavior,
+and can drive the normal browser application with a finite live route.
+
+The 2026-10-25 quality-gate refresh passed both declared core runtimes, every
+service/UI/host CI profile, frontend type/tests/build and the explicit container
+scenario. Every coverage-gated project remains above 95%. The
+[fresh receipt](verification/quality-gates-20261025.json) records exact commands,
+results, lock identities and reproducible frontend assets; the
+[implementation log](docs/evidence/implementation.md#documentation-reconciliation-and-full-quality-matrix--2026-10-25)
+explains the fixes and scope.
+Earlier image and QEMU receipts remain dated historical acceptance; they do not
+claim that a newly rebuilt firmware image or physical device was checked today.
 
 The detailed chronology and exact command evidence live in the
 [implementation log](docs/evidence/implementation.md). Machine-readable receipts
@@ -102,7 +121,7 @@ and [Nerves virtual kiosk](verification/nerves-qemu-kiosk-boot.json).
 
 ## Physical qualification
 
-Local development is complete. The following claims still require the named
+The following claims still require the named
 real system rather than another software seam:
 
 - TAT140, EYE Sensor, modem, SIM, carrier and radio interoperability;
@@ -124,7 +143,9 @@ and [evidence policy](docs/specs/WTR.12-evidence-and-graduation.md).
 | Follow the evidence-to-Thing pipeline | [Materialisation guide](docs/guides/materialisation.md) |
 | Integrate with the headless API | [Service contract](docs/contracts/service-v1.md) |
 | Work on the product surfaces | [Application contract](docs/specs/WTR.15-product-and-mobile-applications.md) |
-| Understand maps and offline context | [Map-pack contract](docs/contracts/map-pack-v1.md) |
+| Build automatic recording, route history and playback | [Route contract](docs/specs/WTR.17-route-recording-history-and-replay.md) and [delivery plan](docs/plans/route-recording-history-and-replay.md) |
+| Understand maps and offline context | [World-map cache](docs/contracts/map-cache.md) and [offline cartography](docs/contracts/map-pack-v2.md) |
+| Run without tracker hardware | [Container tracker simulator](scripts/simulator/README.md) |
 | Run physical tracker qualification | [Physical lab catalogue](docs/labs/README.md) |
 | Review the implementation sequence | [Software implementation plan](docs/plans/software-implementation.md) |
 | Audit what has actually run | [Implementation evidence](docs/evidence/implementation.md) |

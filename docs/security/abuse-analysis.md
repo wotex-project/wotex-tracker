@@ -9,7 +9,8 @@ software controls below reduce abuse risk; they do not provide a phone-vendor-
 scale unwanted-tracker detection network and must not be marketed as one.
 
 This analysis covers the repository's shared application, service, mobile shell
-and planned Pi/hardware integrations. It must be reviewed again when a physical
+and implemented Pi host compositions. Physical hardware remains unqualified.
+It must be reviewed again when a physical
 tracker, radio path, native permission, physical Action or external destination
 is added or materially changed.
 

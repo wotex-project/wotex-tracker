@@ -1,0 +1,1243 @@
+{
+  "all_quality_gates_passed": true,
+  "commit_preparation": {
+    "all_static_asset_hashes_unchanged": true,
+    "changes_since_full_matrix": [
+      {
+        "change": "Preserve intentional end-of-line whitespace in generated bundles and verbatim upstream licenses.",
+        "path": ".gitattributes"
+      },
+      {
+        "change": "Remove one blank line at EOF; behavior is unchanged.",
+        "path": "packages/tracker_ui/assets/workspace/basemap.ts"
+      }
+    ],
+    "completed_at": "2026-10-25T04:11:23.301425Z",
+    "frontend": {
+      "directory": "packages/tracker_ui",
+      "duration_seconds": 2.599,
+      "environment": {
+        "MIX_ENV": "test",
+        "MIX_TARGET": "host",
+        "WOTEX_PATH_DEPS": "1"
+      },
+      "log": "/tmp/tracker-quality-commit-frontend-frontend.log",
+      "log_sha256": "2e991d5e13502f4cf922351665195cc4d6bba00832ab06fd422abf89b1c7f946",
+      "passed": true,
+      "profile": "frontend",
+      "runtimes": [
+        "node@24.13.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "pnpm",
+            "install",
+            "--frozen-lockfile"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T04:09:14.658225Z"
+        },
+        {
+          "command": [
+            "pnpm",
+            "run",
+            "check"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T04:09:14.781826Z"
+        }
+      ]
+    },
+    "full_matrix": "The earlier full-matrix source identity and execution metadata are retained above. This follow-up records commit-preparation changes separately.",
+    "source_digest_method": "Sorted unique git-visible regular files excluding Markdown and verification receipts; each row is path, NUL, SHA-256 of file bytes; rows joined with LF and hashed as SHA-256.",
+    "source_files": 760,
+    "source_sha256": "7988a5954778d517934f7055abc2557a3fbdec9aac9cc439698dc5c8ce9cae95"
+  },
+  "completed_at": "2026-10-25T03:59:11.649604Z",
+  "date": "2026-10-25",
+  "final_repository_checks": [
+    {
+      "command": [
+        "mix",
+        "run",
+        "scripts/check_docs.exs"
+      ],
+      "exit_code": 0,
+      "log": "/tmp/tracker-quality-final-docs.log",
+      "log_sha256": "57c93b2408fd6fc8889ebfdcf4968efaa470bbb537d159af1c3e7875d74b32dd"
+    },
+    {
+      "command": [
+        "mix",
+        "docs",
+        "--warnings-as-errors"
+      ],
+      "exit_code": 0,
+      "log": "/tmp/tracker-quality-final-exdoc.log",
+      "log_sha256": "c52984c1b5255318f6bb82d5f6ba6e4273631b6ccc12c6587db2e3754e151ccb"
+    },
+    {
+      "command": [
+        "mix",
+        "test",
+        "test/contracts_test.exs",
+        "test/ci_workflow_test.exs",
+        "--no-compile"
+      ],
+      "exit_code": 0,
+      "log": "/tmp/tracker-quality-final-contract-tests.log",
+      "log_sha256": "b43f9662f01b6755b05f97087824a90016a672689125b3ac92b530febf5ca115"
+    },
+    {
+      "command": [
+        "actionlint",
+        ".github/workflows/ci.yml"
+      ],
+      "exit_code": 0,
+      "log": "/tmp/tracker-quality-final-workflow.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "/tmp/tracker-quality-final-diff.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "frontend": {
+    "assets": [
+      {
+        "bytes": 675,
+        "path": "packages/tracker_ui/priv/static/.vite/manifest.json",
+        "sha256": "5a36fe46f7ef1f3e16b226899f33c654224517838deb8fedb614b745ac52b98c"
+      },
+      {
+        "bytes": 278,
+        "path": "packages/tracker_ui/priv/static/brand/NOTICE",
+        "sha256": "3e771a88c21466e0bff489ed777162c64fe670da2242f8a12844c8723b41fb34"
+      },
+      {
+        "bytes": 4149,
+        "path": "packages/tracker_ui/priv/static/brand/wotex.svg",
+        "sha256": "db6988632bafbc369ccf12cbb939a0b097886b424d8135d7e6a5cd4fbc19bc9c"
+      },
+      {
+        "bytes": 1045958,
+        "path": "packages/tracker_ui/priv/static/built/maplibre-gl-CGpUMy-0.js",
+        "sha256": "a0e07dc27b16ef62d9239c9e8bd7fe2aff3cc69006b7777d851415e085924dac"
+      },
+      {
+        "bytes": 518423,
+        "path": "packages/tracker_ui/priv/static/built/maplibre-gl-worker-BWso-Bu4.js",
+        "sha256": "85cce15680b9b7a722d6a5acc8b3674fe56c9cd8d9a34199b889e5e5fe43074f"
+      },
+      {
+        "bytes": 118088,
+        "path": "packages/tracker_ui/priv/static/built/tracker-BOaBHMCF.js",
+        "sha256": "5156c1ca4ba05d7bd16918bb015ce456f84b095413b9254f50a7773c181362d7"
+      },
+      {
+        "bytes": 131650,
+        "path": "packages/tracker_ui/priv/static/built/tracker-CV09nWm2.css",
+        "sha256": "ce633560705089d0181dc828ee6bd94611b79b9bb7746f3d33d5fcb52aafe683"
+      },
+      {
+        "bytes": 3208,
+        "path": "packages/tracker_ui/priv/static/icons/LICENSE",
+        "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+      },
+      {
+        "bytes": 444,
+        "path": "packages/tracker_ui/priv/static/icons/NOTICE",
+        "sha256": "a7cfe5bcaa9688dc96589af54accb1df8c73738b98d36a800ca42dac5042b70b"
+      },
+      {
+        "bytes": 346,
+        "path": "packages/tracker_ui/priv/static/icons/activity.svg",
+        "sha256": "050fbcda05e13c2051cf857683645e19c6b180861ef4d0cc28a6f09ba1ea1666"
+      },
+      {
+        "bytes": 517,
+        "path": "packages/tracker_ui/priv/static/icons/arrow-up-right.svg",
+        "sha256": "1b89f825515c4b761412a69fdfc4a4ea6baee0ed26cb3989c3dcef6cd470409a"
+      },
+      {
+        "bytes": 387,
+        "path": "packages/tracker_ui/priv/static/icons/book-open.svg",
+        "sha256": "9b9bed0ff057283d5c5c5a1c71f8d3e927db26a56639603a92fdf7b25961510e"
+      },
+      {
+        "bytes": 432,
+        "path": "packages/tracker_ui/priv/static/icons/chart-no-axes-combined.svg",
+        "sha256": "2f8a708c357488cfde7428d9b055b9bb4a99c08dc71e9296da03ecc19291c4ab"
+      },
+      {
+        "bytes": 236,
+        "path": "packages/tracker_ui/priv/static/icons/chevron-down.svg",
+        "sha256": "66ea878e72ed3488bb3b464c39dfdccee8d1f78e560dccea40e5e12da0e87e87"
+      },
+      {
+        "bytes": 238,
+        "path": "packages/tracker_ui/priv/static/icons/chevron-left.svg",
+        "sha256": "83b0681aa38bf55e9d52a1e4b4cced624abe1fe7678ecafda133a574f1161d93"
+      },
+      {
+        "bytes": 989,
+        "path": "packages/tracker_ui/priv/static/icons/copy.svg",
+        "sha256": "09fe78b58a4c69384b3d9c455b62b81b9c50ca346dfe7b66d2ecd3961b8433b5"
+      },
+      {
+        "bytes": 383,
+        "path": "packages/tracker_ui/priv/static/icons/flask-conical.svg",
+        "sha256": "a2ce857c159bef4c128a6d9f0b6dcbd6504ecf1a2a670ee220efd14fd032b561"
+      },
+      {
+        "bytes": 279,
+        "path": "packages/tracker_ui/priv/static/icons/menu.svg",
+        "sha256": "af6491988ac1ba30dc5414f485bc48713e957e1edb0fbef4a0dd8691c3c21598"
+      },
+      {
+        "bytes": 356,
+        "path": "packages/tracker_ui/priv/static/icons/mouse-pointer-2.svg",
+        "sha256": "a87128b1d33024c22ab598d1ce313081ce8942efd1a70274215bcc53421b7c7e"
+      },
+      {
+        "bytes": 256,
+        "path": "packages/tracker_ui/priv/static/icons/plus.svg",
+        "sha256": "7f6af73bf1ff6c4bca3f18351c8d1bdec6749c0c2530c4de5da85d520c21df17"
+      },
+      {
+        "bytes": 640,
+        "path": "packages/tracker_ui/priv/static/icons/search.svg",
+        "sha256": "88fb77f5298cd6c5d91d9f2fbdda9b3c89c57aebb2a320ad198ca5a646810a22"
+      },
+      {
+        "bytes": 324,
+        "path": "packages/tracker_ui/priv/static/icons/settings-2.svg",
+        "sha256": "06d06c191bd7eb28afaf9d40acb5c49ef69448fdeda91801d9823d7c440a4e10"
+      },
+      {
+        "bytes": 453,
+        "path": "packages/tracker_ui/priv/static/icons/waypoints.svg",
+        "sha256": "97f4eefc2548f3886749778befcdfb0620c8d9619799cbe3f1d2bb566b67dea9"
+      },
+      {
+        "bytes": 260,
+        "path": "packages/tracker_ui/priv/static/icons/x.svg",
+        "sha256": "4a9cdab38fbb96162e7dace28e33f4ca0e49d8963a6162abc3d4691b7d675117"
+      },
+      {
+        "bytes": 390,
+        "path": "packages/tracker_ui/priv/static/icons/zap.svg",
+        "sha256": "4c395891eab4d1e5627c5d414a16db037317cb2f12453de0f3a1130964c6d444"
+      },
+      {
+        "bytes": 6986,
+        "path": "packages/tracker_ui/priv/static/tokens.css",
+        "sha256": "59a6259d931e5b29fd71fdcd210b3179ed65b07cd7d92e5dec1c7c0007463763"
+      }
+    ],
+    "node": "24.13.0",
+    "non_failing_build_notices": [
+      "The copied chevron URL resolves from Phoenix static assets at runtime.",
+      "The separately loaded MapLibre vendor chunk exceeds Vite's 500 kB advisory threshold."
+    ],
+    "pnpm": "12.14.0",
+    "unchanged_build_assets": true
+  },
+  "historical_evidence": "Earlier dated receipts remain historical; this receipt supersedes their local quality-gate counts for this working tree, not their artifact or qualification scope.",
+  "lockfiles": [
+    {
+      "path": "hosts/app/mix.lock",
+      "sha256": "378aae23bc67689057a78ef9738d895c4ed64610d881c62880b7028b56ab9eeb"
+    },
+    {
+      "path": "hosts/app/mix.ui.lock",
+      "sha256": "454c2a82734e9203a4ec5925e7b460fbe28bcb828ed5aceca27739b48ec9307d"
+    },
+    {
+      "path": "hosts/mobile/mix.lock",
+      "sha256": "9d1fc416361f65fc500c60624fd129837bf307f52d5261c2d3b59737cdace51d"
+    },
+    {
+      "path": "hosts/nerves/mix.lock",
+      "sha256": "a92ac4865716dba70b70260d868801f63488d98dba53b3e428fe0601701e17ef"
+    },
+    {
+      "path": "hosts/nerves/mix.qemu-ui.lock",
+      "sha256": "92cb442cf5d315792d618ca0218955193c6e19817c6ec363826186bc771a0b1d"
+    },
+    {
+      "path": "hosts/nerves/mix.qemu.lock",
+      "sha256": "3d35b399d03e8d232601028f919f00d0c6cf257bd86705939b614685121a380b"
+    },
+    {
+      "path": "hosts/nerves/mix.ui.lock",
+      "sha256": "6040c3c51db8c3253ec2168d395847b200e460ed5ef99158a073be4d7de49387"
+    },
+    {
+      "path": "mix.lock",
+      "sha256": "4d70d976cf9af190000684fde0e302d9a0a1568853f17774057cc43db81fbd6e"
+    },
+    {
+      "path": "packages/tracker_service/mix.lock",
+      "sha256": "378aae23bc67689057a78ef9738d895c4ed64610d881c62880b7028b56ab9eeb"
+    },
+    {
+      "path": "packages/tracker_ui/mix.lock",
+      "sha256": "454c2a82734e9203a4ec5925e7b460fbe28bcb828ed5aceca27739b48ec9307d"
+    },
+    {
+      "path": "packages/tracker_ui/pnpm-lock.yaml",
+      "sha256": "a87c67752bf19c9640988a15133b8779b3ade5b33c96d12d6096a2bed312befa"
+    }
+  ],
+  "not_reexecuted": [
+    "Remote Linux GitHub Actions",
+    "Production release, iOS runtime and firmware rebuilds",
+    "QEMU boot",
+    "Figma structure and browser visual review",
+    "Physical tracker, radio/carrier, Pi and iPhone qualification",
+    "Public-provider acceptance, signing and distribution"
+  ],
+  "platform": {
+    "architecture": "arm64",
+    "os": "macOS 27.0.1"
+  },
+  "profiles": [
+    {
+      "directory": ".",
+      "duration_seconds": 29.803,
+      "environment": {
+        "MIX_BUILD_PATH": "_build/otp29/test",
+        "MIX_ENV": "test",
+        "MIX_TARGET": "host",
+        "WOTEX_PATH_DEPS": "1"
+      },
+      "log": "/tmp/tracker-quality-followup-core-current.log",
+      "log_sha256": "63b97ba3bddbcaffe1dd8c4415c03072ad1f58cf28d00bd97d4ea3c76ebdd1ec",
+      "passed": true,
+      "passed_tools": [
+        "archive",
+        "compiler",
+        "credo",
+        "dialyzer",
+        "docs_contracts",
+        "ex_doc",
+        "ex_unit",
+        "formatter",
+        "hex_audit",
+        "licenses",
+        "mix_audit",
+        "stack_language",
+        "unused_deps"
+      ],
+      "profile": "core-current",
+      "runtimes": [
+        "elixir@1.20.4-otp-29",
+        "erlang@29.1.2",
+        "zig@0.17.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "mix",
+            "deps.get",
+            "--check-locked"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:47:34.282022Z"
+        },
+        {
+          "command": [
+            "mix",
+            "check",
+            "--no-retry"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:47:35.458777Z"
+        }
+      ],
+      "test_and_coverage_summaries": [
+        "Result: 248 passed (1 doctest, 19 properties, 228 tests)",
+        "[TOTAL]  95.1%"
+      ]
+    },
+    {
+      "directory": ".",
+      "duration_seconds": 18.572,
+      "environment": {
+        "MIX_ENV": "test",
+        "MIX_TARGET": "host",
+        "WOTEX_PATH_DEPS": "1"
+      },
+      "log": "/tmp/tracker-quality-followup-core-floor.log",
+      "log_sha256": "e9565c99cb99ee8455d8416ecc77b7dc474697a82d030fb3b3886378f8d62658",
+      "passed": true,
+      "passed_tools": [
+        "archive",
+        "compiler",
+        "credo",
+        "dialyzer",
+        "docs_contracts",
+        "ex_doc",
+        "ex_unit",
+        "formatter",
+        "hex_audit",
+        "licenses",
+        "mix_audit",
+        "stack_language",
+        "unused_deps"
+      ],
+      "profile": "core-floor",
+      "runtimes": [
+        "elixir@1.18.4-otp-27",
+        "erlang@27.3.4.15",
+        "zig@0.17.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "mix",
+            "deps.get",
+            "--check-locked"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:47:15.708228Z"
+        },
+        {
+          "command": [
+            "mix",
+            "check",
+            "--no-retry"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:47:16.878539Z"
+        }
+      ],
+      "test_and_coverage_summaries": [
+        "1 doctest, 19 properties, 228 tests, 0 failures",
+        "[TOTAL]  95.1%"
+      ]
+    },
+    {
+      "directory": "packages/tracker_ui",
+      "duration_seconds": 2.471,
+      "environment": {
+        "MIX_ENV": "test",
+        "MIX_TARGET": "host",
+        "WOTEX_PATH_DEPS": "1"
+      },
+      "log": "/tmp/tracker-quality-frontend.log",
+      "log_sha256": "de8836aa9f79bd89a4188fbd02a8e13151896ebac693cdeb88cf7fe599b32112",
+      "passed": true,
+      "passed_tools": [],
+      "profile": "frontend",
+      "runtimes": [
+        "node@24.13.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "pnpm",
+            "install",
+            "--frozen-lockfile"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:37:37.778422Z"
+        },
+        {
+          "command": [
+            "pnpm",
+            "run",
+            "check"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:37:37.832199Z"
+        }
+      ],
+      "test_and_coverage_summaries": [
+        "svelte-check found 0 errors and 0 warnings",
+        "ℹ tests 21",
+        "ℹ pass 21",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "directory": "hosts/app",
+      "duration_seconds": 136.017,
+      "environment": {
+        "MIX_ENV": "test",
+        "MIX_TARGET": "host",
+        "WOTEX_PATH_DEPS": "1"
+      },
+      "log": "/tmp/tracker-quality-host.log",
+      "log_sha256": "cb765cdaecffd04a26d9a06ef99e701621d62d8832aa30b189d18e48d4c7bee2",
+      "passed": true,
+      "passed_tools": [
+        "cli_compile",
+        "cli_credo",
+        "compiler",
+        "credo",
+        "dialyzer",
+        "ex_doc",
+        "ex_unit",
+        "formatter",
+        "hex_audit",
+        "licenses",
+        "mix_audit",
+        "native_compile",
+        "native_format",
+        "native_test",
+        "stack_language",
+        "unused_deps"
+      ],
+      "profile": "host",
+      "runtimes": [
+        "elixir@1.18.4-otp-27",
+        "erlang@27.3.4.15",
+        "zig@0.17.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "mix",
+            "deps.get",
+            "--check-locked"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:40:06.375428Z"
+        },
+        {
+          "command": [
+            "mix",
+            "check",
+            "--no-retry"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:40:07.993366Z"
+        }
+      ],
+      "test_and_coverage_summaries": [
+        "33 tests, 0 failures",
+        "[TOTAL]  96.0%"
+      ]
+    },
+    {
+      "directory": "hosts/app",
+      "duration_seconds": 162.59,
+      "environment": {
+        "MIX_ENV": "test",
+        "MIX_TARGET": "host",
+        "WOTEX_PATH_DEPS": "1",
+        "WOTEX_TRACKER_UI": "1"
+      },
+      "log": "/tmp/tracker-quality-host-ui.log",
+      "log_sha256": "fea795947485215decc8a03084860c2e863d7dbafde9dfc8f5c20b45789d3222",
+      "passed": true,
+      "passed_tools": [
+        "cli_compile",
+        "cli_credo",
+        "compiler",
+        "credo",
+        "dialyzer",
+        "ex_doc",
+        "ex_unit",
+        "formatter",
+        "hex_audit",
+        "licenses",
+        "mix_audit",
+        "native_compile",
+        "native_format",
+        "native_test",
+        "stack_language",
+        "unused_deps"
+      ],
+      "profile": "host-ui",
+      "runtimes": [
+        "elixir@1.18.4-otp-27",
+        "erlang@27.3.4.15",
+        "zig@0.17.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "mix",
+            "deps.get",
+            "--check-locked"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:42:22.393240Z"
+        },
+        {
+          "command": [
+            "mix",
+            "check",
+            "--no-retry"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:42:24.954971Z"
+        }
+      ],
+      "test_and_coverage_summaries": [
+        "48 tests, 0 failures",
+        "[TOTAL]  96.1%"
+      ]
+    },
+    {
+      "directory": "hosts/mobile",
+      "duration_seconds": 38.329,
+      "environment": {
+        "MIX_ENV": "test",
+        "MIX_TARGET": "host",
+        "WOTEX_PATH_DEPS": "1"
+      },
+      "log": "/tmp/tracker-quality-mobile.log",
+      "log_sha256": "79ec5fecf5427ad919343ac3e086910d36c0ed53eec1162f1b7feb92cd6cd09a",
+      "passed": true,
+      "passed_tools": [
+        "compiler",
+        "credo",
+        "dialyzer",
+        "ex_doc",
+        "ex_unit",
+        "formatter",
+        "hex_audit",
+        "integrated_product",
+        "licenses",
+        "mix_audit",
+        "native_compile",
+        "native_driver_table",
+        "native_format",
+        "native_test",
+        "stack_language",
+        "unused_deps"
+      ],
+      "profile": "mobile",
+      "runtimes": [
+        "elixir@1.20.4-otp-29",
+        "erlang@29.1.2",
+        "zig@0.17.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "mix",
+            "deps.get",
+            "--check-locked"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:46:06.447491Z"
+        },
+        {
+          "command": [
+            "mix",
+            "check",
+            "--no-retry"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:46:08.312549Z"
+        }
+      ],
+      "test_and_coverage_summaries": [
+        "Result: 96 passed",
+        "[TOTAL]  95.1%"
+      ]
+    },
+    {
+      "directory": "hosts/nerves",
+      "duration_seconds": 51.789,
+      "environment": {
+        "MIX_ARCHIVES": "/tmp/tracker-nerves-archives",
+        "MIX_ENV": "test",
+        "MIX_TARGET": "host",
+        "WOTEX_PATH_DEPS": "1"
+      },
+      "log": "/tmp/tracker-quality-followup-nerves.log",
+      "log_sha256": "fcaa46a82851745d40fb9b138d9472bdbc7952ab5f01fe9fd3d53677a3b21962",
+      "passed": true,
+      "passed_tools": [],
+      "profile": "nerves",
+      "runtimes": [
+        "elixir@1.18.4-otp-27",
+        "erlang@27.3.4.15",
+        "zig@0.17.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "mix",
+            "deps.get",
+            "--check-locked"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:50:13.489494Z"
+        },
+        {
+          "command": [
+            "mix",
+            "format",
+            "--check-formatted"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:50:14.377795Z"
+        },
+        {
+          "command": [
+            "mix",
+            "compile",
+            "--warnings-as-errors"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:50:14.899061Z"
+        },
+        {
+          "command": [
+            "mix",
+            "test",
+            "--no-start"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:50:15.544908Z"
+        },
+        {
+          "command": [
+            "mix",
+            "credo",
+            "--strict"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:50:17.310319Z"
+        },
+        {
+          "command": [
+            "mix",
+            "dialyzer",
+            "--force-check"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:50:17.991411Z"
+        },
+        {
+          "command": [
+            "mix",
+            "docs",
+            "--warnings-as-errors"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:01.182732Z"
+        },
+        {
+          "command": [
+            "mix",
+            "hex.audit"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:01.741596Z"
+        },
+        {
+          "command": [
+            "mix",
+            "deps.audit"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:02.561783Z"
+        },
+        {
+          "command": [
+            "mix",
+            "deps.unlock",
+            "--check-unused"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:03.703949Z"
+        },
+        {
+          "command": [
+            "mix",
+            "run",
+            "--no-start",
+            "../../scripts/check_stack_language.exs"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:04.105093Z"
+        },
+        {
+          "command": [
+            "mix",
+            "run",
+            "--no-start",
+            "../../scripts/check_licenses.exs"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:04.737310Z"
+        }
+      ],
+      "test_and_coverage_summaries": [
+        "52 tests, 0 failures"
+      ]
+    },
+    {
+      "directory": "hosts/nerves",
+      "duration_seconds": 49.818,
+      "environment": {
+        "MIX_ARCHIVES": "/tmp/tracker-nerves-archives",
+        "MIX_ENV": "test",
+        "MIX_TARGET": "host",
+        "WOTEX_PATH_DEPS": "1",
+        "WOTEX_TRACKER_UI": "1"
+      },
+      "log": "/tmp/tracker-quality-followup-nerves-ui.log",
+      "log_sha256": "7772d2c6f4310d844321ded860ac1e5c7e3d68ec544cc9f4c686de843cbb0cc5",
+      "passed": true,
+      "passed_tools": [],
+      "profile": "nerves-ui",
+      "runtimes": [
+        "elixir@1.18.4-otp-27",
+        "erlang@27.3.4.15",
+        "zig@0.17.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "mix",
+            "deps.get",
+            "--check-locked"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:05.279190Z"
+        },
+        {
+          "command": [
+            "mix",
+            "format",
+            "--check-formatted"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:06.078120Z"
+        },
+        {
+          "command": [
+            "mix",
+            "compile",
+            "--warnings-as-errors"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:06.582565Z"
+        },
+        {
+          "command": [
+            "mix",
+            "test",
+            "--no-start"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:07.088026Z"
+        },
+        {
+          "command": [
+            "mix",
+            "credo",
+            "--strict"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:08.703162Z"
+        },
+        {
+          "command": [
+            "mix",
+            "dialyzer",
+            "--force-check"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:09.419075Z"
+        },
+        {
+          "command": [
+            "mix",
+            "docs",
+            "--warnings-as-errors"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:50.889442Z"
+        },
+        {
+          "command": [
+            "mix",
+            "hex.audit"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:51.513993Z"
+        },
+        {
+          "command": [
+            "mix",
+            "deps.audit"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:52.338426Z"
+        },
+        {
+          "command": [
+            "mix",
+            "deps.unlock",
+            "--check-unused"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:53.439738Z"
+        },
+        {
+          "command": [
+            "mix",
+            "run",
+            "--no-start",
+            "../../scripts/check_stack_language.exs"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:53.846063Z"
+        },
+        {
+          "command": [
+            "mix",
+            "run",
+            "--no-start",
+            "../../scripts/check_licenses.exs"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:54.480512Z"
+        }
+      ],
+      "test_and_coverage_summaries": [
+        "56 tests, 0 failures"
+      ]
+    },
+    {
+      "directory": "hosts/nerves",
+      "duration_seconds": 28.683,
+      "environment": {
+        "MIX_ARCHIVES": "/tmp/tracker-nerves-archives",
+        "MIX_ENV": "dev",
+        "MIX_TARGET": "qemu_aarch64",
+        "WOTEX_PATH_DEPS": "1"
+      },
+      "log": "/tmp/tracker-quality-followup-qemu-lock.log",
+      "log_sha256": "0698240c9761817fb8f97221108865495a53719bbc4afbdd4777872b8b0f9ff7",
+      "passed": true,
+      "passed_tools": [],
+      "profile": "qemu-lock",
+      "runtimes": [
+        "elixir@1.20.4-otp-29",
+        "erlang@29.1.2",
+        "zig@0.17.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "mix",
+            "deps.get"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:55.098158Z"
+        },
+        {
+          "command": [
+            "mix",
+            "deps.get",
+            "--check-locked"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:51:56.502900Z"
+        }
+      ],
+      "test_and_coverage_summaries": []
+    },
+    {
+      "directory": "hosts/nerves",
+      "duration_seconds": 5.24,
+      "environment": {
+        "MIX_ARCHIVES": "/tmp/tracker-nerves-archives",
+        "MIX_ENV": "dev",
+        "MIX_TARGET": "qemu_aarch64",
+        "WOTEX_PATH_DEPS": "1",
+        "WOTEX_TRACKER_UI": "1"
+      },
+      "log": "/tmp/tracker-quality-followup-qemu-ui-lock.log",
+      "log_sha256": "bd30d237aa171ea75ec3db15ae20ce801d822b9f5c2659bcef8cc498b11b6809",
+      "passed": true,
+      "passed_tools": [],
+      "profile": "qemu-ui-lock",
+      "runtimes": [
+        "elixir@1.20.4-otp-29",
+        "erlang@29.1.2",
+        "zig@0.17.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "mix",
+            "deps.get"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:52:23.781500Z"
+        },
+        {
+          "command": [
+            "mix",
+            "deps.get",
+            "--check-locked"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:52:26.176151Z"
+        }
+      ],
+      "test_and_coverage_summaries": []
+    },
+    {
+      "directory": "hosts/app",
+      "duration_seconds": 1.663,
+      "environment": {
+        "MIX_ENV": "test",
+        "MIX_TARGET": "host",
+        "WOTEX_PATH_DEPS": "1",
+        "WOTEX_TRACKER_HTTP_NO_MAIN": "1",
+        "WOTEX_TRACKER_RELEASE_PROBE_NO_MAIN": "1",
+        "WOTEX_TRACKER_UI": "1"
+      },
+      "log": "/tmp/tracker-quality-regression-release-tooling.log",
+      "log_sha256": "f37532dc9956ae3eb454c17408aef81e5450dca39b1d317d09c7880680a2add9",
+      "passed": true,
+      "passed_tools": [],
+      "profile": "release-tooling",
+      "runtimes": [
+        "elixir@1.18.4-otp-27",
+        "erlang@27.3.4.15",
+        "zig@0.17.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "mix",
+            "run",
+            "--no-start",
+            "-e",
+            "{_, diagnostics} = Code.with_diagnostics(fn -> Code.require_file(\"../../scripts/http_consumer.exs\"); Code.require_file(\"../../scripts/release_probe.exs\") end); if diagnostics != [], do: raise(\"Script compilation produced diagnostics: \" <> inspect(diagnostics))"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:56:07.536483Z"
+        },
+        {
+          "command": [
+            "mix",
+            "credo",
+            "--strict",
+            "../../scripts/release_probe.exs",
+            "scripts/tracker_simulator.exs"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:56:08.520257Z"
+        }
+      ],
+      "test_and_coverage_summaries": []
+    },
+    {
+      "directory": "packages/tracker_service",
+      "duration_seconds": 127.637,
+      "environment": {
+        "MIX_ENV": "test",
+        "MIX_TARGET": "host",
+        "WOTEX_PATH_DEPS": "1"
+      },
+      "log": "/tmp/tracker-quality-regression-service.log",
+      "log_sha256": "6c9edc15c6df467649af3264b97067d23e8d8eecab26e4ca6235726989761e5e",
+      "passed": true,
+      "passed_tools": [
+        "archive",
+        "boundary_credo",
+        "compiler",
+        "credo",
+        "dialyzer",
+        "ex_doc",
+        "ex_unit",
+        "formatter",
+        "hex_audit",
+        "licenses",
+        "mix_audit",
+        "openapi",
+        "stack_language",
+        "unused_deps"
+      ],
+      "profile": "service",
+      "runtimes": [
+        "elixir@1.18.4-otp-27",
+        "erlang@27.3.4.15",
+        "zig@0.17.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "mix",
+            "deps.get",
+            "--check-locked"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:53:59.900452Z"
+        },
+        {
+          "command": [
+            "mix",
+            "test",
+            "test/runtime_observation_test.exs",
+            "--seed",
+            "381173",
+            "--repeat-until-failure",
+            "25"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:54:02.088180Z"
+        },
+        {
+          "command": [
+            "mix",
+            "coveralls",
+            "--seed",
+            "381173"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:54:20.650017Z"
+        },
+        {
+          "command": [
+            "mix",
+            "check",
+            "--no-retry"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:55:03.127019Z"
+        }
+      ],
+      "test_and_coverage_summaries": [
+        "3 tests, 0 failures",
+        "2 properties, 428 tests, 0 failures, 2 excluded",
+        "[TOTAL]  95.1%"
+      ]
+    },
+    {
+      "directory": "packages/tracker_service",
+      "duration_seconds": 10.405,
+      "environment": {
+        "MIX_ENV": "test",
+        "MIX_TARGET": "host",
+        "WOTEX_PATH_DEPS": "1"
+      },
+      "log": "/tmp/tracker-quality-service-container.log",
+      "log_sha256": "80a2278f4d0631949dd21fdd4665a01a4fc41b5640d73135c9428b6d6e382d57",
+      "passed": true,
+      "passed_tools": [],
+      "profile": "service-container",
+      "runtimes": [
+        "elixir@1.18.4-otp-27",
+        "erlang@27.3.4.15",
+        "zig@0.17.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "mix",
+            "test",
+            "test/container_simulator_test.exs",
+            "--include",
+            "container"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:37:27.372429Z"
+        }
+      ],
+      "test_and_coverage_summaries": [
+        "2 tests, 0 failures"
+      ]
+    },
+    {
+      "directory": "packages/tracker_ui",
+      "duration_seconds": 58.912,
+      "environment": {
+        "MIX_ENV": "test",
+        "MIX_TARGET": "host",
+        "WOTEX_PATH_DEPS": "1"
+      },
+      "log": "/tmp/tracker-quality-followup-ui.log",
+      "log_sha256": "51ce7db9a0842f6ae8a9db63a52836884a5edebbbab87b54263049cc751739df",
+      "passed": true,
+      "passed_tools": [
+        "archive",
+        "compiler",
+        "credo",
+        "dialyzer",
+        "ex_doc",
+        "ex_unit",
+        "formatter",
+        "hex_audit",
+        "licenses",
+        "mix_audit",
+        "stack_language",
+        "unused_deps"
+      ],
+      "profile": "ui",
+      "runtimes": [
+        "elixir@1.18.4-otp-27",
+        "erlang@27.3.4.15",
+        "zig@0.17.0"
+      ],
+      "steps": [
+        {
+          "command": [
+            "mix",
+            "deps.get",
+            "--check-locked"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:49:14.576802Z"
+        },
+        {
+          "command": [
+            "mix",
+            "check",
+            "--no-retry"
+          ],
+          "exit_code": 0,
+          "started_at": "2026-10-25T03:49:16.020541Z"
+        }
+      ],
+      "test_and_coverage_summaries": [
+        "252 tests, 0 failures",
+        "[TOTAL]  95.1%"
+      ]
+    }
+  ],
+  "resolved_findings": [
+    "Aligned the CI WoTEx revision, its regression expectation and stale documentation dependency locks with the current clean remote source cohort.",
+    "Corrected a malformed regex delimiter in the hashed-asset release probe and verified both scripts compile without diagnostics.",
+    "Reconciled formatting in root scripts, service history management and UI geometry for the declared toolchains.",
+    "Corrected repository-only documentation links that cannot be resolved by standalone ExDoc builds.",
+    "Replaced one-second polling of internal subscription readiness with synchronization on the actual public snapshot, and added receiver cleanup; repeated the affected suite and reran the full service coverage gate at its failing seed."
+  ],
+  "schema": "wtr.local-quality-gates.v1",
+  "scope": "Local execution of all nine CI runtime/profile combinations, frontend, Docker tracker scenario, full Nerves host analysis, target lock resolution and release-tooling analysis. Remote GitHub CI was not executed.",
+  "tracker": {
+    "head": "7c011761a69b52f78963ebb6c4cb2f11a2c84b35",
+    "source_digest_method": "Sorted unique git-visible regular files excluding Markdown and verification receipts; each row is path, NUL, SHA-256 of file bytes; rows joined with LF and hashed as SHA-256.",
+    "source_files": 759,
+    "source_sha256": "6f3dfe84614f443ffcd306134d3491d56c4df5235bf7b0f3af8dc70ff4f3d211",
+    "working_tree": "uncommitted changes"
+  },
+  "wotex": {
+    "clean": true,
+    "dependency_mode": "sibling path dependencies; not published-package qualification",
+    "remote_head_verified": "ff614cff77b88f56d3b48b22b052042baa7ce7d9",
+    "revision": "ff614cff77b88f56d3b48b22b052042baa7ce7d9"
+  }
+}
