@@ -3,7 +3,7 @@ defmodule Wotex.Tracker.Service.HTTP.Wire do
 
   import Plug.Conn
   alias Plug.Conn.Utils
-  alias Wotex.Tracker.Service.{Codec, Identifier}
+  alias Wotex.Tracker.Service.{Codec, Identifier, RecordingExport}
 
   @statuses %{
     "unauthorized" => 401,
@@ -63,11 +63,16 @@ defmodule Wotex.Tracker.Service.HTTP.Wire do
   end
 
   def json(conn, status, document) do
-    case Codec.encode(document, 4_194_304) do
+    case encode_response(document) do
       {:ok, bytes} -> bytes(conn, status, bytes, "application/json")
       {:error, _} -> send_result(conn, error(:response_too_large))
     end
   end
+
+  defp encode_response(%{"data" => %{"schema" => "wtr.recorded-route-export.v1"}} = document),
+    do: RecordingExport.encode(document, 3_000_256)
+
+  defp encode_response(document), do: Codec.encode(document, 4_194_304)
 
   def bytes(conn, status, bytes, type) do
     conn |> headers() |> put_resp_content_type(type) |> send_resp(status, bytes)

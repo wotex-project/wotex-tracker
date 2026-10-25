@@ -121,7 +121,8 @@ defmodule Wotex.Tracker.Service.Authority do
     record_permissions =
       Enum.map(update.records, fn record ->
         case record.kind do
-          kind when kind in ~w(access policies saved_queries alerts notification_endpoints) ->
+          kind
+          when kind in ~w(access policies saved_queries alerts notification_endpoints history_policies history_deletions) ->
             "admin"
 
           kind when kind in ~w(enrollments things) ->

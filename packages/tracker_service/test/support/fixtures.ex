@@ -83,7 +83,7 @@ defmodule Wotex.Tracker.Service.Fixtures do
     {admin_grants, options} =
       Keyword.pop(options, :admin_grants, ~w(read raw ingest enroll admin interact))
 
-    now = 1_700_000_000_000
+    {now, options} = Keyword.pop(options, :now, 1_700_000_000_000)
     admin = Credentials.generate_token()
     reader = Credentials.generate_token()
     {:ok, admin_digest} = Credentials.token_digest(admin)

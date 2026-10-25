@@ -5,7 +5,7 @@ an incremental implementation of WTR.06/07/08, not a product-readiness claim.
 
 ## Storage and ownership
 
-The service package uses Exqlite **0.40.0**, its bundled SQLite, and the direct
+The service package uses Exqlite **0.42.0**, its bundled SQLite, and the direct
 `Exqlite.Sqlite3` API. No Ecto or database server is involved. A caller explicitly
 starts one writer process for a local database; separate connections/processes
 are serialized by SQLite `BEGIN IMMEDIATE`. Each unit writes the observation,
@@ -22,7 +22,7 @@ a quiet scope's last event predates retention. Subsequent events still obey
 retention. The HTTP layer must bind this pair, principal, scope and issue/expiry
 time in its authenticated cursor; raw storage tokens do not grant authority.
 
-Schema version 9 is created transactionally using `PRAGMA user_version`.
+Schema version 10 is created transactionally using `PRAGMA user_version`.
 Version 1 upgrades through the forward-queue, rule-state, rule-history,
 rule-event projection and alert schemas in the same startup transaction; later
 versions start at their next step. The version 3 step reassigns existing rule versions
@@ -36,7 +36,10 @@ definition with the alert's rule kind and ID, or null when none exists. Other sc
 records, publications and queue items remain unchanged. The version 7 step adds
 the bounded access-audit and per-scope coverage metadata without manufacturing
 historical entries. The version 8 step adds caller-scoped durable Action intents
-without manufacturing work from existing Things. Unknown newer schemas
+without manufacturing work from existing Things. Version 10 adds the per-record
+route archive and immutable source-association epochs. Live projection and
+history-management policies use the existing versioned records and transaction
+boundary. Unknown newer schemas
 fail startup. Migrations may never silently reset data.
 WAL, `synchronous=FULL`, foreign keys, a 1,000 ms busy timeout, 1,000-page
 auto-checkpoint and a 262,144-page database ceiling are mandatory. Page size is
@@ -54,6 +57,32 @@ containment against a hostile concurrent same-user filesystem writer. Network
 filesystems and physical power-loss durability remain unqualified.
 
 ## Transactions, retention and recovery
+
+Configured cellular ingest resolves the source's current association and stages
+the provisioned Thing's state/evidence and existing-rule transitions in the same
+transaction as the upload and recording index. Its final record supplies current
+measurements and positions; no-fix reports do not reuse an earlier position.
+Older receiver observations remain archived without regressing current state.
+`binding_observation_id` identifies the provisioned association separately from
+the latest `observation_id`. Ingest still cannot enroll or edit a policy.
+
+The v2 recording API has administrator `history_retention` and
+`recording_deletions` mutations with expected generation and idempotency keys.
+Retention uses reception time, with 1–3650 days or null. Deletion accepts a
+half-open reception interval of at most 366 days and the exact confirmation
+`delete route recordings`. Only route-recording position copies are scrubbed;
+minimal position-free gap markers remain. Operational source evidence and
+external copies follow their separately disclosed privacy policies. Any removal
+expires recorded cursors; the compatible v1 reconstruction is then unavailable
+for the affected Thing so it cannot recreate deleted route history.
+
+`POST routes/export` exports a complete selected v2 window at one snapshot,
+rechecking authority on every page and reconstructing page-boundary continuity.
+It returns `wtr.recorded-route-export.v1`, with no cursor, up to 2,000 reports /
+3 MB. Oversize requests return `export_limit` without partial success. Legacy
+unattributable data cannot be advertised as a complete recorded export. The
+native companion accepts the same whole-route file within that bound and clears
+its cached route projections after successful or uncertain history mutations.
 
 A mutation has explicit principal, scope, idempotency key, expected generation,
 admitted request JSON and receiver time. Idempotency covers principal/scope/key
@@ -385,7 +414,7 @@ operations, parameters, responses, schemas and internal references. A separate
 BEAM process validates actual request/response bodies against the packaged
 schemas while exercising HTTP and SSE directly.
 
-The listener uses Bandit **1.12.5**, Plug **1.20.3** and Thousand Island **1.5.0**.
+The listener uses Bandit **1.13.1**, Plug **1.20.3** and Thousand Island **1.6.0**.
 Start `Wotex.Tracker.Service.HTTP.Server` explicitly with a private directory,
 credential value, bind IP/port, public origin and exposure mode. Plain HTTP is
 limited to explicit loopback mode, or an explicitly trusted proxy deployment
@@ -397,7 +426,7 @@ Forms or authorization. Loading the service package starts no Tracker instance.
 | --- | --- |
 | `/health/live` | GET public liveness |
 | `/api/v1/openapi.json` | GET public machine contract |
-| `/api/v1/scopes/{scope}/health/ready` | GET authenticated writable-store check reporting store schema `9` |
+| `/api/v1/scopes/{scope}/health/ready` | GET authenticated writable-store check reporting store schema `10` |
 | `/api/v1/scopes/{scope}/access` | GET the current credential's non-secret ID, principal, exact requested-scope permissions and expiry after current read authorization |
 | `/api/v1/scopes/{scope}/access_audit` | GET an administrator-only, snapshot-bound page of successful authorization decisions with explicit retention/capacity disclosure |
 | `/api/v1/scopes/{scope}/privacy` | GET administrator-only exact retained primary-store counts, preservation rules, last deletion marker and limits of the deletion claim |
@@ -406,6 +435,7 @@ Forms or authorization. Loading the service package starts no Tracker instance.
 | `…/analytics/query` | POST one read-only structured measurement query against a committed snapshot |
 | `…/analytics/pages` | POST one snapshot-pinned bucket page with an encrypted continuation |
 | `…/routes/pages` | POST one snapshot-pinned, gap-honest retained route page with an encrypted continuation |
+| `…/routes/days` | POST bounded v2 recorded-report availability for UTC days |
 | `…/observations`, `…/resolutions`, `…/evidence`, `…/state`, `…/enrollments`, `…/things`, `…/saved_queries`, `…/rules`, `…/policies`, `…/alerts`, `…/arming`, `…/owner_presence` | GET public snapshot pages |
 | `…/{resource}/{id}` | GET one public value |
 | `…/{resource}/{id}/history` | GET ascending committed public versions, including deletion records |
@@ -681,8 +711,8 @@ private database read-only.
 
 ## Retained route page contract
 
-`POST …/routes/pages` requires `read` authority and exactly one
-`wtr.route-page-request.v1` document. It names a UUID Thing, a
+`POST …/routes/pages` requires `read` authority and a closed versioned document.
+The compatible `wtr.route-page-request.v1` names a UUID Thing, a
 from-inclusive/to-exclusive Unix-millisecond window, `trusted_fix` or explicit
 `trusted_fix_or_receiver` event-time policy, a nonempty unique subset of
 `valid`/`suspect` qualities, positive time/distance gap limits, a page size from
@@ -713,6 +743,27 @@ Later writes cannot enter the traversal and current authority is checked on ever
 page. Each response declares `page_local_only` continuity: a client must never
 join a page's final segment to the next page's first segment. A larger page or a
 new request is required when cross-record continuity matters.
+
+`wtr.route-history-request.v2` reads the atomic per-protocol-record archive and
+confirmed source-association epochs, independently of Thing materialisation.
+It adds `reported_fix` as an explicitly unverified presentation policy, a maximum
+31-day half-open window, forward/backward event-time ordering, 1–100 report pages
+including missing/rejected reports, and an optional exact public `anchor_report`.
+The result is `wtr.route-history-page.v2` with closed recorded report/route schemas,
+explicit gaps and page-local continuity. Cursors bind all filters, direction,
+anchor, caller and snapshot; later ingest or explicit legacy restoration cannot
+enter an older traversal. Public output is bounded to 1 MB and 1,000 candidate
+positions. Every page and export rechecks current authority.
+
+`POST …/routes/days` takes `wtr.route-days-request.v2` using the same Thing,
+window and clock policy. It returns at most 32 UTC day counts plus the latest
+retained report timestamp for initial discovery. Counts represent reports,
+including unavailable/rejected positions, rather than trips or whole-day segment
+estimates. Store schema 10 adds indexed capture and association tables. Migration
+does not guess historical ownership: explicit association can restore its one
+confirmed saved capture; other unproven legacy intervals remain unavailable.
+See [WTR.17](../specs/WTR.17-route-recording-history-and-replay.md) and OpenAPI for
+the complete v2 bounds and wire shapes.
 
 This revision does not page query input, translate prompts or render graphs.
 Saved absolute and rolling queries are part of this contract.
@@ -1100,15 +1151,15 @@ them. Public events for rule transitions keep their existing event contract.
 ## Source references
 
 The selected driver and its direct API are described by the
-[Exqlite 0.40.0 package](https://hex.pm/packages/exqlite/0.40.0) and
-[driver documentation](https://exqlite.hexdocs.pm/0.40.0/Exqlite.Sqlite3.html).
+[Exqlite 0.42.0 package](https://hex.pm/packages/exqlite/0.42.0) and
+[driver documentation](https://hexdocs.pm/exqlite/0.42.0/Exqlite.Sqlite3.html).
 Native source/version and executed platform evidence are recorded with each
 acceptance batch. Full-disk tests use SQLite's real page ceiling as well as
 injected commit boundaries; these are not physical power-cut tests.
 
 The listener options follow the pinned
-[Bandit source contract](https://hex.pm/packages/bandit/1.12.5/files/lib/bandit.ex),
+[Bandit source contract](https://hex.pm/packages/bandit/1.13.1/files/lib/bandit.ex),
 [Plug connection contract](https://hex.pm/packages/plug/1.20.3/files/lib/plug/conn.ex)
-and [Thousand Island connection limits](https://thousand-island.hexdocs.pm/1.5.0/ThousandIsland.html).
+and [Thousand Island connection limits](https://thousand-island.hexdocs.pm/1.6.0/ThousandIsland.html).
 The OpenAPI audit and exchange validator are development tools, not service
 runtime processes.

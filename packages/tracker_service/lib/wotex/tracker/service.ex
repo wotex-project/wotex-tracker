@@ -27,6 +27,7 @@ defmodule Wotex.Tracker.Service do
     Enrollment,
     Events,
     History,
+    HistoryManagement,
     Identifier,
     Import,
     Interaction,
@@ -34,6 +35,8 @@ defmodule Wotex.Tracker.Service do
     NotificationEndpoint,
     OwnerPresence,
     Projection,
+    RecordedHistory,
+    RecordingExport,
     Result,
     RouteHistory,
     RuleDefinition,
@@ -48,7 +51,7 @@ defmodule Wotex.Tracker.Service do
   @maximum_time 9_007_199_254_740_991
   @packaged_contracts [:ruuvi_raw_v2, :teltonika_tat140_codec8e, :teltonika_atc700_codec8e]
 
-  @resources ~w(observations resolutions evidence state enrollments things saved_queries rules policies alerts arming owner_presence)
+  @resources ~w(observations resolutions evidence state enrollments things saved_queries rules policies alerts arming owner_presence history_policies)
   @derive {Inspect, only: [:base_url]}
   @enforce_keys [:store, :credentials, :catalogue, :model, :decoders, :base_url]
   defstruct @enforce_keys ++
@@ -512,10 +515,63 @@ defmodule Wotex.Tracker.Service do
   def route_history(service, token, scope, request, now) do
     result =
       with {:ok, access} <- authorize(service, token, scope, "read", "route_history", now),
-           do: RouteHistory.run(service, access, request, now)
+           do: route_history_projection(service, access, request, now)
 
     Result.normalize(result)
   end
+
+  defp route_history_projection(
+         service,
+         access,
+         %{"schema" => "wtr.route-history-request.v2"} = request,
+         now
+       ),
+       do: RecordedHistory.run(service, access, request, now)
+
+  defp route_history_projection(service, access, request, now),
+    do: RouteHistory.run(service, access, request, now)
+
+  @doc "Finds recorded days and the latest report time under current read authority."
+  @spec route_days(t(), String.t(), String.t(), map(), integer()) ::
+          {:ok, map()} | {:error, map()}
+  def route_days(service, token, scope, request, now) do
+    result =
+      with {:ok, access} <- authorize(service, token, scope, "read", "route_history", now),
+           do: RecordedHistory.days(service, access, request, now)
+
+    Result.normalize(result)
+  end
+
+  @doc "Exports the complete selected recorded window, with no partial-file success."
+  def export_recordings(service, token, scope, request, now) do
+    result =
+      with {:ok, access} <- authorize(service, token, scope, "read", "route_export", now),
+           do: RecordingExport.run(service, access, request, now)
+
+    Result.normalize(result)
+  end
+
+  @doc "Sets rolling route-recording retention for one tracker."
+  def save_history_retention(service, token, scope, operation, request, now),
+    do:
+      admin_mutation(
+        service,
+        {token, scope, operation, request, now},
+        HistoryManagement,
+        :save,
+        "history"
+      )
+
+  @doc "Erases route-history position copies in a reception-time interval."
+  def delete_recordings(service, token, scope, operation, request, now),
+    do:
+      admin_mutation(
+        service,
+        {token, scope, operation, request, now},
+        HistoryManagement,
+        :delete,
+        "history"
+      )
 
   @doc "Saves one admitted absolute or rolling query and its closed visualization options."
   @spec save_query(t(), String.t(), String.t(), String.t(), map(), integer()) ::

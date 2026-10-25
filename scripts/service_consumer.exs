@@ -165,7 +165,7 @@ store = Store.handle(pid)
 {:ok, result} = Store.mutate(store, update)
 "committed" = result["outcome"]
 {:ok, ^result} = Store.mutate(store, update)
-{:ok, %{"schema" => "9", "sqlite" => "3.53.4"}} = Store.readiness(store)
+{:ok, %{"schema" => "10", "sqlite" => "3.53.4"}} = Store.readiness(store)
 
 transport_fact = fn id, predicate, kind ->
   {:ok, evidence} =

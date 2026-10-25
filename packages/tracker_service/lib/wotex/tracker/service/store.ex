@@ -28,10 +28,13 @@ defmodule Wotex.Tracker.Service.Store do
     DataDeletion,
     ForwardItem,
     ForwardQueue,
+    HistoryManagement,
+    LiveTracking,
     Operation,
     OperationalTelemetry,
     Publication,
     Read,
+    RecordingRead,
     RuleEvent,
     RuleStore,
     RuleTransition,
@@ -199,6 +202,22 @@ defmodule Wotex.Tracker.Service.Store do
   @doc "Reads bounded ascending record versions, retaining explicit deletion tombstones."
   @spec history(t(), map()) :: {:ok, map()} | {:error, atom()}
   def history(store, query), do: StoreCall.run(store, {:history, query})
+
+  @doc false
+  def recorded_history(store, access, request, generation, position, now),
+    do: StoreCall.run(store, {:recorded_history, access, request, generation, position, now})
+
+  @doc false
+  def recorded_days(store, access, request, now),
+    do: StoreCall.run(store, {:recorded_days, access, request, now})
+
+  @doc false
+  def live_binding(store, access, source, generation, now),
+    do: StoreCall.run(store, {:live_binding, access, source, generation, now})
+
+  @doc false
+  def legacy_route_history(store, access, query, now),
+    do: StoreCall.run(store, {:legacy_route_history, access, query, now})
 
   @doc "Reauthorizes record history inside the same immutable SQLite read snapshot."
   @spec authorized_history(t(), Access.t(), map(), integer()) :: {:ok, map()} | {:error, atom()}
@@ -440,6 +459,7 @@ defmodule Wotex.Tracker.Service.Store do
 
         for [scope] <- SQL.rows!(state.db, "SELECT scope FROM scopes ORDER BY scope") do
           DataDeletion.enforce(state.db, scope, now, state.options)
+          HistoryManagement.enforce(state.db, scope, now, state.options)
         end
       end)
 
@@ -553,12 +573,31 @@ defmodule Wotex.Tracker.Service.Store do
           state.options
         )
 
+        HistoryManagement.enforce(
+          state.db,
+          scope,
+          Authority.now(state.options, now),
+          state.options
+        )
+
       nil ->
         :ok
     end
   end
 
   defp retention_context({:authorized_operation, access, _id, now}),
+    do: {access_scope(access), now}
+
+  defp retention_context({:recorded_history, access, _request, _generation, _position, now}),
+    do: {access_scope(access), now}
+
+  defp retention_context({:recorded_days, access, _request, now}),
+    do: {access_scope(access), now}
+
+  defp retention_context({:live_binding, access, _source, _generation, now}),
+    do: {access_scope(access), now}
+
+  defp retention_context({:legacy_route_history, access, _query, now}),
     do: {access_scope(access), now}
 
   defp retention_context({:replay, access, _permission, _intent, now}),
@@ -676,6 +715,38 @@ defmodule Wotex.Tracker.Service.Store do
       })
 
   defp dispatch({:history, query}, state), do: Read.history(state.db, query)
+
+  defp dispatch({:recorded_history, access, request, generation, position, now}, state),
+    do: RecordingRead.history(state.db, access, request, generation, position, now, state.options)
+
+  defp dispatch({:recorded_days, access, request, now}, state),
+    do: RecordingRead.days(state.db, access, request, now, state.options)
+
+  defp dispatch({:legacy_route_history, access, query, now}, state) do
+    Read.history(state.db, query, fn ->
+      Authority.check!(
+        state.db,
+        state.options.credentials,
+        access,
+        access.scope,
+        "read",
+        Authority.now(state.options, now)
+      )
+
+      HistoryManagement.require_legacy_safe!(state.db, access.scope, query.id, query.generation)
+    end)
+  end
+
+  defp dispatch({:live_binding, access, source, generation, now}, state),
+    do:
+      LiveTracking.binding(
+        state.db,
+        access,
+        source,
+        generation,
+        now,
+        state.options
+      )
 
   defp dispatch({:authorized_history, access, permission, query, now}, state),
     do:
@@ -980,8 +1051,6 @@ defmodule Wotex.Tracker.Service.Store do
       end
     end
   end
-
-  defp schedule_retention(%{options: %{domain_inactivity_retention_ms: nil}} = state), do: state
 
   defp schedule_retention(state) do
     Process.send_after(self(), :enforce_domain_retention, state.options.retention_check_ms)

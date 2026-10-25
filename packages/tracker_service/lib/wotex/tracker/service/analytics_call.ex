@@ -3,7 +3,7 @@ defmodule Wotex.Tracker.Service.AnalyticsCall do
 
   alias Exqlite.Sqlite3
   alias Wotex.Tracker.QuerySpec
-  alias Wotex.Tracker.Service.{Access, Analytics, Authority, OperationalTelemetry, SQL}
+  alias Wotex.Tracker.Service.{Access, Analytics, Authority, OperationalTelemetry, Schema, SQL}
 
   @global_limit 8
   @principal_limit 2
@@ -253,8 +253,10 @@ defmodule Wotex.Tracker.Service.AnalyticsCall do
   end
 
   defp require_schema!(db) do
+    expected = Schema.current_version()
+
     case {SQL.rows!(db, "PRAGMA application_id"), SQL.rows!(db, "PRAGMA user_version")} do
-      {[[1_465_143_857]], [[9]]} -> :ok
+      {[[1_465_143_857]], [[^expected]]} -> :ok
       _ -> throw({:storage, :unsupported_schema})
     end
   end

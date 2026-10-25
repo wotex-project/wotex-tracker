@@ -116,10 +116,9 @@ defmodule Wotex.Tracker.Service.RouteHistory do
   end
 
   defp history(service, access, admitted, generation, after_generation, now) do
-    Store.authorized_history(
+    Store.legacy_route_history(
       service.store,
       access,
-      "read",
       %{
         scope: access.scope,
         kind: "evidence",

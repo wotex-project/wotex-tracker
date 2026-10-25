@@ -3,6 +3,7 @@ defmodule Wotex.Tracker.HTTPConsumer do
 
   alias ExJsonSchema.{Schema, Validator}
   alias Wotex.Tracker.Service.{Codec, Identifier}
+  import Bitwise
 
   @body_limit 4_194_304
   @payload "BRL8U5TDfAAE//wEDKw2QgDNy7gzTIhP"
@@ -39,7 +40,147 @@ defmodule Wotex.Tracker.HTTPConsumer do
     })
   end
 
+  defp run(context, %{"mode" => "history_management"} = descriptor) do
+    prefix = "/api/v1/scopes/" <> encode_segment(context.scope)
+    now = descriptor["now"]
+    thing = record_over_http(context, prefix, now)
+
+    input = %{
+      "schema" => "wtr.route-history-request.v2",
+      "thing_id" => thing,
+      "from_at" => now,
+      "to_at" => now + 86_400_000,
+      "event_time" => "reported_fix",
+      "qualities" => ["valid"],
+      "max_gap_ms" => 1_800_000,
+      "max_gap_m" => 10_000,
+      "page_size" => 1,
+      "direction" => "forward",
+      "cursor" => nil
+    }
+
+    first = data(context, "page_route", prefix <> "/routes/pages", body: input, who: :reader)
+
+    complete =
+      data(context, "export_recordings", prefix <> "/routes/export", body: input, who: :reader)
+
+    4 = length(complete["records"])
+    3 = complete["route"]["point_count"]
+    false = Map.has_key?(complete, "cursor")
+    retention = %{"thing_id" => thing, "retention_days" => 30, "expected_generation" => "3"}
+
+    request(context, "save_history_retention", prefix <> "/history_retention",
+      body: retention,
+      who: :reader,
+      status: 403
+    )
+
+    data(context, "save_history_retention", prefix <> "/history_retention", body: retention)
+
+    %{"value" => %{"retention_days" => 30}} =
+      data(
+        context,
+        "get_history_policies",
+        prefix <> "/history_policies/" <> encode_segment(thing),
+        who: :reader
+      )
+
+    deletion = %{
+      "thing_id" => thing,
+      "from_at" => now + 60_000,
+      "to_at" => now + 60_001,
+      "confirmation" => "delete route recordings",
+      "expected_generation" => "4"
+    }
+
+    operation = Identifier.uuid()
+
+    receipt =
+      data(context, "delete_recordings", prefix <> "/recording_deletions",
+        body: deletion,
+        operation: operation
+      )
+
+    ^receipt =
+      data(context, "delete_recordings", prefix <> "/recording_deletions",
+        body: deletion,
+        operation: operation
+      )
+
+    request(context, "page_route", prefix <> "/routes/pages",
+      body: %{input | "cursor" => first["cursor"]},
+      who: :reader,
+      status: 410
+    )
+
+    %{"route" => %{"point_count" => 0}, "records" => reports} =
+      data(context, "export_recordings", prefix <> "/routes/export", body: input, who: :reader)
+
+    true = Enum.all?(reports, &(&1["positions"] == [] and &1["reason"] == "history_deleted"))
+
+    IO.puts(
+      "HTTP_CONSUMER_PASS history_management=true complete_export=true deletion=true cursor_expiry=true openapi=true"
+    )
+  end
+
   # Rule status needs host-seeded rule transitions, so it runs against a separate store.
+  defp run(context, %{"mode" => "recording"} = descriptor) do
+    prefix = "/api/v1/scopes/" <> encode_segment(context.scope)
+    now = descriptor["now"]
+    thing = descriptor["thing"] || record_over_http(context, prefix, now)
+
+    input = %{
+      "schema" => "wtr.route-history-request.v2",
+      "thing_id" => thing,
+      "from_at" => now,
+      "to_at" => now + 86_400_000,
+      "event_time" => "reported_fix",
+      "qualities" => ["valid"],
+      "max_gap_ms" => 1_800_000,
+      "max_gap_m" => 10_000,
+      "page_size" => 100,
+      "direction" => "forward",
+      "cursor" => nil
+    }
+
+    {reply, bytes} =
+      request(context, "page_route", prefix <> "/routes/pages", body: input, who: :reader)
+
+    %{"records" => reports, "route" => route} = reply["data"]
+    4 = length(reports)
+    [2, 1] = Enum.map(route["segments"], & &1["point_count"])
+    1 = route["excluded_count"]
+    true = Enum.all?(reports, &(&1["fix_clock"] != "trusted"))
+
+    for private <- [
+          "private-recording-",
+          String.duplicate("a", 64),
+          "source_key",
+          "observation_id"
+        ] do
+      false = String.contains?(bytes, private)
+    end
+
+    days =
+      input
+      |> Map.drop(~w(page_size direction cursor))
+      |> Map.put("schema", "wtr.route-days-request.v2")
+
+    %{"days" => [%{"report_count" => 4}]} =
+      data(context, "recorded_route_days", prefix <> "/routes/days", body: days, who: :reader)
+
+    %{"route" => %{"point_count" => 0}} =
+      data(context, "page_route", prefix <> "/routes/pages",
+        body: Map.put(input, "event_time", "trusted_fix"),
+        who: :reader
+      )
+
+    IO.puts(
+      "HTTP_CONSUMER_PASS recording=true openapi=true reports=4 segments=2 private_ids=false thing=" <>
+        thing
+    )
+  end
+
   defp run(context, %{"mode" => "rules"}) do
     rule_workflow(context, context.scope)
     IO.puts("HTTP_CONSUMER_PASS openapi=true rule_status=true alerts=true")
@@ -1233,6 +1374,84 @@ defmodule Wotex.Tracker.HTTPConsumer do
   end
 
   # Observation time follows the peer clock so time-bounded rules evaluate a fresh reading.
+  defp record_over_http(context, prefix, now) do
+    capture = recorded_observation("private-recording-first", now, [{now, 9}, {now + 1000, 9}])
+    body = %{"observation" => capture, "expected_generation" => "0"}
+
+    %{"data" => %{"observation_id" => observation}} =
+      data(context, "import_observation", prefix <> "/observations", body: body)
+
+    %{"data" => %{"thing_id" => thing}} =
+      data(context, "enroll", prefix <> "/enrollments",
+        body: %{
+          "observation_id" => observation,
+          "title" => "Recorded tracker",
+          "owner_confirmed" => true,
+          "expected_generation" => "1"
+        }
+      )
+
+    later =
+      recorded_observation("private-recording-later", now, [{now + 2000, 0}, {now + 3000, 9}])
+
+    input = %{"observation" => later, "expected_generation" => "2"}
+    operation = Identifier.uuid()
+
+    receipt =
+      data(context, "import_observation", prefix <> "/observations",
+        body: input,
+        operation: operation
+      )
+
+    ^receipt =
+      data(context, "import_observation", prefix <> "/observations",
+        body: input,
+        operation: operation
+      )
+
+    thing
+  end
+
+  # Independent synthetic wire encoder: no production decoder, archive or route
+  # projection is invoked by this consumer. Every exchange validates OpenAPI.
+  defp recorded_observation(id, now, reports) do
+    records =
+      Enum.map_join(reports, fn {at, satellites} ->
+        <<at::64, 0, 180_595_000::signed-32, 593_193_000::signed-32, 12::16, 90::16, satellites,
+          12::16, 0::16, 0::16, 0::16, 0::16, 0::16, 0::16, 0::16>>
+      end)
+
+    data = <<0x8E, length(reports), records::binary, length(reports)>>
+
+    checksum =
+      Enum.reduce(:binary.bin_to_list(data), 0, fn byte, crc ->
+        Enum.reduce(1..8, bxor(crc, byte), &recording_crc_bit/2)
+      end)
+
+    frame = <<0::32, byte_size(data)::32, data::binary, checksum::32>>
+
+    %{
+      "schema" => "wtr.observation.v1",
+      "id" => id,
+      "observed_at" => now + 60_000,
+      "ingress" => "cellular",
+      "source" => %{"adapter" => "teltonika-tcp"},
+      "addressing" => %{"identity_digest" => String.duplicate("a", 64)},
+      "radio" => %{},
+      "transport" => %{"codec" => 0x8E, "record_count" => length(reports)},
+      "provenance" => %{
+        "protocol" => "teltonika-codec8-extended",
+        "configured_profile" => "teltonika.tat140.codec8e",
+        "identity_assurance" => "configured-routing-identifier",
+        "kind" => "independent-http-fixture"
+      },
+      "payload" => %{"kind" => "bytes", "encoding" => "base64", "data" => Base.encode64(frame)}
+    }
+  end
+
+  defp recording_crc_bit(_, n),
+    do: if(band(n, 1) == 1, do: bxor(bsr(n, 1), 0xA001), else: bsr(n, 1))
+
   defp observation(id, now) do
     %{
       "schema" => "wtr.observation.v1",

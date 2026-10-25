@@ -34,7 +34,9 @@ defmodule Wotex.Tracker.Service.HTTP.Router do
     "owner_presence" => {:admit_owner_presence, "admin"},
     "notification_endpoints" => {:register_notification_endpoint, "admin"},
     "notification_endpoint_deletions" => {:unregister_notification_endpoint, "admin"},
-    "domain_data_deletions" => {:delete_domain_data, "admin"}
+    "domain_data_deletions" => {:delete_domain_data, "admin"},
+    "history_retention" => {:save_history_retention, "admin"},
+    "recording_deletions" => {:delete_recordings, "admin"}
   }
 
   @impl true
@@ -253,14 +255,21 @@ defmodule Wotex.Tracker.Service.HTTP.Router do
 
   defp scoped(
          %{method: "POST"} = conn,
-         ["routes", "pages"],
+         ["routes", operation],
          params,
          {service, token, scope, now}
        )
-       when map_size(params) == 0 do
+       when map_size(params) == 0 and operation in ["pages", "days", "export"] do
     with {:ok, _} <- Service.authorize(service, token, scope, "read", now),
          {:ok, body, conn} <- Wire.body(conn) do
-      {conn, Service.route_history(service, token, scope, body, now)}
+      result =
+        case operation do
+          "days" -> Service.route_days(service, token, scope, body, now)
+          "export" -> Service.export_recordings(service, token, scope, body, now)
+          "pages" -> Service.route_history(service, token, scope, body, now)
+        end
+
+      {conn, result}
     else
       {:error, code, conn} -> {conn, Wire.error(code)}
       error -> {conn, normalize(error)}

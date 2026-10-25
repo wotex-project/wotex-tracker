@@ -89,7 +89,7 @@
                           "const": true
                         },
                         "schema": {
-                          "const": "9"
+                          "const": "10"
                         },
                         "sqlite": {
                           "type": "string",
@@ -688,7 +688,7 @@
     "/api/v1/scopes/{scope}/routes/pages": {
       "post": {
         "operationId": "page_route",
-        "description": "Project one bounded retained-evidence page into gap-honest route segments at the first request's committed generation. The encrypted cursor binds the exact Thing, time window, clock and quality policy, gap limits, page size, principal, scope and generation for seven days. Every continuation rechecks current read authority. Public points preserve qualified coordinates, source, quality, stated accuracy and time basis while pseudonymizing private evidence identities. Missing or ambiguous position materialisations and rejected samples remain explicit and split segments. This read-only POST does not use an Idempotency-Key.",
+        "description": "Project one bounded retained-evidence page into gap-honest route segments at the first request's committed generation. The encrypted cursor binds the exact Thing, time window, clock and quality policy, gap limits, page size, principal, scope and generation for seven days. Every continuation rechecks current read authority. Public points preserve qualified coordinates, source, quality, stated accuracy and time basis while pseudonymizing private evidence identities. Missing or ambiguous position materialisations and rejected samples remain explicit and split segments. This read-only POST does not use an Idempotency-Key. The explicit v2 request reads the automatic per-record archive; it preserves source-association epochs, device clock status and page-local breaks. The v1 request remains unchanged.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Scope"
@@ -706,7 +706,14 @@
                       "const": "wtr.response.v1"
                     },
                     "data": {
-                      "$ref": "#/components/schemas/RoutePage"
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/RoutePage"
+                        },
+                        {
+                          "$ref": "#/components/schemas/RecordedRoutePage"
+                        }
+                      ]
                     }
                   },
                   "required": [
@@ -734,7 +741,14 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RoutePageRequest"
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/RoutePageRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RecordedRouteRequest"
+                  }
+                ]
               }
             }
           },
@@ -888,16 +902,6 @@
               }
             }
           },
-          "default": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "202": {
             "description": "Response",
             "content": {
@@ -920,6 +924,16 @@
                 }
               }
             }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         },
         "requestBody": {
@@ -932,7 +946,8 @@
             }
           },
           "description": "At most 1 MiB, UTF-8 JSON; duplicate keys and unknown fields are rejected."
-        }
+        },
+        "description": " Configured cellular ingress also advances the actively associated, provisioned Thing state and evaluates its existing protection rules atomically. Late receiver observations remain archived without regressing current state. Final-record clock qualification is preserved. This requires ingest authority and does not grant enrollment or policy-editing authority."
       }
     },
     "/api/v1/scopes/{scope}/observations/{id}": {
@@ -2316,16 +2331,6 @@
               }
             }
           },
-          "default": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "202": {
             "description": "Response",
             "content": {
@@ -2345,6 +2350,16 @@
                     "data"
                   ],
                   "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -3070,16 +3085,6 @@
               }
             }
           },
-          "default": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "202": {
             "description": "Response",
             "content": {
@@ -3099,6 +3104,16 @@
                     "data"
                   ],
                   "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -3792,16 +3807,6 @@
               }
             }
           },
-          "default": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "202": {
             "description": "Response",
             "content": {
@@ -3821,6 +3826,16 @@
                     "data"
                   ],
                   "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -5030,16 +5045,6 @@
               }
             }
           },
-          "default": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "202": {
             "description": "Response",
             "content": {
@@ -5059,6 +5064,16 @@
                     "data"
                   ],
                   "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -5113,16 +5128,6 @@
               }
             }
           },
-          "default": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "202": {
             "description": "Response",
             "content": {
@@ -5142,6 +5147,16 @@
                     "data"
                   ],
                   "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -5195,16 +5210,6 @@
               }
             }
           },
-          "default": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "202": {
             "description": "Response",
             "content": {
@@ -5224,6 +5229,16 @@
                     "data"
                   ],
                   "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -5277,16 +5292,6 @@
               }
             }
           },
-          "default": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "202": {
             "description": "Response",
             "content": {
@@ -5306,6 +5311,16 @@
                     "data"
                   ],
                   "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -5360,16 +5375,6 @@
               }
             }
           },
-          "default": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "202": {
             "description": "Response",
             "content": {
@@ -5389,6 +5394,16 @@
                     "data"
                   ],
                   "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -5442,16 +5457,6 @@
               }
             }
           },
-          "default": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "202": {
             "description": "Response",
             "content": {
@@ -5471,6 +5476,16 @@
                     "data"
                   ],
                   "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -6318,16 +6333,6 @@
               }
             }
           },
-          "default": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "202": {
             "description": "Response",
             "content": {
@@ -6347,6 +6352,16 @@
                     "data"
                   ],
                   "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -6787,6 +6802,623 @@
           }
         },
         "security": []
+      }
+    },
+    "/api/v1/scopes/{scope}/routes/days": {
+      "post": {
+        "operationId": "recorded_route_days",
+        "description": "Read report counts by UTC day and latest recorded event time from indexed source-association history. Counts include unqualified reports and do not claim trips or route completeness.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Scope"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "const": "wtr.response.v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RecordedDays"
+                    }
+                  },
+                  "required": [
+                    "schema",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordedDaysRequest"
+              }
+            }
+          },
+          "description": "At most 1 MiB, UTF-8 JSON; duplicate keys and unknown fields are rejected. The time window is half-open: from_at is included and to_at is excluded."
+        }
+      }
+    },
+    "/api/v1/scopes/{scope}/history_retention": {
+      "post": {
+        "operationId": "save_history_retention",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Scope"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "const": "wtr.response.v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Receipt"
+                    }
+                  },
+                  "required": [
+                    "schema",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "const": "wtr.response.v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Receipt"
+                    }
+                  },
+                  "required": [
+                    "schema",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HistoryRetentionRequest"
+              }
+            }
+          },
+          "description": "Closed bounded request with current expected_generation and Idempotency-Key."
+        },
+        "description": "Administrator route-history management. Only route-recording position copies are erased. Minimal position-free break markers remain; operational evidence, backups and downloaded exports have separate policies. Retention uses receiver time; deletion intervals are half-open and at most 366 days. Old recorded-route cursors expire after any removal."
+      }
+    },
+    "/api/v1/scopes/{scope}/recording_deletions": {
+      "post": {
+        "operationId": "delete_recordings",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Scope"
+          },
+          {
+            "$ref": "#/components/parameters/Idempotency"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "const": "wtr.response.v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Receipt"
+                    }
+                  },
+                  "required": [
+                    "schema",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "const": "wtr.response.v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Receipt"
+                    }
+                  },
+                  "required": [
+                    "schema",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordingDeletionRequest"
+              }
+            }
+          },
+          "description": "Closed bounded request with current expected_generation and Idempotency-Key."
+        },
+        "description": "Administrator route-history management. Only route-recording position copies are erased. Minimal position-free break markers remain; operational evidence, backups and downloaded exports have separate policies. Retention uses receiver time; deletion intervals are half-open and at most 366 days. Old recorded-route cursors expire after any removal."
+      }
+    },
+    "/api/v1/scopes/{scope}/history_policies": {
+      "get": {
+        "operationId": "list_history_policies",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Scope"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "const": "wtr.response.v1"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 256,
+                                "x-max-utf8-bytes": 256
+                              },
+                              "generation": {
+                                "type": "string",
+                                "pattern": "^(0|[1-9][0-9]{0,18})$",
+                                "description": "Canonical decimal integer below 9223372036854775807."
+                              },
+                              "value": {
+                                "$ref": "#/components/schemas/HistoryRetention"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "generation",
+                              "value"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 100
+                        },
+                        "generation": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]{0,18})$",
+                          "description": "Canonical decimal integer below 9223372036854775807."
+                        },
+                        "cursor": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4096,
+                              "pattern": "^wtrc1\\.[A-Za-z0-9_-]+$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "stream_cursor": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096,
+                          "pattern": "^wtrc1\\.[A-Za-z0-9_-]+$"
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "generation",
+                        "cursor",
+                        "stream_cursor"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "schema",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scopes/{scope}/history_policies/{id}": {
+      "get": {
+        "operationId": "get_history_policies",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Scope"
+          },
+          {
+            "$ref": "#/components/parameters/ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "const": "wtr.response.v1"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 256,
+                          "x-max-utf8-bytes": 256
+                        },
+                        "generation": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]{0,18})$",
+                          "description": "Canonical decimal integer below 9223372036854775807."
+                        },
+                        "value": {
+                          "$ref": "#/components/schemas/HistoryRetention"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "generation",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "schema",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scopes/{scope}/history_policies/{id}/history": {
+      "get": {
+        "operationId": "history_history_policies",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Scope"
+          },
+          {
+            "$ref": "#/components/parameters/ID"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "const": "wtr.response.v1"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 256,
+                                    "x-max-utf8-bytes": 256
+                                  },
+                                  "generation": {
+                                    "type": "string",
+                                    "pattern": "^(0|[1-9][0-9]{0,18})$",
+                                    "description": "Canonical decimal integer below 9223372036854775807."
+                                  },
+                                  "value": {
+                                    "$ref": "#/components/schemas/HistoryRetention"
+                                  },
+                                  "deleted": {
+                                    "const": false
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "generation",
+                                  "value",
+                                  "deleted"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 256,
+                                    "x-max-utf8-bytes": 256
+                                  },
+                                  "generation": {
+                                    "type": "string",
+                                    "pattern": "^(0|[1-9][0-9]{0,18})$",
+                                    "description": "Canonical decimal integer below 9223372036854775807."
+                                  },
+                                  "deleted": {
+                                    "const": true
+                                  },
+                                  "value": {
+                                    "type": "null"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "generation",
+                                  "deleted",
+                                  "value"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          },
+                          "maxItems": 100
+                        },
+                        "generation": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]{0,18})$",
+                          "description": "Canonical decimal integer below 9223372036854775807."
+                        },
+                        "cursor": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 4096,
+                              "pattern": "^wtrc1\\.[A-Za-z0-9_-]+$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "stream_cursor": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096,
+                          "pattern": "^wtrc1\\.[A-Za-z0-9_-]+$"
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "generation",
+                        "cursor",
+                        "stream_cursor"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "schema",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Ascending immutable committed resource versions, including explicit deletion tombstones. Cursor binds principal, scope, resource, ID, snapshot generation and page size for seven days. Later commits are excluded; stream_cursor starts after the same snapshot. Missing history returns 404. Record storage has a fixed capacity and no automatic historical deletion in schema 6."
+      }
+    },
+    "/api/v1/scopes/{scope}/routes/export": {
+      "post": {
+        "operationId": "export_recordings",
+        "description": "Complete recorded-route window export at one immutable snapshot, reauthorized for every page. At most 2000 reports and 3 MB. Larger windows fail with export_limit and never return a partial file. Reconstruction preserves all evidence gaps across page boundaries. No continuation cursor is exported.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Scope"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "const": "wtr.response.v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/RecordingExport"
+                    }
+                  },
+                  "required": [
+                    "schema",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordedRouteRequest"
+              }
+            }
+          },
+          "description": "At most 1 MiB, UTF-8 JSON; duplicate keys and unknown fields are rejected. The time window is half-open: from_at is included and to_at is excluded."
+        }
       }
     }
   },
@@ -8379,6 +9011,104 @@
               "$ref": "#/components/schemas/PublicPosition"
             },
             "maxItems": 64
+          },
+          "binding_observation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "records": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "schema": {
+                  "const": "wtr.cellular-record-public.v1"
+                },
+                "index": {
+                  "$ref": "#/components/schemas/Scalar"
+                },
+                "timestamp_ms": {
+                  "$ref": "#/components/schemas/Scalar"
+                },
+                "priority": {
+                  "enum": [
+                    "low",
+                    "high",
+                    "panic"
+                  ]
+                },
+                "measurements": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256,
+                        "x-max-utf8-bytes": 256
+                      },
+                      "unit": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256,
+                        "x-max-utf8-bytes": 256
+                      },
+                      "value": {
+                        "$ref": "#/components/schemas/Scalar"
+                      },
+                      "availability": {
+                        "enum": [
+                          "available",
+                          "unavailable"
+                        ]
+                      },
+                      "quality": {
+                        "enum": [
+                          "valid",
+                          "suspect",
+                          "unavailable"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256,
+                        "x-max-utf8-bytes": 256
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "unit",
+                      "value",
+                      "availability",
+                      "quality",
+                      "reason"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 256
+                },
+                "positions": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PublicPosition"
+                  },
+                  "maxItems": 64
+                }
+              },
+              "required": [
+                "schema",
+                "index",
+                "timestamp_ms",
+                "priority",
+                "measurements",
+                "positions"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [
@@ -8598,10 +9328,11 @@
                 "enum": [
                   "observation.admitted",
                   "enrollment.changed",
-            "thing.changed",
-            "query.changed",
-            "access.revoked",
-            "privacy.data_deleted"
+                  "thing.changed",
+                  "query.changed",
+                  "access.revoked",
+                  "privacy.data_deleted",
+                  "history.changed"
                 ]
               },
               "data": {
@@ -8825,7 +9556,10 @@
                       },
                       "action": {
                         "type": "string",
-                        "enum": ["saved", "deleted"]
+                        "enum": [
+                          "saved",
+                          "deleted"
+                        ]
                       }
                     },
                     "required": [
@@ -8843,7 +9577,10 @@
                       },
                       "action": {
                         "type": "string",
-                        "enum": ["saved", "deleted"]
+                        "enum": [
+                          "saved",
+                          "deleted"
+                        ]
                       }
                     },
                     "required": [
@@ -8860,7 +9597,10 @@
                         "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
                       },
                       "status": {
-                        "enum": ["armed", "disarmed"]
+                        "enum": [
+                          "armed",
+                          "disarmed"
+                        ]
                       }
                     },
                     "required": [
@@ -8877,7 +9617,11 @@
                         "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
                       },
                       "status": {
-                        "enum": ["present", "absent", "unknown"]
+                        "enum": [
+                          "present",
+                          "absent",
+                          "unknown"
+                        ]
                       },
                       "observed_at": {
                         "type": "integer",
@@ -8935,6 +9679,30 @@
                   },
                   {
                     "$ref": "#/components/schemas/DomainDataDeletion"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "thing_id": {
+                        "type": "string",
+                        "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                      },
+                      "action": {
+                        "enum": [
+                          "retention_saved",
+                          "recordings_deleted"
+                        ]
+                      },
+                      "deletion_scope": {
+                        "const": "route_recordings_only"
+                      }
+                    },
+                    "required": [
+                      "thing_id",
+                      "action",
+                      "deletion_scope"
+                    ],
+                    "additionalProperties": false
                   }
                 ]
               }
@@ -8994,7 +9762,8 @@
                   "invalid_header",
                   "unsupported_version",
                   "method_not_allowed",
-                  "internal_error"
+                  "internal_error",
+                  "export_limit"
                 ]
               },
               "path": {
@@ -12891,6 +13660,1208 @@
         "required": [
           "id",
           "expected_generation"
+        ],
+        "additionalProperties": false
+      },
+      "RecordedRouteRequest": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.route-history-request.v2"
+          },
+          "thing_id": {
+            "type": "string",
+            "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "from_at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "to_at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "event_time": {
+            "enum": [
+              "trusted_fix",
+              "trusted_fix_or_receiver",
+              "reported_fix"
+            ]
+          },
+          "qualities": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "valid",
+                "suspect"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "max_gap_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2678400000
+          },
+          "max_gap_m": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 40100000
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096,
+                "pattern": "^wtrc1\\.[A-Za-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "direction": {
+            "enum": [
+              "forward",
+              "backward"
+            ]
+          },
+          "anchor_report": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^wtr1_[A-Za-z0-9_-]{43}$",
+            "description": "Optional report anchor for a fresh traversal. Resolve only inside the authorized Thing, window and snapshot; all continuations retain this exact request."
+          }
+        },
+        "required": [
+          "schema",
+          "thing_id",
+          "from_at",
+          "to_at",
+          "event_time",
+          "qualities",
+          "max_gap_ms",
+          "max_gap_m",
+          "page_size",
+          "cursor",
+          "direction"
+        ],
+        "additionalProperties": false,
+        "description": "Half-open UTC window, at most 31 days; all record types consume page capacity. reported_fix preserves device clock qualification and is display-only."
+      },
+      "RecordedRoutePolicy": {
+        "type": "object",
+        "properties": {
+          "event_time": {
+            "enum": [
+              "trusted_fix",
+              "trusted_fix_or_receiver",
+              "reported_fix"
+            ]
+          },
+          "qualities": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "valid",
+                "suspect"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "max_gap_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2678400000
+          },
+          "max_gap_m": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 40100000
+          }
+        },
+        "required": [
+          "event_time",
+          "qualities",
+          "max_gap_ms",
+          "max_gap_m"
+        ],
+        "additionalProperties": false
+      },
+      "RecordedReport": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.recorded-report.v2"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "epoch_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "ordinal": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99
+          },
+          "received_at": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "device_at": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "fix_at": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "fix_clock": {
+            "enum": [
+              "trusted",
+              "untrusted",
+              "unknown"
+            ]
+          },
+          "event_at": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "event_time_basis": {
+            "enum": [
+              "reported_fix",
+              "fix",
+              "receiver",
+              "record_time",
+              "reception_for_rejection",
+              "receiver_for_exclusion"
+            ]
+          },
+          "eligibility": {
+            "enum": [
+              "eligible",
+              "rejected",
+              "excluded"
+            ]
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "positions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublicPosition"
+            },
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "schema",
+          "id",
+          "epoch_id",
+          "ordinal",
+          "received_at",
+          "device_at",
+          "fix_at",
+          "fix_clock",
+          "event_at",
+          "event_time_basis",
+          "eligibility",
+          "reason",
+          "positions"
+        ],
+        "additionalProperties": false
+      },
+      "RecordedRoutePoint": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.recorded-route-point.v2"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^wtr1_[A-Za-z0-9_-]+$"
+          },
+          "latitude": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "longitude": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "horizontal_accuracy_m": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "accuracy_kind": {
+            "enum": [
+              "bound",
+              "estimate",
+              "unknown"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "x-max-utf8-bytes": 256
+          },
+          "quality": {
+            "enum": [
+              "valid",
+              "suspect",
+              "invalid"
+            ]
+          },
+          "event_at": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "event_time_basis": {
+            "enum": [
+              "reported_fix",
+              "fix",
+              "receiver"
+            ]
+          },
+          "received_at": {
+            "$ref": "#/components/schemas/Scalar"
+          }
+        },
+        "required": [
+          "schema",
+          "id",
+          "latitude",
+          "longitude",
+          "horizontal_accuracy_m",
+          "accuracy_kind",
+          "source",
+          "quality",
+          "event_at",
+          "event_time_basis",
+          "received_at"
+        ],
+        "additionalProperties": false
+      },
+      "RecordedRouteSegment": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.recorded-route-segment.v2"
+          },
+          "point_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecordedRoutePoint"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "schema",
+          "point_count",
+          "points"
+        ],
+        "additionalProperties": false
+      },
+      "RecordedRouteBreak": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.recorded-route-break.v2"
+          },
+          "after_point_id": {
+            "type": "string",
+            "pattern": "^wtr1_[A-Za-z0-9_-]+$"
+          },
+          "before_point_id": {
+            "type": "string",
+            "pattern": "^wtr1_[A-Za-z0-9_-]+$"
+          },
+          "after_event_at": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "before_event_at": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "gap_ms": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "center_distance_m": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "reason": {
+            "enum": [
+              "unqualified_reports",
+              "source_association_changed",
+              "time_gap",
+              "distance_gap"
+            ]
+          },
+          "excluded_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^wtr1_[A-Za-z0-9_-]+$"
+            },
+            "maxItems": 100
+          },
+          "rejected_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^wtr1_[A-Za-z0-9_-]+$"
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "schema",
+          "after_point_id",
+          "before_point_id",
+          "after_event_at",
+          "before_event_at",
+          "gap_ms",
+          "center_distance_m",
+          "reason",
+          "excluded_ids",
+          "rejected_ids"
+        ],
+        "additionalProperties": false
+      },
+      "RecordedRouteReplay": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.recorded-route.v2"
+          },
+          "algorithm": {
+            "const": "recorded-reports-gap-honest-v2"
+          },
+          "status": {
+            "enum": [
+              "empty",
+              "partial",
+              "complete"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "no_qualified_positions",
+              "gaps_or_rejections",
+              "all_positions_qualified"
+            ]
+          },
+          "record_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "point_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "segment_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "break_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "rejected_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "excluded_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecordedRouteSegment"
+            },
+            "maxItems": 100
+          },
+          "breaks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecordedRouteBreak"
+            },
+            "maxItems": 100
+          },
+          "rejected": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecordedRejection"
+            },
+            "maxItems": 100
+          },
+          "excluded": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecordedExclusion"
+            },
+            "maxItems": 100
+          },
+          "policy": {
+            "$ref": "#/components/schemas/RecordedRoutePolicy"
+          },
+          "window": {
+            "$ref": "#/components/schemas/RouteWindow"
+          }
+        },
+        "required": [
+          "schema",
+          "algorithm",
+          "status",
+          "reason",
+          "record_count",
+          "sample_count",
+          "point_count",
+          "segment_count",
+          "break_count",
+          "rejected_count",
+          "excluded_count",
+          "segments",
+          "breaks",
+          "rejected",
+          "excluded",
+          "policy",
+          "window"
+        ],
+        "additionalProperties": false
+      },
+      "RecordedRoutePage": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.route-history-page.v2"
+          },
+          "thing_id": {
+            "type": "string",
+            "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "generation": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$"
+          },
+          "window": {
+            "$ref": "#/components/schemas/RouteWindow"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/RecordedRoutePolicy"
+          },
+          "direction": {
+            "enum": [
+              "forward",
+              "backward"
+            ]
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecordedReport"
+            },
+            "maxItems": 100
+          },
+          "route": {
+            "$ref": "#/components/schemas/RecordedRouteReplay"
+          },
+          "coverage": {
+            "enum": [
+              "complete_for_window",
+              "more_pages",
+              "page_only",
+              "no_reports",
+              "unattributable_legacy_data"
+            ]
+          },
+          "continuity": {
+            "const": "page_local_only"
+          },
+          "identity": {
+            "type": "string",
+            "pattern": "^wtr-recorded-route-v2:sha256:[0-9a-f]{64}$"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096,
+                "pattern": "^wtrc1\\.[A-Za-z0-9_-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "schema",
+          "thing_id",
+          "generation",
+          "window",
+          "policy",
+          "direction",
+          "records",
+          "route",
+          "coverage",
+          "continuity",
+          "identity",
+          "cursor"
+        ],
+        "additionalProperties": false
+      },
+      "RecordedDaysRequest": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.route-days-request.v2"
+          },
+          "thing_id": {
+            "type": "string",
+            "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "from_at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "to_at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "event_time": {
+            "enum": [
+              "trusted_fix",
+              "trusted_fix_or_receiver",
+              "reported_fix"
+            ]
+          },
+          "qualities": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "valid",
+                "suspect"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "max_gap_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2678400000
+          },
+          "max_gap_m": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 40100000
+          }
+        },
+        "required": [
+          "schema",
+          "thing_id",
+          "from_at",
+          "to_at",
+          "event_time",
+          "qualities",
+          "max_gap_ms",
+          "max_gap_m"
+        ],
+        "additionalProperties": false
+      },
+      "RecordedDays": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.route-days.v2"
+          },
+          "thing_id": {
+            "type": "string",
+            "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "generation": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$"
+          },
+          "window": {
+            "$ref": "#/components/schemas/RouteWindow"
+          },
+          "event_time": {
+            "enum": [
+              "trusted_fix",
+              "trusted_fix_or_receiver",
+              "reported_fix"
+            ]
+          },
+          "latest_at": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "days": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "object",
+              "properties": {
+                "from_at": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "report_count": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "from_at",
+                "report_count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "coverage": {
+            "enum": [
+              "recorded",
+              "unattributable_legacy_data"
+            ]
+          }
+        },
+        "required": [
+          "schema",
+          "thing_id",
+          "generation",
+          "window",
+          "event_time",
+          "latest_at",
+          "days",
+          "coverage"
+        ],
+        "additionalProperties": false
+      },
+      "RecordedRejection": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.recorded-route-rejection.v2"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^wtr1_[A-Za-z0-9_-]+$"
+          },
+          "received_at": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "x-max-utf8-bytes": 256
+          }
+        },
+        "required": [
+          "schema",
+          "id",
+          "received_at",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "RecordedExclusion": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.recorded-route-exclusion.v2"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^wtr1_[A-Za-z0-9_-]+$"
+          },
+          "received_at": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "reason": {
+            "enum": [
+              "missing_position",
+              "ambiguous_positions",
+              "history_deleted",
+              "history_expired"
+            ]
+          }
+        },
+        "required": [
+          "schema",
+          "id",
+          "received_at",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "HistoryRetentionRequest": {
+        "type": "object",
+        "properties": {
+          "thing_id": {
+            "type": "string",
+            "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "retention_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3650
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expected_generation": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$"
+          }
+        },
+        "required": [
+          "thing_id",
+          "retention_days",
+          "expected_generation"
+        ],
+        "additionalProperties": false
+      },
+      "RecordingDeletionRequest": {
+        "type": "object",
+        "properties": {
+          "thing_id": {
+            "type": "string",
+            "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "from_at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "to_at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "confirmation": {
+            "const": "delete route recordings"
+          },
+          "expected_generation": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$"
+          }
+        },
+        "required": [
+          "thing_id",
+          "from_at",
+          "to_at",
+          "confirmation",
+          "expected_generation"
+        ],
+        "additionalProperties": false
+      },
+      "HistoryRetention": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.history-management.v1"
+          },
+          "thing_id": {
+            "type": "string",
+            "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "retention_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3650
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_at": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "schema",
+          "thing_id",
+          "retention_days",
+          "updated_at"
+        ],
+        "additionalProperties": false
+      },
+      "ExportedRecordedRoute": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.recorded-route.v2"
+          },
+          "algorithm": {
+            "const": "recorded-reports-gap-honest-v2"
+          },
+          "status": {
+            "enum": [
+              "empty",
+              "partial",
+              "complete"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "no_qualified_positions",
+              "gaps_or_rejections",
+              "all_positions_qualified"
+            ]
+          },
+          "record_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "point_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "segment_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "break_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "rejected_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "excluded_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportedRecordedRouteSegment"
+            },
+            "maxItems": 2000
+          },
+          "breaks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportedRecordedRouteBreak"
+            },
+            "maxItems": 2000
+          },
+          "rejected": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportedRecordedRejection"
+            },
+            "maxItems": 2000
+          },
+          "excluded": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportedRecordedExclusion"
+            },
+            "maxItems": 2000
+          },
+          "policy": {
+            "$ref": "#/components/schemas/RecordedRoutePolicy"
+          },
+          "window": {
+            "$ref": "#/components/schemas/RouteWindow"
+          }
+        },
+        "required": [
+          "schema",
+          "algorithm",
+          "status",
+          "reason",
+          "record_count",
+          "sample_count",
+          "point_count",
+          "segment_count",
+          "break_count",
+          "rejected_count",
+          "excluded_count",
+          "segments",
+          "breaks",
+          "rejected",
+          "excluded",
+          "policy",
+          "window"
+        ],
+        "additionalProperties": false
+      },
+      "RecordingExport": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.recorded-route-export.v1"
+          },
+          "thing_id": {
+            "type": "string",
+            "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "generation": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$"
+          },
+          "window": {
+            "$ref": "#/components/schemas/RouteWindow"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/RecordedRoutePolicy"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecordedReport"
+            },
+            "maxItems": 2000
+          },
+          "route": {
+            "$ref": "#/components/schemas/ExportedRecordedRoute"
+          },
+          "coverage": {
+            "const": "complete_for_window"
+          },
+          "continuity": {
+            "const": "complete_window"
+          },
+          "identity": {
+            "type": "string",
+            "pattern": "^wtr-recorded-export-v1:sha256:[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "schema",
+          "thing_id",
+          "generation",
+          "window",
+          "policy",
+          "records",
+          "route",
+          "coverage",
+          "continuity",
+          "identity"
+        ],
+        "additionalProperties": false
+      },
+      "ExportedRecordedRouteSegment": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.recorded-route-segment.v2"
+          },
+          "point_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecordedRoutePoint"
+            },
+            "minItems": 1,
+            "maxItems": 2000
+          }
+        },
+        "required": [
+          "schema",
+          "point_count",
+          "points"
+        ],
+        "additionalProperties": false
+      },
+      "ExportedRecordedRouteBreak": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.recorded-route-break.v2"
+          },
+          "after_point_id": {
+            "type": "string",
+            "pattern": "^wtr1_[A-Za-z0-9_-]+$"
+          },
+          "before_point_id": {
+            "type": "string",
+            "pattern": "^wtr1_[A-Za-z0-9_-]+$"
+          },
+          "after_event_at": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "before_event_at": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "gap_ms": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "center_distance_m": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "reason": {
+            "enum": [
+              "unqualified_reports",
+              "source_association_changed",
+              "time_gap",
+              "distance_gap"
+            ]
+          },
+          "excluded_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^wtr1_[A-Za-z0-9_-]+$"
+            },
+            "maxItems": 2000
+          },
+          "rejected_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^wtr1_[A-Za-z0-9_-]+$"
+            },
+            "maxItems": 2000
+          }
+        },
+        "required": [
+          "schema",
+          "after_point_id",
+          "before_point_id",
+          "after_event_at",
+          "before_event_at",
+          "gap_ms",
+          "center_distance_m",
+          "reason",
+          "excluded_ids",
+          "rejected_ids"
+        ],
+        "additionalProperties": false
+      },
+      "ExportedRecordedRejection": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.recorded-route-rejection.v2"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^wtr1_[A-Za-z0-9_-]+$"
+          },
+          "received_at": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "x-max-utf8-bytes": 256
+          }
+        },
+        "required": [
+          "schema",
+          "id",
+          "received_at",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "ExportedRecordedExclusion": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "wtr.recorded-route-exclusion.v2"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^wtr1_[A-Za-z0-9_-]+$"
+          },
+          "received_at": {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          "reason": {
+            "enum": [
+              "missing_position",
+              "ambiguous_positions",
+              "history_deleted",
+              "history_expired"
+            ]
+          }
+        },
+        "required": [
+          "schema",
+          "id",
+          "received_at",
+          "reason"
         ],
         "additionalProperties": false
       }

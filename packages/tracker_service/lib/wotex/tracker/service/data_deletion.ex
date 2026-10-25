@@ -117,7 +117,9 @@ defmodule Wotex.Tracker.Service.DataDeletion do
   defp retained(db, scope),
     do: %{
       "observations" => count(db, "observations", scope),
-      "record_versions" => count_where(db, "records", "kind!='access'", scope),
+      "record_versions" =>
+        count_where(db, "records", "kind!='access'", scope) +
+          count(db, "route_recordings", scope) + count(db, "route_associations", scope),
       "events" => count(db, "events", scope),
       "publications" => count(db, "publications", scope),
       "queued_deliveries" => count(db, "forward_queue", scope),
@@ -181,7 +183,7 @@ defmodule Wotex.Tracker.Service.DataDeletion do
 
   defp delete_rows(db, scope) do
     for table <-
-          ~w(observations events publications forward_queue action_intents rule_states rule_event_intents operations) do
+          ~w(route_recordings route_associations observations events publications forward_queue action_intents rule_states rule_event_intents operations) do
       SQL.rows!(db, "DELETE FROM #{table} WHERE scope=?", [scope])
     end
 

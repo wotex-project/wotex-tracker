@@ -2,7 +2,16 @@ defmodule Wotex.Tracker.Service.Transaction do
   @moduledoc false
 
   alias Wotex.Tracker.Observation
-  alias Wotex.Tracker.Service.{Authority, Codec, Operation, RuleStore, SQL}
+
+  alias Wotex.Tracker.Service.{
+    Authority,
+    Codec,
+    HistoryManagement,
+    Operation,
+    RecordingStore,
+    RuleStore,
+    SQL
+  }
 
   @retention 604_800_000
 
@@ -132,6 +141,9 @@ defmodule Wotex.Tracker.Service.Transaction do
         Codec.encode!(record.value)
       ])
     end)
+
+    RecordingStore.stage(db, update, generation, options)
+    HistoryManagement.stage(db, update, generation, options)
 
     # Tombstones and replacement records belong to this same transaction.
     fault!(options, :stale_cleanup)

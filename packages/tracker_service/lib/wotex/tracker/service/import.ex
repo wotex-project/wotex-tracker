@@ -2,7 +2,15 @@ defmodule Wotex.Tracker.Service.Import do
   @moduledoc false
 
   alias Wotex.Tracker.{Evidence, Observation}
-  alias Wotex.Tracker.Service.{Codec, DecoderRegistry, OperationalTelemetry, Projection, Update}
+
+  alias Wotex.Tracker.Service.{
+    Codec,
+    DecoderRegistry,
+    LiveTracking,
+    OperationalTelemetry,
+    Projection,
+    Update
+  }
 
   def admit(request) do
     started = System.monotonic_time()
@@ -28,8 +36,12 @@ defmodule Wotex.Tracker.Service.Import do
 
     result =
       case DecoderRegistry.decode(observation, service.catalogue, service.decoders) do
-        {:ok, imported} -> update(service, access, operation, request, now, imported)
-        {:error, _} -> {:error, :invalid_observation}
+        {:ok, imported} ->
+          with {:ok, update} <- update(service, access, operation, request, now, imported),
+               do: LiveTracking.attach(service, access, imported, update)
+
+        {:error, _} ->
+          {:error, :invalid_observation}
       end
 
     OperationalTelemetry.ingest(:decode, result, started)

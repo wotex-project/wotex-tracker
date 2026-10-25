@@ -178,6 +178,7 @@ defmodule Wotex.Tracker.Service.Materialize do
       %{
         "id" => id,
         "observation_id" => enrollment["public"]["observation_id"],
+        "binding_observation_id" => enrollment["public"]["observation_id"],
         "observed_at" => Projection.scalar(imported.observation.observed_at)
       }
       |> Map.merge(Projection.decoded(imported.decoded))

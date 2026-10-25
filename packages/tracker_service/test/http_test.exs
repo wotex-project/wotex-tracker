@@ -28,6 +28,29 @@ defmodule Wotex.Tracker.HTTPTest do
 
   test "an independent HTTP process validates a completed trip summary", do: trip_summary_peer()
 
+  test "an independent HTTP process records multi-report uploads and reads them after restart" do
+    c = service(now: 1_792_800_000_000)
+    opts = Keyword.put(options(c), :contract, :teltonika_tat140_codec8e)
+    server = start_supervised!({Server, opts})
+    output = run_consumer(c, server, %{"mode" => "recording"})
+    [_, thing] = Regex.run(~r/thing=(urn:uuid:[a-f0-9-]+)/, output)
+    stop_supervised!(Server)
+    restarted = start_supervised!({Server, opts})
+
+    assert run_consumer(c, restarted, %{"mode" => "recording", "thing" => thing}) =~
+             "reports=4 segments=2"
+  end
+
+  test "an independent HTTP process manages recording retention, deletion and complete export" do
+    c = service(now: 1_792_800_000_000)
+
+    server =
+      start_supervised!({Server, Keyword.put(options(c), :contract, :teltonika_tat140_codec8e)})
+
+    assert run_consumer(c, server, %{"mode" => "history_management"}) =~
+             "history_management=true complete_export=true deletion=true cursor_expiry=true openapi=true"
+  end
+
   test "an independent HTTP process triggers a suspicious-movement alert",
     do: suspicious_orchestration_peer()
 

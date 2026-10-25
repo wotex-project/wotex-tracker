@@ -99,7 +99,15 @@ defmodule Wotex.Tracker.Service.Cursor do
        when map_size(binding) == 4,
        do:
          Enum.all?([instance, principal, scope], &Codec.id?/1) and
-           purpose in ["page", "events", "history", "property", "analytics", "route"]
+           purpose in [
+             "page",
+             "events",
+             "history",
+             "property",
+             "analytics",
+             "route",
+             "recorded_route"
+           ]
 
   defp binding?(_), do: false
 
@@ -234,15 +242,46 @@ defmodule Wotex.Tracker.Service.Cursor do
       is_integer(page_size) and page_size in 1..100
   end
 
+  defp data?(
+         %{
+           "kind" => "recorded_route",
+           "thing_id" => thing,
+           "generation" => generation,
+           "after" => [at, captured, index],
+           "request_identity" => identity,
+           "page_size" => size
+         } = data
+       )
+       when map_size(data) == 6 do
+    Codec.id?(thing) and Codec.id?(identity) and
+      match?({:ok, _}, Codec.generation(generation)) and
+      recorded_position?(at, captured, index) and is_integer(size) and size in 1..100
+  end
+
   defp data?(_), do: false
+
+  defp recorded_position?(at, captured, index),
+    do:
+      Codec.time?(at) and is_integer(captured) and captured > 0 and
+        captured < 9_223_372_036_854_775_807 and is_integer(index) and index in 0..99
+
   defp purpose?(%{purpose: "events"}, data), do: data["kind"] == "events"
   defp purpose?(%{purpose: "history"}, data), do: data["kind"] == "history"
   defp purpose?(%{purpose: "property"}, data), do: data["kind"] == "property"
   defp purpose?(%{purpose: "analytics"}, data), do: data["kind"] == "analytics"
   defp purpose?(%{purpose: "route"}, data), do: data["kind"] == "route"
+  defp purpose?(%{purpose: "recorded_route"}, data), do: data["kind"] == "recorded_route"
 
   defp purpose?(%{purpose: "page"}, data),
-    do: data["kind"] not in ["events", "history", "property", "analytics", "route"]
+    do:
+      data["kind"] not in [
+        "events",
+        "history",
+        "property",
+        "analytics",
+        "route",
+        "recorded_route"
+      ]
 
   defp key?(key), do: is_binary(key) and byte_size(key) == 32
   defp time?(now), do: Codec.time?(now) and now <= 9_007_199_254_740_991 - @retention

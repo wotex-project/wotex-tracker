@@ -4,20 +4,22 @@ defmodule Wotex.Tracker.Service.Schema do
   alias Wotex.Tracker.Service.SQL
 
   @application_id 1_465_143_857
-  @current_version 9
+  @current_version 10
 
-  # Every supported older version upgrades to schema 9 in one startup transaction.
+  # Every supported older version upgrades to schema 10 in one startup transaction.
   @migrations %{
     1 =>
-      ~w(1-to-2.sql 2-to-3.sql 3-to-4.sql 4-to-5.sql 5-to-6.sql 6-to-7.sql 7-to-8.sql 8-to-9.sql),
-    2 => ~w(2-to-3.sql 3-to-4.sql 4-to-5.sql 5-to-6.sql 6-to-7.sql 7-to-8.sql 8-to-9.sql),
-    3 => ~w(3-to-4.sql 4-to-5.sql 5-to-6.sql 6-to-7.sql 7-to-8.sql 8-to-9.sql),
-    4 => ~w(4-to-5.sql 5-to-6.sql 6-to-7.sql 7-to-8.sql 8-to-9.sql),
-    5 => ~w(5-to-6.sql 6-to-7.sql 7-to-8.sql 8-to-9.sql),
-    6 => ~w(6-to-7.sql 7-to-8.sql 8-to-9.sql),
-    7 => ~w(7-to-8.sql 8-to-9.sql),
-    8 => ~w(8-to-9.sql),
-    9 => []
+      ~w(1-to-2.sql 2-to-3.sql 3-to-4.sql 4-to-5.sql 5-to-6.sql 6-to-7.sql 7-to-8.sql 8-to-9.sql 9-to-10.sql),
+    2 =>
+      ~w(2-to-3.sql 3-to-4.sql 4-to-5.sql 5-to-6.sql 6-to-7.sql 7-to-8.sql 8-to-9.sql 9-to-10.sql),
+    3 => ~w(3-to-4.sql 4-to-5.sql 5-to-6.sql 6-to-7.sql 7-to-8.sql 8-to-9.sql 9-to-10.sql),
+    4 => ~w(4-to-5.sql 5-to-6.sql 6-to-7.sql 7-to-8.sql 8-to-9.sql 9-to-10.sql),
+    5 => ~w(5-to-6.sql 6-to-7.sql 7-to-8.sql 8-to-9.sql 9-to-10.sql),
+    6 => ~w(6-to-7.sql 7-to-8.sql 8-to-9.sql 9-to-10.sql),
+    7 => ~w(7-to-8.sql 8-to-9.sql 9-to-10.sql),
+    8 => ~w(8-to-9.sql 9-to-10.sql),
+    9 => ~w(9-to-10.sql),
+    10 => []
   }
 
   def initialize(db, options) do
@@ -63,7 +65,7 @@ defmodule Wotex.Tracker.Service.Schema do
 
     :wotex_tracker_service
     |> :code.priv_dir()
-    |> Path.join("schema/9.sql")
+    |> Path.join("schema/10.sql")
     |> File.read!()
     |> then(&SQL.execute!(db, &1))
   end
@@ -79,6 +81,10 @@ defmodule Wotex.Tracker.Service.Schema do
   defp validate_tables(db) do
     for {table, columns} <- [
           {"scopes", "scope,generation"},
+          {"route_recordings",
+           "scope,source_key,observation_id,record_index,generation,received_at,reported_at,trusted_at,fallback_at,indexed_generation,document"},
+          {"route_associations",
+           "scope,id,thing_id,source_key,opened_generation,closed_generation,initial_observation_id"},
           {"operations", "scope,principal,id,digest,result,expires_at"},
           {"observations", "scope,id,digest,generation,document"},
           {"records", "scope,kind,id,generation,document"},
