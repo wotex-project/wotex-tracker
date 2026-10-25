@@ -1,5 +1,23 @@
+import { TrackerMapHook } from "$lib/workspace/hook.svelte.ts";
+import { TrackerTaskHook } from "$lib/workspace/task-hook.ts";
+import { TrackerSelectHook } from "$lib/workspace/select-hook.svelte.ts";
+import "../priv/static/tokens.css";
+import "$lib/design-system/design-system.css";
+import "$lib/workspace/workspace.css";
+import "$lib/workspace/chrome.css";
 "use strict";
 const csrf = document.querySelector("meta[name='csrf-token']").content;
+// Local task links stay in the workspace; modified clicks retain browser behavior.
+document.addEventListener("click", (event) => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest?.("[data-tracker-workspace] a[href]");
+  if (!link || link.hasAttribute("download") || link.target || link.dataset.phxLink) return;
+  const url = new URL(link.href, location.href);
+  if (url.origin === location.origin && /^\/(?:$|setup(?:\?|$)|assets\/|observations\/|protection|dashboards|operations|access|privacy|activity)/.test(url.pathname)) {
+    link.dataset.phxLink = "patch";
+    link.dataset.phxLinkState = "push";
+  }
+}, { capture: true });
 let nativeMob = null;
 const MobHook = {
   mounted() {
@@ -45,7 +63,7 @@ const liveSocket = new window.LiveView.LiveSocket("/live", window.Phoenix.Socket
     _csrf_token: csrf,
     wotex_reconnect: socketOpened ? "1" : "0"
   }),
-  hooks: { MobHook, TargetBLEHook }
+  hooks: { MobHook, TargetBLEHook, TrackerMap: TrackerMapHook, TrackerTask: TrackerTaskHook, TrackerSelect: TrackerSelectHook }
 });
 const status = document.getElementById("connection-status");
 window.addEventListener("phx:page-loading-start", () => document.body.setAttribute("aria-busy", "true"));
@@ -93,9 +111,12 @@ window.addEventListener("wotex:ble-central-command", (event) => {
 window.addEventListener("phx:download-query-result", (event) => downloadJson(event, "wotex-query-result.json"));
 window.addEventListener("phx:download-history-page", (event) => downloadJson(event, "wotex-history-page.json"));
 window.addEventListener("phx:download-history", (event) => downloadJson(event, "wotex-retained-history.json"));
-window.addEventListener("phx:download-route-page", (event) => downloadJson(event, "wotex-route-page.json"));
+window.addEventListener("phx:download-route-page", (event) => downloadJson(event, event.detail?.filename === "wotex-recorded-route.json" ? "wotex-recorded-route.json" : "wotex-route-page.json"));
 window.addEventListener("phx:download-trip-page", (event) => downloadJson(event, "wotex-trip-events.json"));
 window.addEventListener("phx:download-trip-summary", (event) => downloadJson(event, "wotex-trip-summary.json"));
 window.addEventListener("phx:download-raw-observation", (event) => downloadJson(event, "wotex-native-observation.json"));
 window.addEventListener("phx:download-raw-evidence", (event) => downloadJson(event, "wotex-raw-evidence.json"));
 liveSocket.connect();
+
+import "$lib/workspace/cartography.css";
+import "$lib/workspace/history.css";

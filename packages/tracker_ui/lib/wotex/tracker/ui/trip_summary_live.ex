@@ -124,25 +124,25 @@ defmodule Wotex.Tracker.UI.TripSummaryLive do
         <h2 id="trip-summary-title">Final distance summary</h2>
         <.form for={%{}} id="trip-summary-presentation" phx-submit="set-presentation">
           <label for="trip-summary-timezone">Display timezone</label>
-          <select id="trip-summary-timezone" name="summary[timezone]">
-            <option
+          <.select_control id="trip-summary-timezone" name="summary[timezone]">
+            <:option
               :for={{key, {label, _offset}} <- Enum.sort(@timezones)}
               value={key}
               selected={@presentation_input["timezone"] == key}
             >
               {label}
-            </option>
-          </select>
+            </:option>
+          </.select_control>
           <label for="trip-summary-distance-unit">Distance units</label>
-          <select id="trip-summary-distance-unit" name="summary[distance_unit]">
-            <option
+          <.select_control id="trip-summary-distance-unit" name="summary[distance_unit]">
+            <:option
               :for={unit <- @distance_units}
               value={unit}
               selected={@presentation_input["distance_unit"] == unit}
             >
               {String.capitalize(unit)}
-            </option>
-          </select>
+            </:option>
+          </.select_control>
           <button type="submit">Apply presentation</button>
         </.form>
         <p class="muted">

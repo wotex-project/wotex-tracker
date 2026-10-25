@@ -15,8 +15,10 @@ defmodule Wotex.Tracker.UI.Remote do
 
   alias Wotex.Tracker.UI.RemoteMintTransport
 
-  @resources ~w(observations resolutions evidence state enrollments things saved_queries rules policies alerts arming owner_presence notification_endpoints)
+  @resources ~w(observations resolutions evidence state enrollments things saved_queries rules policies alerts arming owner_presence notification_endpoints history_policies)
   @mutations %{
+    save_history_retention: "history_retention",
+    delete_recordings: "recording_deletions",
     acknowledge_alert: "alert_acknowledgements",
     admit_owner_presence: "owner_presence",
     associate: "associations",
@@ -209,6 +211,14 @@ defmodule Wotex.Tracker.UI.Remote do
   defp route(:route_history, %{"request" => request} = arguments)
        when map_size(arguments) == 1,
        do: json_post(["routes", "pages"], request)
+
+  defp route(:export_recordings, %{"request" => request} = arguments)
+       when map_size(arguments) == 1,
+       do: json_post(["routes", "export"], request)
+
+  defp route(:route_days, %{"request" => request} = arguments)
+       when map_size(arguments) == 1,
+       do: json_post(["routes", "days"], request)
 
   defp route(:execute_saved_query, %{"id" => id} = arguments) when map_size(arguments) == 1,
     do: {:ok, get(["saved_queries", id, "execute"])}

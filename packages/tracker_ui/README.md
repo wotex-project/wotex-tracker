@@ -4,22 +4,58 @@ Shared LiveView screens over the authorized Tracker service. This package has
 no application callback, endpoint, listener or automatic session store.
 Hosts own and explicitly supervise those resources.
 
-The UI is task-first and adaptive without becoming device-specific. Shared HEEx
-routes classify their primary work as inspect, compare, act, monitor or compose,
-then arrange the same semantic state for compact (below 600 CSS px), medium
-(600--839 CSS px) and expanded (840 CSS px and above) content containers. Browser,
-Pi kiosk and mobile WebView reuse that implementation. The native shell adds
-capabilities only; it does not own a second product state, and this package does
-not introduce a separate SPA or Svelte runtime.
+The application follows WoTEx Lab's compact workspace: a geographic map,
+floating board menu, tool rail and contextual side panel. It centers on one
+selected tracker. Its four primary journeys are finding the last report,
+reviewing movement, setting protection and investigating an alert. Setup leads
+through imported/received evidence, ownership review and device configuration.
 
-Profile changes preserve selected map/table identity, viewport, filters, drafts,
-focus, revisions, authority, age, uncertainty, evidence provenance, cache and
-resume state, and the distinction between queued, accepted, committed, unknown
-and device-confirmed work. Compact layouts never hide required risk, approval,
-error or recovery information. Maps and charts keep exact table alternatives;
-cards are for independently selectable/actionable assets, while dashboards are
-reserved for recurring monitoring or decision tasks. `/safety` remains a public
-editorial surface rather than inheriting authenticated application chrome.
+LiveView owns routes, authority, validated commands and operation receipts.
+One Svelte 5 map island owns local pan/zoom, report selection and draft boundary
+geometry. Task patches retain that island. There is no SvelteFlow dependency.
+MapLibre provides attributed world cartography under the same camera and copied
+WoTEx cartographic tokens. Live updates check the service event cursor before
+refreshing the map and preserve open drafts and replay snapshots. Public map
+resources cache automatically in host-owned persistent storage; the Maps panel
+controls quota and clearing. No manual browser map downloads are required.
+The frontend foundations are copied into this package from WoTEx Lab; this is
+not a shared UI package or a dependency on the Lab application.
+
+Vite compiles the frontend; Phoenix Assets resolves its checked-in manifest.
+Browser, Pi kiosk and mobile WebView serve the same hashed files. Node and pnpm
+are build tools; production hosts start no frontend development process.
+
+Run frontend checks with `pnpm install --frozen-lockfile && pnpm run check` in
+this directory, then run `WOTEX_PATH_DEPS=1 MIX_ENV=test mix check --no-retry`.
+After frontend edits, include `priv/static/built/` and the Vite manifest in the
+change. Builds clean only their owned hashed-output directory, preserving brand
+and icon assets. The generated token CSS must match `DesignSystem.stylesheet/0`.
+
+Compact containers use a bottom sheet; expanded containers use a right panel.
+Detailed policies, snapshot identifiers and exact tables remain available through
+progressive disclosure. Missing locations and route gaps stay explicit. A map
+boundary is a draft: review and confirmation precede a service commit. Cached
+results retain their source, age and completeness labels.
+
+Boundary placement, typed coordinates and radius edits share a server-held draft.
+A round map handle adjusts the radius directly; exact geometry, polygon input
+and advanced evaluation conditions remain available in the panel. Review keeps
+the same outline and locks editing until Change conditions is chosen. A verified
+save retains a solid outline; an interrupted reply displays an unknown outcome
+until its receipt is checked. Reopening the operation URL recovers the verified
+definition. Invalid geometry clears the preview instead of retaining an obsolete
+boundary. None of these states confirms device contact or a current position.
+Compact editing and review keep their main actions visible in a sticky footer.
+Task transitions focus the new heading and reset the panel scroll; field edits
+within a step retain their focus and scroll position.
+
+Tracker's editable Figma journeys live in
+[02 WoTEx Tracker — Application](https://www.figma.com/design/oNkOpwmsUvZUyGUrlhZdVD?node-id=1-231).
+The file lives in the WoTEx group alongside Lab and Brand. Its Guided journeys
+and Tracker components pages reuse the original remote Compact components and
+variables. See the
+[implementation plan](https://github.com/wotex-project/wotex-tracker/blob/main/docs/plans/lab-frontend-and-figma.md) for source
+mapping and design organization.
 
 The shared `/safety` page is available without an account so the unwanted-tracker
 limitation and response guidance do not depend on service availability or
@@ -34,13 +70,11 @@ confirmed enrollment, later observation association, explicit Thing updates,
 retained measurements, resource history and per-asset measurement graphs with
 an exact table. Retained position projections appear on overview, asset-detail
 and state-history surfaces when supplied; an empty collection remains explicit.
-Location is the first product surface on both the asset overview and asset
-detail. The overview plots every available latest claim for the current asset
-page before its cards, and the detail page plots that asset before setup and
-measurements. Claims are numbered and listed with their exact source, coordinate,
-uncertainty and report/fix times. Multiple claims remain separate instead of
-silently choosing a canonical position. The same bounded pan/zoom model and
-admitted offline map pack work in the browser, Pi kiosk and mobile WebView.
+The workspace plots the selected tracker's latest claims over the operator's
+bounded map pack. Each claim retains its source, exact coordinate, uncertainty
+and report/fix times; selecting one never creates a canonical position. No
+position means no marker. Missing cartographic coverage stays explicit. The
+same geographic scene is used in the browser, Pi kiosk and mobile WebView.
 An asset route screen submits the service's closed replay policy, draws only its
 page-local segments in a coordinate plot and pairs them with exact points,
 rejections, exclusions and gap details. The screens do not choose a canonical
@@ -259,19 +293,44 @@ prove each failure class. This automated baseline does not replace keyboard,
 screen-reader, contrast, zoom, touch or gesture acceptance on the physical web,
 Pi and iPhone surfaces.
 
-The route-history screen defaults to a one-day UTC window ending after the
-latest retained asset state. Readers can choose trusted-fix/receiver fallback,
+For configured cellular trackers, History uses the automatic per-record archive
+and defaults to the latest recorded UTC day. A custom calendar, chronological
+movement/gap rows, map selection and exact report inspector form one guided
+journey. Device-reported time is labelled unverified; trusted-only and explicit
+receiver-when-absent policies remain available without changing rule qualification.
+The bounded map scene v4 carries public report times and closed replay commands.
+The Svelte player animates continuously between eligible reports at 1×/10×/60×,
+labels intermediate positions as estimates, stops at gaps, supports exact-report
+stepping/scrubbing and pauses on lifecycle or page-identity changes. Follow shares
+the visual clock; ordinary server acknowledgements do not refit the map. The
+marker has a slow breathing halo. Reduced motion keeps exact steps and a static
+halo. No interpolated coordinate enters a report, export or protection rule.
+Public report anchors resolve deep links beyond the first 100-report page;
+continuation cursors stay server-side. Mobile availability and route pages share
+the existing bounded, credential-leased map cache. Alerts open their authorized
+recorded day with explicit context and paused playback.
+
+The compatible v1 route-history screen for other retained evidence defaults to a
+one-day UTC window ending after the latest retained asset state. Readers can
+choose trusted-fix/receiver fallback,
 valid/suspect quality, adjacent time/distance gaps and a bounded page size. Its
 SVG uses separate paths for service segments and the short antimeridian delta;
 keyboard-operable controls pan, reset and zoom the bounded view at fixed levels.
 Its latitude/longitude graticule labels the displayed geographic extent and
 normalizes unwrapped antimeridian values back to east/west longitudes. The
 viewport resets when its query or page changes and never changes the underlying
-evidence. A host may admit one closed `wtr.map-pack.v1` document containing
-bounded attributed road, water and boundary line work. It is rendered only when
-its declared offline coverage contains every route point on the page; absent and
-out-of-coverage states are explicit. No tile request or road matching occurs and
-the map makes no claim between recorded points. Missing or ambiguous
+evidence. A host may admit one closed `wtr.map-pack.v1` line pack or
+`wtr.map-pack.v2` cartography pack containing
+attributed streets, buildings, parks, waterfronts and geographic labels. The
+workspace uses a uniformly scaled Mercator projection and geodesic metre-based
+boundary previews. The packaged Södermalm example and its separate ODbL notice
+are in `priv/maps`; loading the pack itself requires no network request.
+This bundled context is used only within its declared offline coverage. The
+workspace's independent MapLibre layer streams attributed world tiles through
+the host proxy and automatically persists viewed resources as described in the
+repository's `docs/contracts/map-cache.md` contract. Unseen or evicted areas
+require connectivity. No road matching occurs, and visual interpolation cannot
+create evidence between reports. Missing or ambiguous
 materialisations and rejected samples remain visible. Previous/next navigation
 reloads every page under current authority, retains the displayed page on
 temporary failure and never connects coordinates across pages. Page export

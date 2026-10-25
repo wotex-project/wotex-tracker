@@ -117,7 +117,9 @@ defmodule Wotex.Tracker.Mobile.ClientTest do
       {:dashboard, :analytics, %{"query" => %{"schema" => "wtr.query.v1"}},
        %{"identity" => "query-result", "series" => []}},
       {:map, :route_history, %{"request" => %{"schema" => "wtr.route-page-request.v1"}},
-       %{"identity" => "route-page", "cursor" => nil}}
+       %{"identity" => "route-page", "cursor" => nil}},
+      {:map, :route_days, %{"request" => %{"schema" => "wtr.route-days-request.v2"}},
+       %{"schema" => "wtr.route-days.v2", "days" => [], "latest_at" => nil}}
     ]
 
     for {kind, action, arguments, projection} <- cases do
@@ -192,6 +194,38 @@ defmodule Wotex.Tracker.Mobile.ClientTest do
              request(c.client, :raw_observation, %{"id" => "capture"})
 
     refute inspect(c.client) =~ @token
+  end
+
+  test "recording deletion and uncertain retention saves purge cached routes without signing out",
+       c do
+    arguments = %{"request" => %{"schema" => "wtr.route-history-request.v2"}}
+    overview_args = %{"resource" => "enrollments", "params" => %{}}
+    page = %{"generation" => "1", "items" => [], "cursor" => nil}
+
+    for {action, outcome} <- [
+          {:delete_recordings, "committed"},
+          {:save_history_retention, "unknown"}
+        ] do
+      set(c.transport, :online, page)
+      assert {:ok, ^page} = request(c.client, :route_history, arguments)
+      assert {:ok, ^page} = request(c.client, :list, overview_args)
+      receipt = %{"outcome" => outcome, "operation_id" => "2f8e7a8c-ea0f-4bf1-918e-b0852b124a72"}
+      set(c.transport, :online, receipt)
+
+      assert {:ok, ^receipt} =
+               request(c.client, action, %{
+                 "operation" => receipt["operation_id"],
+                 "request" => %{}
+               })
+
+      set(c.transport, :offline, %{})
+
+      assert {:error, %{"code" => "storage_unavailable"}} =
+               request(c.client, :route_history, arguments)
+
+      assert {:ok, %{"_offline" => %{}}} = request(c.client, :list, overview_args)
+      assert CredentialManager.status(c.manager).credential
+    end
   end
 
   test "remote denial overrides an existing cache and invalid client input stays closed", c do

@@ -123,6 +123,24 @@ jobs:
         uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
         with:
           version: 0.17.0
+      - name: Tracker Node
+        if: matrix.profile == 'ui'
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24.13.0
+          package-manager-cache: false
+      - name: Tracker pnpm
+        if: matrix.profile == 'ui'
+        uses: pnpm/action-setup@0e279bb959325dab635dd2c09392533439d90093 # v6.0.8
+        with:
+          version: 12.14.0
+          run_install: false
+      - name: Verify Tracker frontend
+        if: matrix.profile == 'ui'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run check
+          git diff --exit-code -- priv/static
       - name: Check locked dependencies
         run: |
           if [ "$CI_TRACKER_UI" = "true" ]; then export WOTEX_TRACKER_UI=1; fi

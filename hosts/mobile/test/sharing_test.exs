@@ -27,6 +27,8 @@ defmodule Wotex.Tracker.Mobile.SharingTest do
       {"wotex-history-page.json", %{"schema" => "wtr.history-page-export.v1"}},
       {"wotex-retained-history.json", %{"schema" => "wtr.history-export.v1"}},
       {"wotex-route-page.json", %{"schema" => "wtr.route-page-export.v1"}},
+      {"wotex-route-page.json", %{"schema" => "wtr.recorded-route-page-export.v2"}},
+      {"wotex-recorded-route.json", %{"schema" => "wtr.recorded-route-export.v1"}},
       {"wotex-trip-events.json", %{"schema" => "wtr.trip-event-page-export.v1"}},
       {"wotex-trip-summary.json", %{"schema" => "wtr.trip-summary-export.v1"}},
       {"wotex-native-observation.json", %{"native" => true}},
@@ -41,6 +43,30 @@ defmodule Wotex.Tracker.Mobile.SharingTest do
 
       assert_received {:shared, ^content}
     end
+  end
+
+  test "a complete route can exceed the page limit without widening raw-share limits" do
+    socket = Mob.Socket.new(MobScreen)
+
+    content =
+      Jason.encode!(%{
+        "schema" => "wtr.recorded-route-export.v1",
+        "fixture" => String.duplicate("x", 1_100_000)
+      })
+
+    assert %{assigns: %{shared: true}} =
+             Sharing.share(socket, payload("wotex-recorded-route.json", content), Native)
+
+    assert_received {:shared, ^content}
+    assert Sharing.share(socket, payload("wotex-raw-evidence.json", content), Native) == socket
+
+    assert Sharing.share(
+             socket,
+             payload("wotex-recorded-route.json", String.duplicate("x", 3_000_001)),
+             Native
+           ) == socket
+
+    refute_received {:shared, _}
   end
 
   test "rejects widened or malformed share requests and contains native failures" do

@@ -176,6 +176,24 @@ defmodule Wotex.Tracker.UI.Local do
   defp dispatch(service, token, scope, :route_history, args, now),
     do: Service.route_history(service, token, scope, args["request"], now)
 
+  defp dispatch(service, token, scope, :route_days, args, now),
+    do: Service.route_days(service, token, scope, args["request"], now)
+
+  defp dispatch(service, token, scope, :export_recordings, args, now),
+    do: Service.export_recordings(service, token, scope, args["request"], now)
+
+  defp dispatch(service, token, scope, action, args, now)
+       when action in [:save_history_retention, :delete_recordings],
+       do:
+         apply(Service, action, [
+           service,
+           token,
+           scope,
+           args["operation"],
+           args["request"],
+           now
+         ])
+
   defp dispatch(service, token, scope, :execute_saved_query, args, now),
     do: Service.execute_saved_query(service, token, scope, args["id"], now)
 

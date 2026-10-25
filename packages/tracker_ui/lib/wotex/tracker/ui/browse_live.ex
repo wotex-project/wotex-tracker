@@ -12,7 +12,7 @@ defmodule Wotex.Tracker.UI.BrowseLive do
   use Phoenix.LiveView, log: false
   import Wotex.Tracker.UI.Components
   alias Wotex.Tracker.Service.{Codec, Identifier}
-  alias Wotex.Tracker.UI.{Auth, LocationMap, MapContext, Presenter, RouteViewport}
+  alias Wotex.Tracker.UI.{Auth, Presenter}
 
   @page_back_limit 32
 
@@ -25,9 +25,6 @@ defmodule Wotex.Tracker.UI.BrowseLive do
        page_params: nil,
        page_back: [],
        summaries: %{},
-       location_map: nil,
-       map_context: MapContext.project(nil, nil),
-       map_viewport: RouteViewport.new(),
        operational_enabled: socket.endpoint.config(:tracker_ui)[:operational_history] == true,
        operation: nil,
        outcome: nil,
@@ -53,16 +50,13 @@ defmodule Wotex.Tracker.UI.BrowseLive do
          page_params: nil,
          page_back: [],
          summaries: %{},
-         location_map: nil,
-         map_context: MapContext.project(nil, nil),
-         map_viewport: RouteViewport.new(),
          error: %{"code" => "invalid_request"}
        )}
     end
   end
 
   def handle_params(_, _, %{assigns: %{live_action: :observations}} = socket),
-    do: {:noreply, redirect(socket, to: "/setup?operation=" <> Identifier.uuid())}
+    do: {:noreply, push_patch(socket, to: "/setup?operation=" <> Identifier.uuid())}
 
   def handle_params(_, _, socket), do: {:noreply, first_page(socket)}
 
@@ -135,20 +129,6 @@ defmodule Wotex.Tracker.UI.BrowseLive do
     end
   end
 
-  def handle_event(
-        "overview-map-view",
-        %{"action" => action},
-        %{assigns: %{location_map: %{}, map_viewport: viewport}} = socket
-      ) do
-    case RouteViewport.update(viewport, action) do
-      {:ok, viewport} -> {:noreply, assign(socket, map_viewport: viewport, error: nil)}
-      :error -> {:noreply, assign(socket, error: %{"code" => "invalid_request"})}
-    end
-  end
-
-  def handle_event("overview-map-view", _, socket),
-    do: {:noreply, assign(socket, error: %{"code" => "invalid_request"})}
-
   def handle_event(_, _, socket), do: {:noreply, socket}
 
   @impl true
@@ -168,18 +148,6 @@ defmodule Wotex.Tracker.UI.BrowseLive do
       </div>
       <.notice error={@error} />
       <.offline_status projection={@page} />
-      <.tracker_map
-        :if={@live_action == :assets && @page}
-        id="asset-overview-map"
-        title="Where your trackers last reported"
-        description="Latest authorized position claims for the assets on this page. Select an asset below for its evidence and history."
-        empty_message="No retained position is available for the assets on this page yet. Their setup and sensor readings remain accessible below."
-        map={@location_map}
-        map_context={@map_context}
-        viewport={@map_viewport}
-        event="overview-map-view"
-        primary
-      />
       <a :if={@operational_enabled && @identity["can_manage_queries"]} href="/operations">
         Operational history
       </a>
@@ -286,7 +254,6 @@ defmodule Wotex.Tracker.UI.BrowseLive do
           {:ok, summaries} ->
             socket
             |> assign(page: page, page_params: params, summaries: summaries)
-            |> assign_location_map(page, summaries)
 
           {:error, error} ->
             assign(socket,
@@ -294,9 +261,6 @@ defmodule Wotex.Tracker.UI.BrowseLive do
               page_params: nil,
               page_back: [],
               summaries: %{},
-              location_map: nil,
-              map_context: MapContext.project(nil, nil),
-              map_viewport: RouteViewport.new(),
               error: error
             )
         end
@@ -307,9 +271,6 @@ defmodule Wotex.Tracker.UI.BrowseLive do
           page_params: nil,
           page_back: [],
           summaries: %{},
-          location_map: nil,
-          map_context: MapContext.project(nil, nil),
-          map_viewport: RouteViewport.new(),
           error: error
         )
 
@@ -349,45 +310,6 @@ defmodule Wotex.Tracker.UI.BrowseLive do
 
   defp summaries(_, _), do: {:ok, %{}}
 
-  defp assign_location_map(%{assigns: %{live_action: :assets}} = socket, page, summaries) do
-    entries =
-      Enum.flat_map(page["items"], fn row ->
-        case Map.fetch!(summaries, row["id"]) do
-          %{status: :recorded, state: state} ->
-            [
-              %{
-                id: row["id"],
-                title: row["value"]["title"],
-                href: Presenter.path(:asset, row["id"]),
-                observed_at: state["observed_at"],
-                positions: Map.get(state, "positions", [])
-              }
-            ]
-
-          _ ->
-            []
-        end
-      end)
-
-    location_map = LocationMap.project(entries)
-
-    assign(socket,
-      location_map: location_map,
-      map_context: MapContext.project(map_pack(socket), location_map && location_map.chart),
-      map_viewport: RouteViewport.new()
-    )
-  end
-
-  defp assign_location_map(socket, _page, _summaries),
-    do:
-      assign(socket,
-        location_map: nil,
-        map_context: MapContext.project(nil, nil),
-        map_viewport: RouteViewport.new()
-      )
-
-  defp map_pack(socket), do: socket.endpoint.config(:tracker_ui)[:map_pack]
-
   # Rule status is secondary to readings, so its failure does not hide them.
   defp rules(socket, id, state) do
     case Auth.request(socket, :thing_rules, %{"thing" => id}) do
@@ -418,81 +340,6 @@ defmodule Wotex.Tracker.UI.BrowseLive do
 
     Map.put(summary, :arming, value)
   end
-
-  attr(:summary, :map, required: true)
-  attr(:enrollment, :map, required: true)
-
-  defp asset_summary(assigns) do
-    ~H"""
-    <div class="asset-summary">
-      <p :if={@summary.status == :unprovisioned}>
-        No committed measurements yet. Provision this asset to inspect its readings.
-      </p>
-      <p :if={@summary.status == :unavailable} role="status">
-        Measurement summary unavailable. Refresh or open the asset for details.
-      </p>
-      <div :if={@summary.status == :recorded}>
-        <p>Last recorded {Presenter.timestamp(@summary.state["observed_at"])}.</p>
-        <p :if={@summary.state["observation_id"] != @enrollment["observation_id"]}>
-          These readings came from the prior associated observation. Update the Thing to publish the new source.
-        </p>
-        <ul class="summary-values">
-          <li :for={measurement <- @summary.state["measurements"]}>
-            {Presenter.label(measurement["kind"])}: {Presenter.scalar(measurement["value"])} {Presenter.unit(
-              measurement["unit"]
-            )} · {measurement["availability"]}, {measurement["quality"]}
-          </li>
-        </ul>
-        <ul
-          :if={Map.get(@summary.state, "positions", []) != []}
-          class="summary-values position-summary"
-        >
-          <li :for={position <- Map.get(@summary.state, "positions", [])}>
-            {Presenter.position_summary(position)}
-          </li>
-        </ul>
-        <p :if={Map.get(@summary.state, "positions", []) == []} class="muted">
-          No recorded position.
-        </p>
-        <p class="muted">Retained readings and positions; current device connectivity is unknown.</p>
-        <p :if={@summary.rules == :unavailable} role="status">Rule status unavailable.</p>
-        <p :if={@summary.rules == []} class="muted">No protection rules defined.</p>
-        <ul :if={is_list(@summary.rules) && @summary.rules != []} class="summary-values rule-summary">
-          <li :for={rule <- @summary.rules}>
-            {Presenter.rule_kind(rule["value"]["kind"])}: {Presenter.rule_status(
-              rule["value"]["status"]
-            )}
-            <strong :if={Presenter.rule_attention?(rule["value"]["status"])}> · needs attention</strong>
-          </li>
-        </ul>
-        <p>
-          Arming: <strong>{arming_label(@summary.arming, @summary.rules)}</strong>
-          <a :if={arming_link?(@summary)} href={Presenter.arming_path(@enrollment["id"])}>
-            Review
-          </a>
-        </p>
-      </div>
-    </div>
-    """
-  end
-
-  defp arming_label("armed", _), do: "Armed"
-  defp arming_label("disarmed", _), do: "Disarmed"
-  defp arming_label(:unavailable, _), do: "Unavailable"
-
-  defp arming_label(:unknown, rules) when is_list(rules) do
-    if motion?(rules), do: "Unknown", else: "Unsupported (no motion rule)"
-  end
-
-  defp arming_label(_, _), do: "Unknown"
-
-  defp motion?(rules) when is_list(rules),
-    do: Enum.any?(rules, &match?(%{"value" => %{"kind" => "motion"}}, &1))
-
-  defp motion?(_), do: false
-
-  defp arming_link?(%{arming: status}) when status in ~w(armed disarmed), do: true
-  defp arming_link?(%{rules: rules}), do: motion?(rules)
 
   defp capture(socket) do
     with {[entry], []} <- uploaded_entries(socket, :observation),

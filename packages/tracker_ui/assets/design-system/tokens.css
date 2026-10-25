@@ -1,0 +1,122 @@
+/* Wotex Lab semantic token catalogue. */
+@layer wotex.tokens {
+  [data-wotex-design-system] {
+    --wotex-semantic-color-accent: #181d27;
+    --wotex-semantic-color-accent-text: #ffffff;
+    --wotex-semantic-color-border: #d6dbe3;
+    --wotex-semantic-color-canvas: #f4f5f7;
+    --wotex-semantic-color-control-border: #818a9d;
+    --wotex-semantic-color-danger: #181d27;
+    --wotex-semantic-color-focus: #181d27;
+    --wotex-semantic-color-muted: #606775;
+    --wotex-semantic-color-success: #181d27;
+    --wotex-semantic-color-surface: #ffffff;
+    --wotex-semantic-color-text: #181d27;
+    --wotex-semantic-color-warning: #181d27;
+    --wotex-semantic-motion-interaction: 120ms;
+    --wotex-semantic-motion-panel: 180ms;
+    --wotex-semantic-radius-control: 0.25rem;
+    --wotex-semantic-radius-panel: 0.25rem;
+    --wotex-semantic-space-control-x: 0.5rem;
+    --wotex-semantic-space-control-y: 0.25rem;
+    --wotex-semantic-space-panel: 0.75rem;
+    --wotex-semantic-space-section: 1.5rem;
+    color-scheme: light;
+  }
+  [data-wotex-design-system][data-wotex-theme="light"] {
+    --wotex-semantic-color-accent: #181d27;
+    --wotex-semantic-color-accent-text: #ffffff;
+    --wotex-semantic-color-border: #d6dbe3;
+    --wotex-semantic-color-canvas: #f4f5f7;
+    --wotex-semantic-color-control-border: #818a9d;
+    --wotex-semantic-color-danger: #181d27;
+    --wotex-semantic-color-focus: #181d27;
+    --wotex-semantic-color-muted: #606775;
+    --wotex-semantic-color-success: #181d27;
+    --wotex-semantic-color-surface: #ffffff;
+    --wotex-semantic-color-text: #181d27;
+    --wotex-semantic-color-warning: #181d27;
+    --wotex-semantic-motion-interaction: 120ms;
+    --wotex-semantic-motion-panel: 180ms;
+    --wotex-semantic-radius-control: 0.25rem;
+    --wotex-semantic-radius-panel: 0.25rem;
+    --wotex-semantic-space-control-x: 0.5rem;
+    --wotex-semantic-space-control-y: 0.25rem;
+    --wotex-semantic-space-panel: 0.75rem;
+    --wotex-semantic-space-section: 1.5rem;
+    color-scheme: light;
+  }
+  [data-wotex-design-system][data-wotex-theme="dark"] {
+    --wotex-semantic-color-accent: #303644;
+    --wotex-semantic-color-accent-text: #ffffff;
+    --wotex-semantic-color-border: #444b5a;
+    --wotex-semantic-color-canvas: #181d27;
+    --wotex-semantic-color-control-border: #818a9d;
+    --wotex-semantic-color-danger: #d6dbe3;
+    --wotex-semantic-color-focus: #818a9d;
+    --wotex-semantic-color-muted: #9097a5;
+    --wotex-semantic-color-success: #d6dbe3;
+    --wotex-semantic-color-surface: #232936;
+    --wotex-semantic-color-text: #d6dbe3;
+    --wotex-semantic-color-warning: #d6dbe3;
+    --wotex-semantic-motion-interaction: 120ms;
+    --wotex-semantic-motion-panel: 180ms;
+    --wotex-semantic-radius-control: 0.25rem;
+    --wotex-semantic-radius-panel: 0.25rem;
+    --wotex-semantic-space-control-x: 0.5rem;
+    --wotex-semantic-space-control-y: 0.25rem;
+    --wotex-semantic-space-panel: 0.75rem;
+    --wotex-semantic-space-section: 1.5rem;
+    color-scheme: dark;
+  }
+  [data-wotex-design-system][data-wotex-theme="contrast"] {
+    --wotex-semantic-color-accent: #181d27;
+    --wotex-semantic-color-accent-text: #ffffff;
+    --wotex-semantic-color-border: #181d27;
+    --wotex-semantic-color-canvas: #ffffff;
+    --wotex-semantic-color-control-border: #181d27;
+    --wotex-semantic-color-danger: #181d27;
+    --wotex-semantic-color-focus: #181d27;
+    --wotex-semantic-color-muted: #303644;
+    --wotex-semantic-color-success: #181d27;
+    --wotex-semantic-color-surface: #ffffff;
+    --wotex-semantic-color-text: #181d27;
+    --wotex-semantic-color-warning: #181d27;
+    --wotex-semantic-motion-interaction: 120ms;
+    --wotex-semantic-motion-panel: 180ms;
+    --wotex-semantic-radius-control: 0.25rem;
+    --wotex-semantic-radius-panel: 0.25rem;
+    --wotex-semantic-space-control-x: 0.5rem;
+    --wotex-semantic-space-control-y: 0.25rem;
+    --wotex-semantic-space-panel: 0.75rem;
+    --wotex-semantic-space-section: 1.5rem;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    [data-wotex-design-system]:not([data-wotex-theme="light"]):not([data-wotex-theme="dark"]):not(
+        [data-wotex-theme="contrast"]
+      ) {
+      --wotex-semantic-color-accent: #303644;
+      --wotex-semantic-color-accent-text: #ffffff;
+      --wotex-semantic-color-border: #444b5a;
+      --wotex-semantic-color-canvas: #181d27;
+      --wotex-semantic-color-control-border: #818a9d;
+      --wotex-semantic-color-danger: #d6dbe3;
+      --wotex-semantic-color-focus: #818a9d;
+      --wotex-semantic-color-muted: #9097a5;
+      --wotex-semantic-color-success: #d6dbe3;
+      --wotex-semantic-color-surface: #232936;
+      --wotex-semantic-color-text: #d6dbe3;
+      --wotex-semantic-color-warning: #d6dbe3;
+      --wotex-semantic-motion-interaction: 120ms;
+      --wotex-semantic-motion-panel: 180ms;
+      --wotex-semantic-radius-control: 0.25rem;
+      --wotex-semantic-radius-panel: 0.25rem;
+      --wotex-semantic-space-control-x: 0.5rem;
+      --wotex-semantic-space-control-y: 0.25rem;
+      --wotex-semantic-space-panel: 0.75rem;
+      --wotex-semantic-space-section: 1.5rem;
+      color-scheme: dark;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+Stockholm / Södermalm offline cartography
+
+Map data © OpenStreetMap contributors, available under the Open Database License:
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Source: OpenFreeMap's OpenMapTiles vector extract, 2026-10-18.
+https://openfreemap.org/
+https://openmaptiles.org/
+
+Downloaded 2026-10-24 with the WoTExTracker-CartographyDevelopment user agent:
+https://tiles.openfreemap.org/planet/20261018_080001_pt/14/9013/4818.pbf
+https://tiles.openfreemap.org/planet/20261018_080001_pt/14/9013/4819.pbf
+https://tiles.openfreemap.org/planet/20261018_080001_pt/14/9014/4818.pbf
+https://tiles.openfreemap.org/planet/20261018_080001_pt/14/9014/4819.pbf
+
+This derivative dataset is distributed under ODbL 1.0, separately from the
+application's Apache-2.0 code. Polygon holes are retained. Geometry is clipped
+to the declared region and simplified at approximately 1.5 metres. Buildings
+and parks are generalized for neighbourhood-scale display; street names are
+selected to limit collisions. The snapshot contains 927 features, 14,401
+coordinates and 44 labels. It is cartographic context, not Tracker evidence.
+
+stockholm-sodermalm.json SHA-256:
+54546a01de3ad4a41b5260b37331141ca0db22386f68e1d584d81845cc621e08

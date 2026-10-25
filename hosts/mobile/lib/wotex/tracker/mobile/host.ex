@@ -78,6 +78,7 @@ defmodule Wotex.Tracker.Mobile.Host do
         session_guard: {SessionGate, config.capability_digest},
         prompt: nil,
         map_pack: config.map_pack,
+        map_cache: Wotex.Tracker.Mobile.MapCache,
         operational_history: false
       ],
       mobile: [
@@ -92,6 +93,8 @@ defmodule Wotex.Tracker.Mobile.Host do
     children =
       [
         {Cache, directory: config.directory, name: @cache},
+        {Wotex.Tracker.UI.MapCache,
+         name: Wotex.Tracker.Mobile.MapCache, directory: Path.join(config.directory, "map-cache")},
         {Phoenix.PubSub, name: @pubsub},
         {Sessions,
          name: @sessions,

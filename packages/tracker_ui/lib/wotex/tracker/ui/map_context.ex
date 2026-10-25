@@ -32,7 +32,7 @@ defmodule Wotex.Tracker.UI.MapContext do
         attribution: pack.attribution,
         id: pack.id,
         revision: pack.revision,
-        lines: Enum.map(pack.features, &project_feature(&1, chart))
+        lines: Enum.flat_map(pack.features, &context_lines(&1, chart))
       }
     else
       empty(:outside_coverage)
@@ -43,6 +43,14 @@ defmodule Wotex.Tracker.UI.MapContext do
 
   defp empty(status),
     do: %{status: status, attribution: nil, id: nil, revision: nil, lines: []}
+
+  defp context_lines(%{kind: "area"}, _), do: []
+
+  defp context_lines(%{paths: paths, class: class}, chart) do
+    Enum.map(paths, &project_feature(%{points: &1, class: class}, chart))
+  end
+
+  defp context_lines(feature, chart), do: [project_feature(feature, chart)]
 
   defp project_feature(feature, chart) do
     reference = chart.longitude |> then(fn {low, high} -> low + (high - low) / 2 end)

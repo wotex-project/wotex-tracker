@@ -37,8 +37,18 @@ end
 
 [] = Application.spec(:wotex_tracker_ui, :mod)
 false = Code.ensure_loaded?(Wotex.Tracker.Host.Browser)
-true = File.regular?(Application.app_dir(:wotex_tracker_ui, "priv/static/tracker.css"))
-true = File.regular?(Application.app_dir(:wotex_tracker_ui, "priv/static/tracker.js"))
+
+{:ok, manifest} =
+  PhoenixAssets.Manifest.load(
+    Application.app_dir(:wotex_tracker_ui, "priv/static/.vite/manifest.json")
+  )
+
+assets = PhoenixAssets.Manifest.resolve!(manifest, "assets/app.js")
+
+for path <- [assets.file | assets.css] do
+  true = File.regular?(Application.app_dir(:wotex_tracker_ui, "priv/static" <> path))
+end
+
 {:ok, _} = Application.ensure_all_started(:wotex_tracker_ui)
 
 {:ok, sessions} = Sessions.start_link(client: {ArchiveBrowserClient, :fixture})

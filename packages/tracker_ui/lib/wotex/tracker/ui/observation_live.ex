@@ -32,7 +32,7 @@ defmodule Wotex.Tracker.UI.ObservationLive do
     case params["operation"] do
       nil ->
         {:noreply,
-         redirect(socket,
+         push_patch(socket,
            to: Presenter.path(:observation, id) <> "?operation=" <> Identifier.uuid()
          )}
 

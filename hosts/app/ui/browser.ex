@@ -60,6 +60,7 @@ defmodule Wotex.Tracker.Host.Browser do
               else: nil
             ),
           map_pack: config.map_pack,
+          map_cache: if(config.map_cache_directory, do: Wotex.Tracker.Host.Browser.MapCache),
           operational_history: true
         ],
         debug_errors: false,
@@ -87,6 +88,13 @@ defmodule Wotex.Tracker.Host.Browser do
          name: Wotex.Tracker.Host.Browser.Sessions, client: {Client, {provider, server_provider}}}
       ] ++
         prompt ++
+        if(config.map_cache_directory,
+          do: [
+            {Wotex.Tracker.UI.MapCache,
+             name: Wotex.Tracker.Host.Browser.MapCache, directory: config.map_cache_directory}
+          ],
+          else: []
+        ) ++
         [
           {RenderTelemetry, []},
           {Endpoint, endpoint}

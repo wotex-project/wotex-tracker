@@ -10,7 +10,7 @@ defmodule Wotex.Tracker.Host.BrowserConfig do
 
   @derive {Inspect, only: [:ip, :port, :public_origin, :exposure]}
   @enforce_keys [:ip, :port, :public_origin, :exposure, :tls, :secret_key_base]
-  defstruct @enforce_keys ++ [prompt: nil, map_pack: nil]
+  defstruct @enforce_keys ++ [prompt: nil, map_pack: nil, map_cache_directory: nil]
 
   @type t :: %__MODULE__{
           ip: :inet.ip_address(),

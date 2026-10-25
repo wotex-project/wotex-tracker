@@ -2,7 +2,7 @@ defmodule Wotex.Tracker.UI.AdaptiveCompositionTest do
   @moduledoc false
   use ExUnit.Case, async: true
 
-  @css Path.expand("../priv/static/tracker.css", __DIR__)
+  @css Path.expand("../assets/workspace/workspace.css", __DIR__)
 
   test "shared task surfaces use the documented content profiles" do
     css = File.read!(@css)

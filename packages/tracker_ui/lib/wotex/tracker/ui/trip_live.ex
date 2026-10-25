@@ -186,29 +186,31 @@ defmodule Wotex.Tracker.UI.TripLive do
           <label for="trip-to">To (exclusive UTC ISO 8601)</label>
           <input id="trip-to" name="trip[to]" type="text" value={@input["to"]} />
           <label for="trip-timezone">Display timezone</label>
-          <select id="trip-timezone" name="trip[timezone]">
-            <option
+          <.select_control id="trip-timezone" name="trip[timezone]">
+            <:option
               :for={{key, {label, _offset}} <- Enum.sort(@timezones)}
               value={key}
               selected={@input["timezone"] == key}
             >
               {label}
-            </option>
-          </select>
+            </:option>
+          </.select_control>
           <label for="trip-duration-unit">Interval units</label>
-          <select id="trip-duration-unit" name="trip[duration_unit]">
-            <option
+          <.select_control id="trip-duration-unit" name="trip[duration_unit]">
+            <:option
               :for={unit <- @duration_units}
               value={unit}
               selected={@input["duration_unit"] == unit}
             >
               {String.capitalize(unit)}
-            </option>
-          </select>
+            </:option>
+          </.select_control>
           <label for="trip-limit">Events per page</label>
-          <select id="trip-limit" name="trip[limit]">
-            <option :for={limit <- @limits} value={limit} selected={@limit == limit}>{limit}</option>
-          </select>
+          <.select_control id="trip-limit" name="trip[limit]">
+            <:option :for={limit <- @limits} value={limit} selected={@limit == limit}>
+              {limit}
+            </:option>
+          </.select_control>
           <button type="submit" phx-disable-with="Loading…">Apply trip view</button>
         </.form>
         <p :if={@window} class="muted">

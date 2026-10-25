@@ -21,7 +21,12 @@ defmodule Wotex.Tracker.Mobile.Endpoint do
 
   plug(:browser_session)
   plug(Wotex.Tracker.Mobile.SessionGate)
-  plug(Plug.Static, at: "/assets", from: :wotex_tracker_ui, only: ~w(tracker.css tracker.js))
+
+  plug(Plug.Static,
+    at: "/assets",
+    from: :wotex_tracker_ui,
+    only: ~w(built brand icons tokens.css)
+  )
 
   plug(Plug.Static,
     at: "/assets/phoenix",

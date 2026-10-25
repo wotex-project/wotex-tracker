@@ -31,6 +31,7 @@ defmodule Wotex.Tracker.Nerves.Browser do
         sessions: Wotex.Tracker.Nerves.Browser.Sessions,
         prompt: nil,
         map_pack: config.map_pack,
+        map_cache: if(config.map_cache_directory, do: Wotex.Tracker.Nerves.Browser.MapCache),
         operational_history: true
       ],
       debug_errors: false,
@@ -62,6 +63,13 @@ defmodule Wotex.Tracker.Nerves.Browser do
          client: {Client, {service_provider, server_provider}}}
       ] ++
         device_session(config) ++
+        if(config.map_cache_directory,
+          do: [
+            {Wotex.Tracker.UI.MapCache,
+             name: Wotex.Tracker.Nerves.Browser.MapCache, directory: config.map_cache_directory}
+          ],
+          else: []
+        ) ++
         [
           {Endpoint, endpoint}
         ],

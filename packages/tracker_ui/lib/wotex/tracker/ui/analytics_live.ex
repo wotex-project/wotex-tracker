@@ -319,49 +319,49 @@ defmodule Wotex.Tracker.UI.AnalyticsLive do
         </p>
         <.form for={%{}} id="analytics-query" phx-submit="run">
           <label for="query-measurement">Measurement</label>
-          <select id="query-measurement" name="query[measurement]">
-            <option
+          <.select_control id="query-measurement" name="query[measurement]">
+            <:option
               :for={measurement <- @measurements}
               value={measurement["kind"]}
               selected={@query["measurement"] == measurement["kind"]}
             >
               {Presenter.label(measurement["kind"])} · {Presenter.unit(measurement["unit"])}
-            </option>
-          </select>
+            </:option>
+          </.select_control>
           <label for="query-aggregation">Aggregation</label>
-          <select id="query-aggregation" name="query[aggregation]">
-            <option
+          <.select_control id="query-aggregation" name="query[aggregation]">
+            <:option
               :for={name <- ~w(last mean min max count)}
               value={name}
               selected={@query["aggregation"] == name}
             >
               {name}
-            </option>
-          </select>
+            </:option>
+          </.select_control>
           <label for="query-quality">Reading quality</label>
-          <select id="query-quality" name="query[quality]">
-            <option value="valid" selected={@query["quality"] == "valid"}>Valid only</option>
-            <option value="suspect" selected={@query["quality"] == "suspect"}>Suspect only</option>
-            <option value="valid_suspect" selected={@query["quality"] == "valid_suspect"}>
+          <.select_control id="query-quality" name="query[quality]">
+            <:option value="valid" selected={@query["quality"] == "valid"}>Valid only</:option>
+            <:option value="suspect" selected={@query["quality"] == "suspect"}>Suspect only</:option>
+            <:option value="valid_suspect" selected={@query["quality"] == "valid_suspect"}>
               Valid and suspect
-            </option>
-          </select>
+            </:option>
+          </.select_control>
           <label for="query-from">From (UTC, inclusive)</label>
           <input id="query-from" name="query[from]" type="text" value={@query["from"]} required />
           <label for="query-to">To (UTC, exclusive)</label>
           <input id="query-to" name="query[to]" type="text" value={@query["to"]} required />
           <label for="query-bucket">Bucket width</label>
-          <select id="query-bucket" name="query[bucket]">
-            <option value="hour" selected={@query["bucket"] == "hour"}>1 hour</option>
-            <option value="six_hours" selected={@query["bucket"] == "six_hours"}>6 hours</option>
-            <option value="day" selected={@query["bucket"] == "day"}>1 day</option>
-          </select>
+          <.select_control id="query-bucket" name="query[bucket]">
+            <:option value="hour" selected={@query["bucket"] == "hour"}>1 hour</:option>
+            <:option value="six_hours" selected={@query["bucket"] == "six_hours"}>6 hours</:option>
+            <:option value="day" selected={@query["bucket"] == "day"}>1 day</:option>
+          </.select_control>
           <label for="query-view">Graph view</label>
-          <select id="query-view" name="query[view]">
-            <option value="line" selected={@query["view"] == "line"}>Line</option>
-            <option value="area" selected={@query["view"] == "area"}>Area</option>
-            <option value="points" selected={@query["view"] == "points"}>Points</option>
-          </select>
+          <.select_control id="query-view" name="query[view]">
+            <:option value="line" selected={@query["view"] == "line"}>Line</:option>
+            <:option value="area" selected={@query["view"] == "area"}>Area</:option>
+            <:option value="points" selected={@query["view"] == "points"}>Points</:option>
+          </.select_control>
           <button type="submit" phx-disable-with="Querying…">Run query</button>
         </.form>
         <p class="muted">
@@ -417,11 +417,11 @@ defmodule Wotex.Tracker.UI.AnalyticsLive do
           <label for="save-title">Dashboard title</label>
           <input id="save-title" type="text" name="save[title]" value={@save_title} required />
           <label for="save-window">Window policy</label>
-          <select id="save-window" name="save[window]">
-            <option value="absolute">Fixed time range, rerun on the latest data</option>
-            <option value="rolling">Rolling window ending at each run</option>
-            <option value="snapshot">Incident snapshot of this exact result</option>
-          </select>
+          <.select_control id="save-window" name="save[window]">
+            <:option value="absolute">Fixed time range, rerun on the latest data</:option>
+            <:option value="rolling">Rolling window ending at each run</:option>
+            <:option value="snapshot">Incident snapshot of this exact result</:option>
+          </.select_control>
           <button type="submit" phx-disable-with="Saving…">Save dashboard</button>
         </.form>
         <p :if={@save_outcome} role="status">

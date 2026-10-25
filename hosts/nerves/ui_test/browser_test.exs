@@ -138,7 +138,7 @@ defmodule Wotex.Tracker.Nerves.BrowserTest do
                body_format: :binary
              )
 
-    assert setup =~ "Setup"
+    assert setup =~ "Connect your tracker"
     refute setup =~ "Sign in"
     refute setup =~ c.token
     refute setup =~ nonce

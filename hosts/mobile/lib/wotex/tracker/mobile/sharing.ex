@@ -7,12 +7,13 @@ defmodule Wotex.Tracker.Mobile.Sharing do
   sheet. This module performs no fetch and accepts no URL, path or native method.
   """
 
-  @maximum_bytes 1_048_576
+  @maximum_bytes 3_000_000
   @schemas %{
     "wotex-query-result.json" => "wtr.query-result.v1",
     "wotex-history-page.json" => "wtr.history-page-export.v1",
     "wotex-retained-history.json" => "wtr.history-export.v1",
-    "wotex-route-page.json" => "wtr.route-page-export.v1",
+    "wotex-route-page.json" => ["wtr.route-page-export.v1", "wtr.recorded-route-page-export.v2"],
+    "wotex-recorded-route.json" => "wtr.recorded-route-export.v1",
     "wotex-trip-events.json" => "wtr.trip-event-page-export.v1",
     "wotex-trip-summary.json" => "wtr.trip-summary-export.v1"
   }
@@ -50,6 +51,7 @@ defmodule Wotex.Tracker.Mobile.Sharing do
        when map_size(payload) == 4 and is_binary(filename) and is_binary(content) and
               byte_size(content) in 1..@maximum_bytes do
     with true <- String.valid?(content),
+         true <- byte_size(content) <= maximum(filename),
          {:ok, contract} <- contract(filename) do
       {:ok, contract, content}
     else
@@ -61,12 +63,15 @@ defmodule Wotex.Tracker.Mobile.Sharing do
 
   defp contract(filename) do
     case @schemas do
-      %{^filename => schema} -> {:ok, {:schema, schema}}
+      %{^filename => schema} -> {:ok, {:schemas, List.wrap(schema)}}
       _ -> if filename in @raw, do: {:ok, :raw}, else: {:error, :invalid_share}
     end
   end
 
-  defp document?(%{"schema" => schema}, {:schema, schema}), do: true
+  defp maximum("wotex-recorded-route.json"), do: @maximum_bytes
+  defp maximum(_), do: 1_048_576
+
+  defp document?(%{"schema" => schema}, {:schemas, schemas}), do: schema in schemas
   defp document?(document, :raw), do: is_map(document) or is_list(document)
   defp document?(_, _), do: false
 end

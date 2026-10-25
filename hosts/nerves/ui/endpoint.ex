@@ -18,7 +18,11 @@ defmodule Wotex.Tracker.Nerves.Browser.Endpoint do
     longpoll: false
   )
 
-  plug(Plug.Static, at: "/assets", from: :wotex_tracker_ui, only: ~w(tracker.css tracker.js))
+  plug(Plug.Static,
+    at: "/assets",
+    from: :wotex_tracker_ui,
+    only: ~w(built brand icons tokens.css)
+  )
 
   plug(Plug.Static,
     at: "/assets/phoenix",

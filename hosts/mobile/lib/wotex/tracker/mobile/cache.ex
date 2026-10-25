@@ -81,6 +81,10 @@ defmodule Wotex.Tracker.Mobile.Cache do
   @spec purge(GenServer.server()) :: :ok | {:error, :cache_unavailable}
   def purge(cache), do: GenServer.call(cache, :purge)
 
+  @doc "Invalidates one projection class while preserving the account and its other projections."
+  def invalidate(cache, account, kind, now),
+    do: GenServer.call(cache, {:invalidate, account, kind, now})
+
   @impl true
   def init(options) do
     with {:ok, config} <- configuration(options),
@@ -139,6 +143,22 @@ defmodule Wotex.Tracker.Mobile.Cache do
   end
 
   def handle_call(:purge, _from, state), do: reply_clear(state, :ok)
+
+  def handle_call({:invalidate, input, kind, now}, _, state) do
+    with {:ok, account} <- admitted(state, input, now),
+         {:ok, kind} <- kind(kind),
+         {:ok, :ok} <-
+           safely(fn ->
+             run!(state.db, "DELETE FROM projections WHERE account=? AND kind=?", [
+               account.fingerprint,
+               kind
+             ])
+           end) do
+      {:reply, :ok, state}
+    else
+      _ -> {:reply, {:error, :cache_unavailable}, state}
+    end
+  end
 
   @impl true
   def terminate(_reason, %{db: db}) do

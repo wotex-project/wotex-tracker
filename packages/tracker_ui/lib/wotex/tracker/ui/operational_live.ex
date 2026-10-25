@@ -147,16 +147,18 @@ defmodule Wotex.Tracker.UI.OperationalLive do
       <section :if={@enabled && @identity["can_manage_queries"]} class="panel">
         <.form for={%{}} id="operational-filter" phx-submit="filter">
           <label for="operational-event">Event</label>
-          <select id="operational-event" name="filter[event]">
-            <option value="all" selected={is_nil(@event)}>All events</option>
-            <option :for={event <- @events} value={event} selected={@event == event}>{event}</option>
-          </select>
+          <.select_control id="operational-event" name="filter[event]">
+            <:option value="all" selected={is_nil(@event)}>All events</:option>
+            <:option :for={event <- @events} value={event} selected={@event == event}>
+              {event}
+            </:option>
+          </.select_control>
           <label for="operational-window">Time window</label>
-          <select id="operational-window" name="filter[window_ms]">
-            <option :for={{label, value} <- @windows} value={value} selected={@window_ms == value}>
+          <.select_control id="operational-window" name="filter[window_ms]">
+            <:option :for={{label, value} <- @windows} value={value} selected={@window_ms == value}>
               {label}
-            </option>
-          </select>
+            </:option>
+          </.select_control>
           <button type="submit">Apply filter</button>
         </.form>
         <p :if={@page} class="muted">
@@ -167,11 +169,11 @@ defmodule Wotex.Tracker.UI.OperationalLive do
         <div :if={@page}>
           <.form for={%{}} id="operational-metric" phx-change="metric">
             <label for="metric-name">Plot measurement</label>
-            <select id="metric-name" name="metric[name]">
-              <option :for={{name, unit} <- @metric_choices} value={name} selected={name == @metric}>
+            <.select_control id="metric-name" name="metric[name]">
+              <:option :for={{name, unit} <- @metric_choices} value={name} selected={name == @metric}>
                 {name} ({unit})
-              </option>
-            </select>
+              </:option>
+            </.select_control>
           </.form>
           <figure :if={@chart} class="history-chart">
             <svg

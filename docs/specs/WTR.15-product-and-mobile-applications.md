@@ -15,13 +15,15 @@ service snapshot and discloses that the read does not contact the device.
 The browser overview now reads each asset's latest authorized committed state
 separately, showing retained measurements and position claims with their source,
 uncertainty, clock and quality or an explicit unprovisioned/unavailable state.
-It presents those claims first on an interactive fleet map before the asset
-cards. Asset detail likewise presents its available last-reported claims before
-provisioning and measurements. Both surfaces keep multiple sources as numbered
-separate markers, pair the map with exact text, expose map-pack coverage and use
-the same bounded keyboard-operable pan/zoom model in browser, Pi and mobile
-hosts. An unavailable position produces an explicit map state rather than a
-fabricated marker.
+The current workspace follows one selected tracker through a background map
+and guided task panels. Configured uploads advance current position, battery,
+last reception and protection evaluation atomically; the UI refreshes committed
+changes without disturbing an open replay or draft. Exact source/quality/clock
+details remain available, and an unavailable position produces an explicit state.
+The same keyboard-operable map and copied WoTEx controls serve browser, Pi and
+mobile hosts. World cartography loads automatically through the host proxy,
+viewed resources persist within a bounded disk cache, and the attributed
+Södermalm pack supplies immediate offline context within its own coverage.
 It separately shows armed, disarmed, unknown, unavailable or unsupported arming
 state and never treats a missing fact as disarmed.
 Asset details and retained state history expose the same redacted positions while
@@ -33,8 +35,10 @@ The asset detail can export the currently displayed bounded state-history page
 as JSON after reauthorizing and matching its committed snapshot. This is a
 page export. It can also traverse and export a complete retained state history
 when it fits 1,000 rows and 1 MB, reauthorizing every page and rejecting a
-changed snapshot or exceeded budget without a partial file. Larger history,
-retained-data deletion remains open. The
+changed snapshot or exceeded budget without a partial file. Larger state exports
+fail explicitly. Route recordings have a separate complete-window export bound
+of 2,000 reports / 3 MB, configurable receiver-time retention and selective
+deletion with cursor invalidation and position-free gap markers. The
 service now supplies dedicated, snapshot-pinned pages of each Thing's retained
 trip start, stop and interruption events without letting unrelated alerts
 consume the page bound. The browser presents those events newest first with UTC
@@ -47,8 +51,9 @@ pages, and reauthorizes a bounded cursor-free page export that records its windo
 and presentation choices. The browser now
 uses the service's bounded snapshot-pinned route pages, displays exact points and
 explicit missing, ambiguous and rejected-position gaps, and plots only separate
-page-local segments. It supplies no basemap or road matching and never connects
-segments across page boundaries. A page export reauthorizes and reproduces the
+page-local segments. The workspace adds attributed background cartography;
+neither service geometry nor the map performs road matching or joins gaps.
+Segments are never connected across page boundaries. A page export reauthorizes and reproduces the
 displayed identity, then downloads bounded JSON without a continuation cursor.
 The service separately exposes an authorized, bounded final distance summary for
 an immutable completed trip. It reconstructs at most 100 exact retained samples
@@ -71,11 +76,14 @@ credential after explicit confirmation. Administrators also see the scope's
 configured credentials with permissions, expiry and revocation status and can
 revoke another active credential through a recoverable, confirmed operation.
 Any user can also see this server's browser sessions that hold the same
-credential and end the others. Accesses themselves are not recorded, so a full
-access audit and management of devices remain open. An administrator can remove an enrolled asset
+credential and end the others. Administrators can inspect snapshot-bound pages
+of successful authorization decisions, with explicit audit retention and capacity
+limits; this is not an exhaustive request log. An administrator can remove an enrolled asset
 after reading the consequences and confirming: its enrollment, Thing, state and
 rule definitions leave current views while history, evidence and alerts remain.
-Data deletion and retention management remain open.
+Scope privacy deletion and route-history retention/deletion are implemented at
+their separate service boundaries. Completed local acceptance is recorded in
+[the live/maps/history plan](../plans/live-maps-and-history.md).
 An Activity page lists the changes committed with the browser's credential in the
 last seven days, newest first, with links to the changed records, so work can be
 found after an operation reference is lost.
@@ -129,6 +137,12 @@ of the library. An incomplete backend or UI framework cannot waive a product gat
 
 ## Product and authority
 
+Automatic route recording, chronological history and timed map playback are
+implemented under [WTR.17](WTR.17-route-recording-history-and-replay.md), with
+local archive/player acceptance recorded in the implementation evidence. The
+independent container tracker also exercises real TCP admission and durable
+history without physical hardware; physical qualification remains separate.
+
 The product MUST ship a complete personal asset-tracking application, with a
 smart-bike configuration, over the public service in WTR.07. Other assets and
 third-party frontends use the same domain contracts. Bike terminology, display
@@ -177,8 +191,30 @@ The shared LiveView implementation adapts to its content container with compact
 profiles. Profiles control arrangement and progressive disclosure only. They do
 not fork domain behavior by browser, Pi or phone, and the mobile native shell may
 add capabilities without becoming a second source of product state. CSS
-container queries and shared HEEx components are preferred; no separate SPA or
-Svelte composition is introduced.
+container queries and shared HEEx components define task panels. A bounded
+Svelte 5 island owns interactive map DOM inside the persistent workspace
+LiveView. Vite builds local assets and Phoenix Assets resolves their manifest.
+Production hosts MUST NOT start Node, Vite or a frontend watcher. There is no
+SvelteFlow canvas: this application follows one selected device.
+
+The map's route-history panel has its own space requirement: below 1040 CSS px
+it docks below the map; at 1040 CSS px and above it occupies the side panel.
+
+Copy WoTEx Lab's controls, compact tokens, icon/brand assets and menu language
+into the existing Tracker UI package. Do not extract a shared package or move
+Tracker into the WoTEx repository. The geographic map replaces Lab's grid.
+Finding the tracker, reviewing movement, drafting protection and investigating
+an alert MUST be guided tasks in contextual panels. Boundary edits are previews
+until an explicit review and confirmation. Map replay MUST keep exact report
+selection and preserve gaps. Its visual marker may interpolate between adjacent
+eligible reports within a segment, explicitly labelled as an estimate. That
+transient position MUST NOT enter recordings, exports or protection evaluation.
+Pause/resume, reduced motion and camera behavior follow WTR.17.
+
+Organize Tracker's own journey pages in the WoTEx Figma workspace using the
+existing components and variables. Local unpublished foundations may be reused
+in clearly named Tracker pages in the existing design file; do not detach them
+or represent local reuse as a published cross-file library.
 
 Every profile carries one explicit presentation envelope: current resource and
 revision, selected map/table item, viewport, filters, drafts, focus and history;
@@ -197,7 +233,8 @@ edges in browser, Pi-panel and mobile-host compositions. Record rendered layout,
 task completion, keyboard and screen-reader navigation, focus continuity,
 coarse-pointer behavior and reduced-motion behavior, including disconnect,
 resume, stale data, missing tiles, unknown Action outcome and denied/revoked
-authority. A screenshot alone is not completion evidence.
+authority. Route-history composition also covers the 1039/1040 CSS-pixel edge.
+A screenshot alone is not completion evidence.
 
 ## Shared implementation and host layout
 
@@ -207,8 +244,8 @@ all hosts. The planned layout is:
 - root `wotex_tracker`: headless domain library;
 - `packages/tracker_service/`: reusable service components, explicit child specs,
   authorization and storage seams, and the WTR.07 machine interface;
-- `packages/tracker_ui/`: shared Phoenix LiveView/HEEx components, screens and
-  presentation functions, without an application startup callback;
+- `packages/tracker_ui/`: shared Phoenix LiveView/HEEx components, a bounded Svelte map island,
+  compiled assets and presentation functions, without an application startup callback;
 - `hosts/app/`: server/release composition of the service and optional UI;
 - `hosts/nerves/`: bootable service and display composition under WTR.14; and
 - `hosts/mobile/`: mobile shell, local presentation runtime and OS integrations.

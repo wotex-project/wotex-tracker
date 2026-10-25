@@ -84,6 +84,9 @@ unattributable data cannot be advertised as a complete recorded export. The
 native companion accepts the same whole-route file within that bound and clears
 its cached route projections after successful or uncertain history mutations.
 
+The [map-cache contract](map-cache.md) describes public cartography storage in
+the presentation hosts, separately from private tracking records.
+
 A mutation has explicit principal, scope, idempotency key, expected generation,
 admitted request JSON and receiver time. Idempotency covers principal/scope/key
 and the complete type-strict admitted request (including expected generation).

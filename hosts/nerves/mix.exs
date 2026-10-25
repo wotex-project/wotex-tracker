@@ -90,7 +90,7 @@ defmodule WotexTrackerNerves.MixProject do
     if ui?() do
       [
         ui(),
-        {:muontrap, "~> 2.0.1", targets: @device_targets},
+        {:muontrap, "~> 2.0.1"},
         {:myelin, "~> 0.1.1", targets: :rpi5}
       ]
     else

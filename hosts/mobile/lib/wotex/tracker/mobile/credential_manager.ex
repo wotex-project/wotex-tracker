@@ -63,6 +63,9 @@ defmodule Wotex.Tracker.Mobile.CredentialManager do
     do: call(server, {:read_projection, kind, key, now})
 
   @doc false
+  def invalidate_map(server, now), do: call(server, {:invalidate_map, now})
+
+  @doc false
   @spec offline_identity(GenServer.server(), String.t(), integer()) ::
           {:ok, map()} | {:error, :unavailable}
   def offline_identity(server, scope, now), do: call(server, {:offline_identity, scope, now})
@@ -131,6 +134,17 @@ defmodule Wotex.Tracker.Mobile.CredentialManager do
     {:reply, result, state}
   catch
     :exit, _ -> {:reply, {:error, :cache_unavailable}, state}
+  end
+
+  def handle_call({:invalidate_map, now}, _from, state) do
+    result =
+      if is_map(state.account),
+        do: Cache.invalidate(state.cache, state.account, :map, now),
+        else: {:error, :account_mismatch}
+
+    {:reply, result, if(result == :ok, do: state, else: %{state | account: nil})}
+  catch
+    :exit, _ -> {:reply, {:error, :cache_unavailable}, %{state | account: nil}}
   end
 
   def handle_call({:offline_identity, scope, now}, _from, state) do

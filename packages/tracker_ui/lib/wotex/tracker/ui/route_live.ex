@@ -10,7 +10,17 @@ defmodule Wotex.Tracker.UI.RouteLive do
 
   use Phoenix.LiveView, log: false
   import Wotex.Tracker.UI.Components
-  alias Wotex.Tracker.UI.{Auth, MapContext, Presenter, RouteChart, RouteExport, RouteViewport}
+
+  alias Wotex.Tracker.UI.{
+    Auth,
+    MapContext,
+    Presenter,
+    RecordingJourney,
+    RecordingView,
+    RouteChart,
+    RouteExport,
+    RouteViewport
+  }
 
   @back_limit 32
   @day_ms 86_400_000
@@ -27,6 +37,8 @@ defmodule Wotex.Tracker.UI.RouteLive do
        id: nil,
        asset: nil,
        state: nil,
+       recording: false,
+       history: nil,
        input: %{},
        request: nil,
        page: nil,
@@ -39,7 +51,7 @@ defmodule Wotex.Tracker.UI.RouteLive do
   end
 
   @impl true
-  def handle_params(%{"id" => id}, _, socket) do
+  def handle_params(%{"id" => id} = params, _, socket) do
     socket =
       if socket.assigns.id == id and socket.assigns.asset do
         socket
@@ -56,11 +68,21 @@ defmodule Wotex.Tracker.UI.RouteLive do
         |> load()
       end
 
+    socket =
+      if socket.assigns.recording, do: RecordingJourney.navigate(socket, params), else: socket
+
     {:noreply, socket}
   end
 
   @impl true
-  def handle_event("refresh", _, socket), do: {:noreply, load(socket)}
+  def handle_event("refresh", _, socket) do
+    socket = load(socket)
+    socket = if socket.assigns.recording, do: RecordingJourney.navigate(socket, %{}), else: socket
+    {:noreply, socket}
+  end
+
+  def handle_event("history:" <> event, params, %{assigns: %{recording: true}} = socket),
+    do: {:noreply, RecordingJourney.event(event, params, socket)}
 
   def handle_event("run", %{"route" => input}, socket) when is_map(input) do
     socket =
@@ -161,6 +183,8 @@ defmodule Wotex.Tracker.UI.RouteLive do
   def handle_event(_, _, socket), do: {:noreply, socket}
 
   @impl true
+  def render(%{recording: true} = assigns), do: RecordingView.render(assigns)
+
   def render(assigns) do
     ~H"""
     <main id="main" class="workspace">
@@ -189,54 +213,61 @@ defmodule Wotex.Tracker.UI.RouteLive do
           <input id="route-from" name="route[from]" type="text" value={@input["from"]} required />
           <label for="route-to">To (UTC, exclusive)</label>
           <input id="route-to" name="route[to]" type="text" value={@input["to"]} required />
-          <label for="route-event-time">Event time</label>
-          <select id="route-event-time" name="route[event_time]">
-            <option value="trusted_fix" selected={@input["event_time"] == "trusted_fix"}>
-              Trusted fix only
-            </option>
-            <option
-              value="trusted_fix_or_receiver"
-              selected={@input["event_time"] == "trusted_fix_or_receiver"}
-            >
-              Trusted fix, or receiver time when fix is absent
-            </option>
-          </select>
-          <label for="route-quality">Position quality</label>
-          <select id="route-quality" name="route[quality]">
-            <option value="valid" selected={@input["quality"] == "valid"}>Valid only</option>
-            <option value="suspect" selected={@input["quality"] == "suspect"}>
-              Suspect only
-            </option>
-            <option value="valid_suspect" selected={@input["quality"] == "valid_suspect"}>
-              Valid and suspect
-            </option>
-          </select>
-          <label for="route-gap-minutes">Maximum adjacent time gap (minutes)</label>
-          <input
-            id="route-gap-minutes"
-            name="route[max_gap_minutes]"
-            type="number"
-            min="1"
-            max="525600"
-            value={@input["max_gap_minutes"]}
-            required
-          />
-          <label for="route-gap-metres">Maximum adjacent centre distance (metres)</label>
-          <input
-            id="route-gap-metres"
-            name="route[max_gap_m]"
-            type="number"
-            min="1"
-            max="40075000"
-            value={@input["max_gap_m"]}
-            required
-          />
-          <label for="route-page-size">Materialisations per page</label>
-          <select id="route-page-size" name="route[page_size]">
-            <option :for={size <- ~w(25 50 100)} value={size} selected={@input["page_size"] == size}>
-              {size}
-            </option>
-          </select>
+          <details class="tracker-advanced">
+            <summary>Evidence and gap settings</summary>
+            <label for="route-event-time">Event time</label>
+            <.select_control id="route-event-time" name="route[event_time]">
+              <:option value="trusted_fix" selected={@input["event_time"] == "trusted_fix"}>
+                Trusted fix only
+              </:option>
+              <:option
+                value="trusted_fix_or_receiver"
+                selected={@input["event_time"] == "trusted_fix_or_receiver"}
+              >
+                Trusted fix, or receiver time when fix is absent
+              </:option>
+            </.select_control>
+            <label for="route-quality">Position quality</label>
+            <.select_control id="route-quality" name="route[quality]">
+              <:option value="valid" selected={@input["quality"] == "valid"}>Valid only</:option>
+              <:option value="suspect" selected={@input["quality"] == "suspect"}>
+                Suspect only
+              </:option>
+              <:option value="valid_suspect" selected={@input["quality"] == "valid_suspect"}>
+                Valid and suspect
+              </:option>
+            </.select_control>
+            <label for="route-gap-minutes">Maximum adjacent time gap (minutes)</label>
+            <input
+              id="route-gap-minutes"
+              name="route[max_gap_minutes]"
+              type="number"
+              min="1"
+              max="525600"
+              value={@input["max_gap_minutes"]}
+              required
+            />
+            <label for="route-gap-metres">Maximum adjacent centre distance (metres)</label>
+            <input
+              id="route-gap-metres"
+              name="route[max_gap_m]"
+              type="number"
+              min="1"
+              max="40075000"
+              value={@input["max_gap_m"]}
+              required
+            />
+            <label for="route-page-size">Materialisations per page</label>
+            <.select_control id="route-page-size" name="route[page_size]">
+              <:option
+                :for={size <- ~w(25 50 100)}
+                value={size}
+                selected={@input["page_size"] == size}
+              >
+                {size}
+              </:option>
+            </.select_control>
+          </details>
           <button type="submit" phx-disable-with="Replaying…">Replay retained positions</button>
         </.form>
         <p class="muted">
@@ -257,144 +288,149 @@ defmodule Wotex.Tracker.UI.RouteLive do
           Continuity is local to this page. Never connect its first or last point to another page.
           Lines are retained evidence segments, not a road-matched or reconstructed path.
         </p>
-        <dl>
-          <dt>Replay status</dt><dd>
-            {@page["route"]["status"]} · {route_reason(@page["route"]["reason"])}
-          </dd>
-          <dt>Committed snapshot</dt><dd class="identifier">{@page["generation"]}</dd>
-          <dt>Materialisation versions on this page</dt><dd>
-            after {@page["history"]["after_generation"]} through {@page["history"][
-              "last_generation"
-            ]} ({@page["history"]["record_count"]} records)
-          </dd>
-          <dt>Page identity</dt><dd class="identifier">{@page["identity"]}</dd>
-        </dl>
-        <figure
-          :if={@chart}
-          class="history-chart route-chart"
-          data-route-map
-          aria-labelledby="route-map-title"
-          aria-describedby="route-map-description route-map-coverage route-map-status"
-        >
-          <h3 id="route-map-title">Interactive retained-position map</h3>
-          <p id="route-map-description" class="muted">
-            {map_description(@map_context)} Exact retained coordinates, separate evidence
-            segments and disclosed gaps remain authoritative.
-          </p>
-          <svg
-            viewBox={RouteViewport.view_box(@viewport)}
-            role="img"
-            aria-label="Coordinate plot of page-local retained route segments; exact coordinates and gaps follow"
+        <details>
+          <summary>Replay evidence and snapshot</summary>
+          <dl>
+            <dt>Replay status</dt><dd>
+              {@page["route"]["status"]} · {route_reason(@page["route"]["reason"])}
+            </dd>
+            <dt>Committed snapshot</dt><dd class="identifier">{@page["generation"]}</dd>
+            <dt>Materialisation versions on this page</dt><dd>
+              after {@page["history"]["after_generation"]} through {@page["history"][
+                "last_generation"
+              ]} ({@page["history"]["record_count"]} records)
+            </dd>
+            <dt>Page identity</dt><dd class="identifier">{@page["identity"]}</dd>
+          </dl>
+        </details>
+        <details :if={@chart}>
+          <summary>Coordinate plot and map evidence</summary>
+          <figure
+            class="history-chart route-chart"
+            data-route-map
+            aria-labelledby="route-map-title"
+            aria-describedby="route-map-description route-map-coverage route-map-status"
           >
-            <defs>
-              <clipPath id="route-map-context-clip">
-                <rect x="56" y="24" width="888" height="352" />
-              </clipPath>
-            </defs>
-            <g
-              :if={@map_context.status == :available}
-              class="route-map-context"
-              clip-path="url(#route-map-context-clip)"
-              aria-hidden="true"
+            <h3 id="route-map-title">Interactive retained-position map</h3>
+            <p id="route-map-description" class="muted">
+              {map_description(@map_context)} Exact retained coordinates, separate evidence
+              segments and disclosed gaps remain authoritative.
+            </p>
+            <svg
+              viewBox={RouteViewport.view_box(@viewport)}
+              role="img"
+              aria-label="Coordinate plot of page-local retained route segments; exact coordinates and gaps follow"
             >
-              <path
-                :for={line <- @map_context.lines}
-                d={line.line}
-                class={["route-context-line", "route-context-#{line.class}"]}
-              />
-            </g>
-            <g class="route-graticule" aria-hidden="true">
-              <line
-                :for={tick <- @chart.longitude_ticks}
-                x1={tick.x}
-                y1="24"
-                x2={tick.x}
-                y2="376"
-                class="route-grid-line"
-              />
-              <line
-                :for={tick <- @chart.latitude_ticks}
-                x1="56"
-                y1={tick.y}
-                x2="944"
-                y2={tick.y}
-                class="route-grid-line"
-              />
-              <text
-                :for={tick <- @chart.longitude_ticks}
-                x={tick.x}
-                y="395"
-                text-anchor="middle"
-                class="route-grid-label route-longitude-label"
+              <defs>
+                <clipPath id="route-map-context-clip">
+                  <rect x="56" y="24" width="888" height="352" />
+                </clipPath>
+              </defs>
+              <g
+                :if={@map_context.status == :available}
+                class="route-map-context"
+                clip-path="url(#route-map-context-clip)"
+                aria-hidden="true"
               >
-                {tick.label}
-              </text>
-              <text
-                :for={tick <- @chart.latitude_ticks}
-                x="50"
-                y={tick.y}
-                text-anchor="end"
-                dominant-baseline="middle"
-                class="route-grid-label route-latitude-label"
+                <path
+                  :for={line <- @map_context.lines}
+                  d={line.line}
+                  class={["route-context-line", "route-context-#{line.class}"]}
+                />
+              </g>
+              <g class="route-graticule" aria-hidden="true">
+                <line
+                  :for={tick <- @chart.longitude_ticks}
+                  x1={tick.x}
+                  y1="24"
+                  x2={tick.x}
+                  y2="376"
+                  class="route-grid-line"
+                />
+                <line
+                  :for={tick <- @chart.latitude_ticks}
+                  x1="56"
+                  y1={tick.y}
+                  x2="944"
+                  y2={tick.y}
+                  class="route-grid-line"
+                />
+                <text
+                  :for={tick <- @chart.longitude_ticks}
+                  x={tick.x}
+                  y="395"
+                  text-anchor="middle"
+                  class="route-grid-label route-longitude-label"
+                >
+                  {tick.label}
+                </text>
+                <text
+                  :for={tick <- @chart.latitude_ticks}
+                  x="50"
+                  y={tick.y}
+                  text-anchor="end"
+                  dominant-baseline="middle"
+                  class="route-grid-label route-latitude-label"
+                >
+                  {tick.label}
+                </text>
+              </g>
+              <line x1="56" y1="376" x2="944" y2="376" class="chart-axis" />
+              <line x1="56" y1="24" x2="56" y2="376" class="chart-axis" />
+              <path :for={segment <- @chart.segments} d={segment.line} class="chart-line" />
+              <circle
+                :for={point <- chart_points(@chart)}
+                cx={point.x}
+                cy={point.y}
+                r="5"
+                class="chart-point"
               >
-                {tick.label}
-              </text>
-            </g>
-            <line x1="56" y1="376" x2="944" y2="376" class="chart-axis" />
-            <line x1="56" y1="24" x2="56" y2="376" class="chart-axis" />
-            <path :for={segment <- @chart.segments} d={segment.line} class="chart-line" />
-            <circle
-              :for={point <- chart_points(@chart)}
-              cx={point.x}
-              cy={point.y}
-              r="5"
-              class="chart-point"
-            >
-              <title>
-                {Presenter.timestamp(point.event_at)} · {point.latitude}, {point.displayed_longitude} · {Presenter.position_source(
-                  point.source
-                )} · {point.quality}
-              </title>
-            </circle>
-          </svg>
-          <figcaption>
-            Interactive geographic coordinate map with separate service segments and short
-            antimeridian deltas. Operator-supplied context never supplies street matching or a
-            position between recorded points.
-          </figcaption>
-          <p id="route-map-coverage" class="muted route-map-coverage">
-            {map_coverage(@map_context)}
-            <span :if={@map_context.status == :available}>
-              Attribution: {@map_context.attribution}
-            </span>
-          </p>
-          <div class="map-controls" role="group" aria-label="Evidence map pan and zoom controls">
-            <button class="secondary" phx-click="map-view" phx-value-action="zoom-in">
-              Zoom in
-            </button>
-            <button class="secondary" phx-click="map-view" phx-value-action="zoom-out">
-              Zoom out
-            </button>
-            <button class="secondary" phx-click="map-view" phx-value-action="pan-left">
-              Pan left
-            </button>
-            <button class="secondary" phx-click="map-view" phx-value-action="pan-right">
-              Pan right
-            </button>
-            <button class="secondary" phx-click="map-view" phx-value-action="pan-up">
-              Pan up
-            </button>
-            <button class="secondary" phx-click="map-view" phx-value-action="pan-down">
-              Pan down
-            </button>
-            <button class="secondary" phx-click="map-view" phx-value-action="reset">
-              Reset map
-            </button>
-          </div>
-          <p id="route-map-status" class="muted" aria-live="polite">
-            {RouteViewport.label(@viewport)} · view changes presentation only.
-          </p>
-        </figure>
+                <title>
+                  {Presenter.timestamp(point.event_at)} · {point.latitude}, {point.displayed_longitude} · {Presenter.position_source(
+                    point.source
+                  )} · {point.quality}
+                </title>
+              </circle>
+            </svg>
+            <figcaption>
+              Interactive geographic coordinate map with separate service segments and short
+              antimeridian deltas. Operator-supplied context never supplies street matching or a
+              position between recorded points.
+            </figcaption>
+            <p id="route-map-coverage" class="muted route-map-coverage">
+              {map_coverage(@map_context)}
+              <span :if={@map_context.status == :available}>
+                Attribution: {@map_context.attribution}
+              </span>
+            </p>
+            <div class="map-controls" role="group" aria-label="Evidence map pan and zoom controls">
+              <button class="secondary" phx-click="map-view" phx-value-action="zoom-in">
+                Zoom in
+              </button>
+              <button class="secondary" phx-click="map-view" phx-value-action="zoom-out">
+                Zoom out
+              </button>
+              <button class="secondary" phx-click="map-view" phx-value-action="pan-left">
+                Pan left
+              </button>
+              <button class="secondary" phx-click="map-view" phx-value-action="pan-right">
+                Pan right
+              </button>
+              <button class="secondary" phx-click="map-view" phx-value-action="pan-up">
+                Pan up
+              </button>
+              <button class="secondary" phx-click="map-view" phx-value-action="pan-down">
+                Pan down
+              </button>
+              <button class="secondary" phx-click="map-view" phx-value-action="reset">
+                Reset map
+              </button>
+            </div>
+            <p id="route-map-status" class="muted" aria-live="polite">
+              {RouteViewport.label(@viewport)} · view changes presentation only.
+            </p>
+          </figure>
+        </details>
         <p :if={is_nil(@chart)}>No qualified position can be plotted on this page.</p>
         <div
           :if={route_points(@page) != []}
@@ -475,6 +511,8 @@ defmodule Wotex.Tracker.UI.RouteLive do
       |> assign(
         asset: asset,
         state: state,
+        recording: is_list(state["records"]),
+        history: if(is_list(state["records"]), do: RecordingJourney.initial()),
         input: input,
         page: nil,
         chart: nil,
@@ -483,7 +521,7 @@ defmodule Wotex.Tracker.UI.RouteLive do
         back: [],
         error: nil
       )
-      |> page(request)
+      |> load_route(request)
     else
       {:error, %{"code" => "not_found"}} ->
         case Auth.request(socket, :get, %{
@@ -494,6 +532,8 @@ defmodule Wotex.Tracker.UI.RouteLive do
             assign(socket,
               asset: asset,
               state: nil,
+              recording: false,
+              history: nil,
               input: %{},
               request: nil,
               page: nil,
@@ -518,6 +558,9 @@ defmodule Wotex.Tracker.UI.RouteLive do
         clear(socket, %{"code" => "storage_unavailable"})
     end
   end
+
+  defp load_route(%{assigns: %{recording: true}} = socket, _request), do: socket
+  defp load_route(socket, request), do: page(socket, request)
 
   defp page(socket, request) do
     case Auth.request(socket, :route_history, %{"request" => request}) do
@@ -709,6 +752,8 @@ defmodule Wotex.Tracker.UI.RouteLive do
     assign(socket,
       asset: nil,
       state: nil,
+      recording: false,
+      history: nil,
       input: %{},
       request: nil,
       page: nil,

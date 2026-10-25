@@ -220,7 +220,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     thing = provisioned(c)
     {:ok, view, _html} = live(c.conn, Presenter.interaction_path(thing))
     assert has_element?(view, "h2", "No declared Actions")
-    refute has_element?(view, "form")
+    refute has_element?(view, ".workspace form")
   end
 
   test "Action forms render only supported bounded primitive inputs", c do
@@ -242,7 +242,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     {thing, _generation} = action_thing(c, actions)
     {:ok, view, html} = live(c.conn, Presenter.interaction_path(thing))
 
-    assert has_element?(view, "select#action-input-0")
+    assert has_element?(view, "button#action-input-0[role=combobox]")
     assert has_element?(view, ~s(input#action-input-1[type="text"]))
     refute has_element?(view, "#prepare-action-2")
     assert has_element?(view, ~s(input#action-input-3[type="number"][step="any"]))
@@ -546,36 +546,32 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
 
     assert {:ok, _} = Store.mutate(c.store, update)
     {:ok, overview, _} = live(c.conn, "/")
-    assert has_element?(overview, "#asset-overview-map h2", "Where your trackers last reported")
-    assert has_element?(overview, "#asset-overview-map figure[data-tracker-map]")
+    assert has_element?(overview, "#workspace-map-island")
+    assert has_element?(overview, "#workspace-map[data-tracker-map]")
 
     assert has_element?(
              overview,
-             "#asset-overview-map .tracker-map-marker title",
+             ".tracker-home h1",
              "Workshop sensor"
            )
 
-    assert has_element?(overview, "#asset-overview-map .tracker-map-list a", "Workshop sensor")
+    assert has_element?(overview, ".tracker-home h1", "Workshop sensor")
     assert has_element?(overview, ".position-summary li", "GNSS: 59.3293, 18.0686")
     assert render(overview) =~ "Retained readings and positions"
 
-    overview |> element("#asset-overview-map button", "Zoom in") |> render_click()
-    assert has_element?(overview, "#asset-overview-map-status", "Map zoom 2×")
+    assert render(overview) =~ "59.3293"
 
     {:ok, asset, _} =
       live(c.conn, Presenter.path(:asset, thing) <> "?operation=" <> Identifier.uuid())
 
-    assert has_element?(asset, "#asset-location-map h2", "Last reported position")
-    assert has_element?(asset, "#asset-location-map figure[data-tracker-map]")
-    assert has_element?(asset, "#asset-location-map .tracker-map-marker title", "Workshop sensor")
+    assert has_element?(asset, "#workspace-map-island")
     assert has_element?(asset, "#positions-title", "Recorded positions")
     assert has_element?(asset, ".position .coordinates", "bound accuracy 5.0 m")
     assert render(asset) =~ "has not selected a canonical source"
     assert has_element?(asset, "tbody td li", "GNSS: 59.3293, 18.0686")
     refute render(asset) =~ "private-position-source"
 
-    asset |> element("#asset-location-map button", "Zoom in") |> render_click()
-    assert has_element?(asset, "#asset-location-map-status", "Map zoom 2×")
+    assert render(asset) =~ "59.3293"
   end
 
   test "terminal read denials clear retained detail and setup evidence", c do
@@ -905,7 +901,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
       )
 
     {:ok, _layout, html} = live(c.conn, "/")
-    assert html =~ ~s(<a href="/activity">Activity</a>)
+    assert html =~ "Activity</a>"
 
     {:ok, view, _} = live(c.conn, "/activity")
     first = render(view)
@@ -1277,7 +1273,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     {thing, _} = materialized(c)
     {:ok, view, html} = live(c.conn, "/privacy")
 
-    assert html =~ ~s(href="/privacy">Privacy</a>)
+    assert has_element?(view, ~s(a[href="/privacy"]), "Privacy")
     assert has_element?(view, "h1", "Retained scope data")
     assert has_element?(view, "caption", "Retained rows in the managed primary store")
     assert has_element?(view, "caption", "Rows preserved by domain-data deletion")
@@ -2417,7 +2413,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     assert render(view) =~ "1 qualified of"
     assert has_element?(view, "tbody tr")
     assert render(view) =~ "no line or value is inferred across a gap"
-    assert has_element?(view, "svg[role=img]")
+    assert has_element?(view, ".workspace svg[role=img]")
     assert has_element?(view, "path.chart-line")
     view |> element("button", "Export result JSON") |> render_click()
     assert_push_event(view, "download-query-result", %{"content" => analytics_json})
@@ -2454,7 +2450,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
 
     assert render(view) =~ "No qualified readings in this window"
     refute has_element?(view, "tbody tr")
-    refute has_element?(view, "svg[role=img]")
+    refute has_element?(view, ".workspace svg[role=img]")
   end
 
   test "unsaved analytics follows committed state and retains a marked stale result", c do
@@ -2687,7 +2683,12 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     assert html =~ "Operational history"
     assert html =~ "query.stop"
     assert html =~ "duration_us: 123"
-    assert has_element?(view, "#operational-window option[value='300000'][selected]")
+
+    assert has_element?(
+             view,
+             "#operational-window-control input[type=radio][value='300000'][checked]"
+           )
+
     assert has_element?(view, "circle.chart-point")
     refute has_element?(view, "path.chart-line")
     assert has_element?(view, "button", "Next page")
@@ -2696,7 +2697,11 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     |> form("#operational-metric", metric: %{name: "scanned_rows"})
     |> render_change()
 
-    assert has_element?(view, "#metric-name option[value='scanned_rows'][selected]")
+    assert has_element?(
+             view,
+             "#metric-name-control input[type=radio][value='scanned_rows'][checked]"
+           )
+
     assert has_element?(view, "circle.chart-point")
 
     Agent.update(c.faults, &Map.put(&1, :operational_history, {:page, second}))
@@ -2737,7 +2742,11 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     |> form("#operational-filter", filter: %{event: "query.stop", window_ms: "300000"})
     |> render_submit()
 
-    assert has_element?(view, "#operational-event option[value='query.stop'][selected]")
+    assert has_element?(
+             view,
+             "#operational-event-control input[type=radio][value='query.stop'][checked]"
+           )
+
     assert render(view) =~ "query.stop"
 
     Agent.update(c.faults, &Map.put(&1, :operational_history, {:page, %{"samples" => []}}))
@@ -2817,7 +2826,12 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
 
     assert has_element?(view, "h2", "Query result")
     assert render(view) =~ proposal["explanation"]
-    assert has_element?(view, "#query-measurement option[value=temperature][selected]")
+
+    assert has_element?(
+             view,
+             "#query-measurement-control input[type=radio][value=temperature][checked]"
+           )
+
     assert has_element?(view, "#query-from[value='#{proposal["from"]}']")
 
     [request | _] = Agent.get(c.prompt, & &1.calls)
@@ -2919,7 +2933,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
       )
 
     {:ok, view, _} = live(c.conn, Presenter.path(:asset, thing) <> "/analytics")
-    assert has_element?(view, "#query-quality option[value='valid'][selected]")
+    assert has_element?(view, "#query-quality-control input[type=radio][value='valid'][checked]")
     view |> form("#analytics-query", query: %{quality: "suspect"}) |> render_submit()
     assert render(view) =~ "0 qualified of 1 selected readings"
     assert render(view) =~ "1 excluded by quality"
@@ -3445,7 +3459,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     assert has_element?(detail, "path.chart-area")
     assert has_element?(detail, "button[phx-value-view='area'][aria-pressed='true']")
     detail |> element("button[phx-value-view='table']") |> render_click()
-    refute has_element?(detail, "svg[role=img]")
+    refute has_element?(detail, ".workspace svg[role=img]")
     assert has_element?(detail, "td", "24.3 °C")
     detail |> element("button[phx-value-view='points']") |> render_click()
     assert has_element?(detail, "circle.chart-point")
@@ -3670,7 +3684,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
 
     detail |> element("button", "Refresh definition") |> render_click()
     detail |> element("button", "Run saved query") |> render_click()
-    refute has_element?(detail, "svg[role=img]")
+    refute has_element?(detail, ".workspace svg[role=img]")
     refute render(detail) =~ "No qualified readings in this window"
     assert has_element?(detail, "td", "24.3 °C")
   end
@@ -3877,7 +3891,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     refute has_element?(invalid, "#compare-dashboard")
     render_submit(invalid, "save", %{"compose" => %{}})
     assert has_element?(invalid, "[role=alert]")
-    assert {:error, {:redirect, %{to: redirected}}} = live(c.conn, "/dashboards/compare")
+    assert {:error, {:live_redirect, %{to: redirected}}} = live(c.conn, "/dashboards/compare")
     assert redirected =~ "/dashboards/compare?operation="
   end
 
@@ -4422,6 +4436,218 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     assert render(missing) =~ "The requested record is not available."
   end
 
+  test "workspace task patches preserve one LiveView owner and its map island", c do
+    thing = provisioned(c)
+    {:ok, view, _} = live(c.conn, "/")
+    pid = view.pid
+    view |> element("#tracker-board-toggle") |> render_click()
+    assert has_element?(view, "#tracker-board-toggle[aria-expanded=true]")
+    render_hook(view, "workspace:theme", %{"theme" => "dark"})
+    assert has_element?(view, "[data-wotex-theme=dark]")
+    render_hook(view, "workspace:theme", %{"theme" => "invalid"})
+    assert has_element?(view, "[data-wotex-theme=dark]")
+    render_hook(view, "workspace:close-menu", %{})
+    assert has_element?(view, "#tracker-board-toggle[aria-expanded=false]")
+    render_hook(view, "workspace:resync", %{})
+    render_hook(view, "workspace:select", %{"asset" => "not-visible"})
+    assert has_element?(view, ".tracker-choice", "Where did it go?")
+    assert has_element?(view, "#workspace-map-island[phx-update=ignore]")
+    render_patch(view, Presenter.path(:asset, thing) <> "/route")
+    assert view.pid == pid
+    assert has_element?(view, "#workspace-map-island")
+    assert has_element?(view, "#route-query")
+    render_patch(view, "/")
+    assert view.pid == pid
+    assert has_element?(view, ".tracker-choice", "Keep it protected")
+    send(view.pid, :discarded_task_message)
+    render(view)
+    render_hook(view, "workspace:select", %{"asset" => thing})
+    assert has_element?(view, "[data-screen=asset]")
+  end
+
+  test "a boundary preview is bounded and protection commits only after confirmation", c do
+    thing = provisioned(c)
+    {:ok, view, _} = live(c.conn, Presenter.path(:asset, thing) <> "/protection")
+
+    render_hook(view, "workspace:zone", %{
+      "latitude" => 59.0,
+      "longitude" => 18.0,
+      "radius" => 100
+    })
+
+    operation = view |> assert_patch() |> operation_from()
+    rule_id = "rule-" <> operation
+    assert has_element?(view, ~s(input[name="rule[radius_m]"][value="100"]))
+    assert %{"state" => "draft", "radius" => 100} = workspace_scene(view)["boundary"]
+    assert has_element?(view, ".tracker-evaluation-settings:not([open])")
+
+    render_hook(view, "workspace:zone", %{
+      "latitude" => 91.0,
+      "longitude" => 18.0,
+      "radius" => 9000
+    })
+
+    assert has_element?(view, ~s(input[name="rule[radius_m]"][value="100"]))
+    view |> form("#rule-definition", rule: %{kind: "geofence"}) |> render_submit()
+    assert has_element?(view, "#confirm-protection")
+    assert %{"state" => "review", "radius" => 100} = workspace_scene(view)["boundary"]
+    assert workspace_scene(view)["mode"] == "inspect"
+    assert has_element?(view, ".tracker-steps li[aria-current=step]", "2. Review conditions")
+
+    render_hook(view, "workspace:zone", %{
+      "latitude" => 59.1,
+      "longitude" => 18.1,
+      "radius" => 500
+    })
+
+    assert %{"state" => "review", "radius" => 100} = workspace_scene(view)["boundary"]
+
+    assert {:error, %{"code" => "not_found"}} =
+             Service.get(c.service, c.reader, c.scope, "policies", rule_id, c.now)
+
+    render_hook(view, "workspace:edit-review", %{})
+    refute has_element?(view, "#confirm-protection")
+    assert %{"state" => "draft", "radius" => 100} = workspace_scene(view)["boundary"]
+
+    assert {:error, %{"code" => "not_found"}} =
+             Service.get(c.service, c.reader, c.scope, "policies", rule_id, c.now)
+
+    view |> form("#rule-definition", rule: %{kind: "geofence"}) |> render_submit()
+    view |> element("#confirm-protection") |> render_click()
+    render_hook(view, "workspace:confirm", %{})
+    assert has_element?(view, "[role=status]", "Rule saved")
+    assert has_element?(view, ~s(#workspace-map-island[data-scene*='"mode":"inspect"']))
+    assert %{"state" => "saved", "radius" => 100} = workspace_scene(view)["boundary"]
+
+    render_hook(view, "workspace:zone", %{
+      "latitude" => 59.1,
+      "longitude" => 18.1,
+      "radius" => 500
+    })
+
+    assert %{"state" => "saved", "radius" => 100} = workspace_scene(view)["boundary"]
+    assert {:ok, _} = Service.get(c.service, c.reader, c.scope, "policies", rule_id, c.now)
+  end
+
+  test "typed boundary edits replace the preview and invalid values never leave a stale outline",
+       c do
+    thing = provisioned(c)
+    {:ok, view, _} = live(c.conn, Presenter.path(:asset, thing) <> "/protection")
+
+    render_hook(view, "workspace:zone", %{
+      "latitude" => 59.0,
+      "longitude" => 18.0,
+      "radius" => 100
+    })
+
+    assert_patch(view)
+
+    view
+    |> form("#rule-definition",
+      rule: %{kind: "geofence", latitude: "59.01", radius_m: "250", sequence: "optional"}
+    )
+    |> render_change()
+
+    assert %{"state" => "draft", "latitude" => 59.01, "radius" => 250} =
+             workspace_scene(view)["boundary"]
+
+    render_hook(view, "workspace:zone", %{
+      "latitude" => 59.02,
+      "longitude" => 18.02,
+      "radius" => 500
+    })
+
+    assert has_element?(
+             view,
+             ~s(#rule-sequence-control input[type=radio][value=optional][checked])
+           )
+
+    assert %{"latitude" => 59.02, "radius" => 500} = workspace_scene(view)["boundary"]
+
+    view
+    |> form("#rule-definition", rule: %{kind: "geofence", radius_m: "unfinished"})
+    |> render_change()
+
+    assert workspace_scene(view)["boundary"] == nil
+    assert has_element?(view, ~s(#rule-radius[value=unfinished]))
+
+    view
+    |> form("#rule-definition", rule: %{kind: "geofence", radius_m: "275"})
+    |> render_submit()
+
+    assert %{"state" => "review", "radius" => 275} = workspace_scene(view)["boundary"]
+    render_hook(view, "workspace:edit-review", %{})
+    assert has_element?(view, ~s(#rule-radius[value="275"]))
+
+    view
+    |> form("#rule-definition",
+      rule: %{kind: "geofence", shape_kind: "polygon", vertices: "59,18\n59.001,18\n59,18.001"}
+    )
+    |> render_change()
+
+    assert %{"kind" => "polygon", "vertices" => [_, _, _]} = workspace_scene(view)["boundary"]
+
+    render_hook(view, "workspace:change-rule", %{
+      "rule" => %{"kind" => "geofence", "radius_m" => %{"unexpected" => "value"}}
+    })
+
+    assert %{"kind" => "polygon"} = workspace_scene(view)["boundary"]
+
+    render_patch(view, "/")
+    assert workspace_scene(view)["boundary"] == nil
+  end
+
+  test "an unknown boundary save stays distinct until its receipt is verified and can reconnect",
+       c do
+    thing = provisioned(c)
+    {:ok, view, _} = live(c.conn, Presenter.path(:asset, thing) <> "/protection")
+
+    render_hook(view, "workspace:zone", %{
+      "latitude" => 59.0,
+      "longitude" => 18.0,
+      "radius" => 250
+    })
+
+    path = assert_patch(view)
+    view |> form("#rule-definition", rule: %{kind: "geofence"}) |> render_submit()
+    Agent.update(c.faults, &Map.put(&1, :save_policy, :lost_reply))
+    view |> element("#confirm-protection") |> render_click()
+    assert %{"state" => "unknown", "radius" => 250} = workspace_scene(view)["boundary"]
+    refute has_element?(view, "#rule-definition")
+    view |> element("button", "Check operation outcome") |> render_click()
+    assert %{"state" => "saved", "radius" => 250} = workspace_scene(view)["boundary"]
+    {:ok, reconnected, _} = live(c.conn, path)
+    assert %{"state" => "saved", "radius" => 250} = workspace_scene(reconnected)["boundary"]
+
+    render_hook(reconnected, "workspace:change-rule", %{
+      "rule" => %{"kind" => "geofence", "radius_m" => "500"}
+    })
+
+    assert %{"state" => "saved", "radius" => 250} = workspace_scene(reconnected)["boundary"]
+  end
+
+  test "reviewing a non-geographic rule also locks map draft changes", c do
+    thing = provisioned(c)
+    {:ok, view, _} = live(c.conn, Presenter.path(:asset, thing) <> "/protection")
+    view |> element("button", "Prepare rule") |> render_click()
+    assert_patch(view)
+    view |> form("#rule-definition", rule: %{kind: "heartbeat"}) |> render_submit()
+    assert workspace_scene(view)["mode"] == "inspect"
+    assert workspace_scene(view)["boundary"] == nil
+
+    render_hook(view, "workspace:zone", %{
+      "latitude" => 59.0,
+      "longitude" => 18.0,
+      "radius" => 250
+    })
+
+    assert has_element?(view, "#confirm-protection")
+    assert workspace_scene(view)["boundary"] == nil
+    render_hook(view, "workspace:edit-review", %{})
+    assert workspace_scene(view)["mode"] == "protect"
+    assert has_element?(view, "#rule-definition")
+  end
+
   test "an administrator adds an evaluated battery rule and reconnects to its receipt", c do
     thing = provisioned(c)
 
@@ -4457,7 +4683,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
         maximum_silence_seconds: "3600"
       }
     )
-    |> render_submit()
+    |> submit_protection(view)
 
     assert has_element?(view, "[role=status]", "Rule saved")
     rule_id = "battery:rule-" <> operation
@@ -4507,7 +4733,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
         minimum_stop_seconds: "60"
       }
     )
-    |> render_submit()
+    |> submit_protection(motion_view)
 
     assert has_element?(motion_view, "[role=status]", "Rule saved")
     assert has_element?(motion_view, "td", "Motion and trips")
@@ -4548,7 +4774,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
         max_transition_gap_seconds: "300"
       }
     )
-    |> render_submit()
+    |> submit_protection(fence_view)
 
     assert has_element?(fence_view, "[role=status]", "Rule saved")
     assert has_element?(fence_view, "td", "Geofence")
@@ -4595,7 +4821,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
         minimum_stop_seconds: "60"
       }
     )
-    |> render_submit()
+    |> submit_protection(motion_view)
 
     motion_id = "rule-" <> motion_operation
     {:ok, suspicious_view, _} = live(c.conn, asset_path)
@@ -4604,7 +4830,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
 
     assert has_element?(
              suspicious_view,
-             ~s(#rule-motion-binding option[value="#{motion_id}"])
+             ~s(#rule-motion-binding-control input[type=radio][value="#{motion_id}"])
            )
 
     suspicious_view
@@ -4616,7 +4842,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
         future_skew_seconds: "5"
       }
     )
-    |> render_submit()
+    |> submit_protection(suspicious_view)
 
     suspicious_id = "rule-" <> suspicious_operation
     detail_path = Presenter.rule_path("suspicious_movement:" <> suspicious_id)
@@ -4656,7 +4882,11 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
 
     detail |> element("button", "Prepare edit") |> render_click()
     assert_patch(detail)
-    assert has_element?(detail, ~s(#rule-motion-binding option[value="#{motion_id}"][selected]))
+
+    assert has_element?(
+             detail,
+             ~s(#rule-motion-binding-control input[type=radio][value="#{motion_id}"][checked])
+           )
 
     detail
     |> form("#edit-rule", rule: %{maximum_fact_age_seconds: "600"})
@@ -5694,7 +5924,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
           %{kind: "heartbeat", maximum_silence_seconds: "604801"},
           %{kind: "heartbeat", maximum_silence_seconds: "1.5"}
         ] do
-      view |> form("#rule-definition", rule: invalid) |> render_submit()
+      view |> form("#rule-definition", rule: invalid) |> submit_protection(view)
       assert render(view) =~ "Check the required fields"
       assert has_element?(view, "#rule-definition")
     end
@@ -5712,7 +5942,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
         c.now
       )
 
-    view |> form("#rule-definition", rule: %{kind: "heartbeat"}) |> render_submit()
+    view |> form("#rule-definition", rule: %{kind: "heartbeat"}) |> submit_protection(view)
     assert render(view) =~ "changed since this page loaded"
 
     assert {:ok, %{"items" => []}} =
@@ -5722,7 +5952,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     fresh |> element("button", "Prepare rule") |> render_click()
     fresh_path = assert_patch(fresh)
     Agent.update(c.faults, &Map.put(&1, :save_policy, :lost_reply))
-    fresh |> form("#rule-definition", rule: %{kind: "heartbeat"}) |> render_submit()
+    fresh |> form("#rule-definition", rule: %{kind: "heartbeat"}) |> submit_protection(fresh)
     assert has_element?(fresh, "[role=status]", "Rule outcome unknown")
     refute has_element?(fresh, "#rule-definition")
     fresh |> element("button", "Check operation outcome") |> render_click()
@@ -5780,7 +6010,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     assert has_element?(failing, "#rule-definition")
 
     Agent.update(c.faults, &Map.put(&1, :save_policy, :unavailable))
-    failing |> form("#rule-definition", rule: %{kind: "heartbeat"}) |> render_submit()
+    failing |> form("#rule-definition", rule: %{kind: "heartbeat"}) |> submit_protection(failing)
     assert has_element?(failing, "[role=status]", "Rule outcome unknown")
 
     assert {:ok, %{"items" => []}} =
@@ -5790,7 +6020,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     lost |> element("button", "Prepare rule") |> render_click()
     assert_patch(lost)
     Agent.update(c.faults, &Map.put(&1, :save_policy, :lost_reply))
-    lost |> form("#rule-definition", rule: %{kind: "heartbeat"}) |> render_submit()
+    lost |> form("#rule-definition", rule: %{kind: "heartbeat"}) |> submit_protection(lost)
     Agent.update(c.faults, &Map.put(&1, :get, :unavailable))
     lost |> element("button", "Check operation outcome") |> render_click()
     assert has_element?(lost, "[role=status]", "Rule outcome unknown")
@@ -6309,7 +6539,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     assert render(view) =~ "No qualified readings in this series"
     assert has_element?(view, "caption", "Qualified buckets for #{thing}")
     assert has_element?(view, "caption", "Qualified buckets for unobserved-series")
-    refute has_element?(view, "svg[role=img]")
+    refute has_element?(view, ".workspace svg[role=img]")
 
     Agent.update(c.faults, &Map.put(&1, :execute_saved_query, :unavailable))
     view |> element("button", "Run saved query") |> render_click()
@@ -6363,7 +6593,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     assert render(picker) =~ Presenter.association_path(thing, later)
     assert has_element?(picker, "a", "Inspect observation")
 
-    assert {:error, {:redirect, %{to: path}}} =
+    assert {:error, {:live_redirect, %{to: path}}} =
              live(c.conn, Presenter.association_path(thing, later))
 
     assert path =~ "?operation="
@@ -6382,7 +6612,9 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     {:ok, prior_state} = Service.get(c.service, c.admin, c.scope, "state", thing, c.now)
     refute prior_state["value"]["observation_id"] == later
 
-    assert {:error, {:redirect, %{to: asset_path}}} = live(c.conn, Presenter.path(:asset, thing))
+    assert {:error, {:live_redirect, %{to: asset_path}}} =
+             live(c.conn, Presenter.path(:asset, thing))
+
     {:ok, update, _} = live(c.conn, asset_path)
     assert has_element?(update, "button", "Update Thing")
     assert render(update) =~ "prior retained measurements"
@@ -6701,7 +6933,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
                )
     end
 
-    {:error, {:redirect, %{to: path}}} = live(c.conn, "/setup")
+    {:error, {:live_redirect, %{to: path}}} = live(c.conn, "/setup")
     {:ok, view, _} = live(c.conn, path)
 
     assert length(
@@ -6763,7 +6995,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
   end
 
   test "setup imports an observation capture and resumes its durable receipt", c do
-    assert {:error, {:redirect, %{to: path}}} = live(c.conn, "/setup")
+    assert {:error, {:live_redirect, %{to: path}}} = live(c.conn, "/setup")
     assert path =~ "/setup?operation="
     {:ok, view, _} = live(c.conn, path)
     assert has_element?(view, "#import-capture")
@@ -6950,11 +7182,14 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     {:ok, enrollment} = Service.get(c.service, c.admin, c.scope, "enrollments", thing, c.now)
     observation = enrollment["value"]["observation_id"]
 
-    assert {:error, {:redirect, %{to: observation_url}}} =
+    assert {:error, {:live_redirect, %{to: observation_url}}} =
              live(c.conn, Presenter.path(:observation, observation))
 
     assert observation_url =~ "?operation="
-    assert {:error, {:redirect, %{to: asset_url}}} = live(c.conn, Presenter.path(:asset, thing))
+
+    assert {:error, {:live_redirect, %{to: asset_url}}} =
+             live(c.conn, Presenter.path(:asset, thing))
+
     assert asset_url =~ "?operation="
 
     {:ok, asset, _} =
@@ -6991,7 +7226,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     conn = build_conn() |> init_test_session(%{"browser_session" => reader})
     {:ok, view, _} = live(conn, "/")
     send(view.pid, :check_authority)
-    assert render(view) =~ "Your assets"
+    assert render(view) =~ "Your tracker"
 
     {:ok, _} =
       Service.revoke(
@@ -7056,7 +7291,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
              "Explore route history"
            )
 
-    assert has_element?(asset, "#asset-location-map .tracker-map-empty", "not supplied")
+    assert has_element?(asset, "p", "No position was supplied by this profile")
 
     path = Presenter.path(:asset, thing) <> "/route"
     {:ok, route, html} = live(c.conn, path)
@@ -7292,7 +7527,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     )
     |> render_submit()
 
-    assert has_element?(trips, ~s(#trip-limit option[selected][value="50"]))
+    assert has_element?(trips, ~s(#trip-limit-control input[type=radio][checked][value="50"]))
     render_submit(trips, "set-limit", %{})
     assert has_element?(trips, "[role=alert]", "Check the required fields")
 
@@ -8502,5 +8737,23 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     render_hook(view, "eye-ble-event", written_event(save))
     assert_push_event(view, "eye-ble-command", %{"operation" => "read"} = verify)
     {verify, peripheral, service}
+  end
+
+  defp submit_protection(form, view) do
+    html = render_submit(form)
+
+    if String.contains?(html, ~s(id="confirm-protection")),
+      do: render_click(view, "workspace:confirm"),
+      else: html
+  end
+
+  defp workspace_scene(view) do
+    view
+    |> render()
+    |> LazyHTML.from_fragment()
+    |> LazyHTML.query("#workspace-map-island")
+    |> LazyHTML.attribute("data-scene")
+    |> hd()
+    |> Jason.decode!()
   end
 end

@@ -27,6 +27,7 @@ defmodule Wotex.Tracker.Mobile.Client do
   @impl true
   def request(%__MODULE__{} = client, token, scope, action, arguments, now) do
     result = Remote.request(client.remote, token, scope, action, arguments, now)
+    invalidate_removed_history(client, action, result, now)
 
     case {result, projection(action, arguments)} do
       {{:ok, value}, {kind, key}} when is_map(value) ->
@@ -58,6 +59,13 @@ defmodule Wotex.Tracker.Mobile.Client do
   end
 
   def request(_, _, _, _, _, _), do: {:error, %{"code" => "invalid_request"}}
+
+  defp invalidate_removed_history(client, action, {:ok, %{"outcome" => outcome}}, now)
+       when action in [:delete_recordings, :save_history_retention] and
+              outcome in ~w(committed unknown),
+       do: CredentialManager.invalidate_map(client.credentials, now)
+
+  defp invalidate_removed_history(_, _, _, _), do: :ok
 
   defp cached(credentials, kind, key, now, fallback) do
     case CredentialManager.read_projection(credentials, kind, key, now) do
@@ -103,8 +111,9 @@ defmodule Wotex.Tracker.Mobile.Client do
        when action in [:analytics, :execute_saved_query] and is_map(arguments),
        do: {:dashboard, key(action, arguments)}
 
-  defp projection(:route_history, arguments) when is_map(arguments),
-    do: {:map, key(:route_history, arguments)}
+  defp projection(action, arguments)
+       when action in [:route_history, :route_days] and is_map(arguments),
+       do: {:map, key(action, arguments)}
 
   defp projection(_, _), do: nil
 

@@ -1,0 +1,88 @@
+/* Cartographic ink is separate from WoTEx's application control tokens. */
+.tracker-workspace {
+  --map-land: #f3f4f4; --map-water: #e4ecee; --map-park: #e6eae4;
+  --map-building: #e3e5e5; --map-building-edge: #daddde;
+  --map-road: #ffffff; --map-road-edge: #e0e3e4; --map-major: #fbfbfb;
+  --map-label: #6c7478; --map-water-label: #68818a; --map-park-label: #74836f;
+  --map-zone: #3b718f; --map-zone-fill: #c1dce7; --map-pin: #232936;
+}
+.tracker-workspace[data-wotex-theme=dark] {
+  --map-land: #20272b; --map-water: #172b33; --map-park: #293a31;
+  --map-building: #2b343a; --map-building-edge: #323d43;
+  --map-road: #3b454b; --map-road-edge: #1b2328; --map-major: #495159;
+  --map-label: #b5c0c5; --map-water-label: #88a9b5; --map-park-label: #9cae98;
+  --map-zone: #92bdd3; --map-zone-fill: #557d91; --map-pin: #e6e9ed;
+}
+@media (prefers-color-scheme: dark) {
+  .tracker-workspace[data-wotex-theme=system] {
+    --map-land: #20272b; --map-water: #172b33; --map-park: #293a31;
+    --map-building: #2b343a; --map-building-edge: #323d43;
+    --map-road: #3b454b; --map-road-edge: #1b2328; --map-major: #495159;
+    --map-label: #b5c0c5; --map-water-label: #88a9b5; --map-park-label: #9cae98;
+    --map-zone: #92bdd3; --map-zone-fill: #557d91; --map-pin: #e6e9ed;
+  }
+}
+#workspace-map { background: var(--map-land); }
+.tracker-world-map { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.tracker-world-map.visible { visibility: visible; }
+.tracker-geography > svg { position: relative; }
+.tracker-map-library { position: absolute; z-index: 3; left: 76px; top: 76px; }
+.tracker-map-library-panel { width: min(340px, calc(100vw - 100px)); max-height: 65dvh; overflow: auto; margin-top: 8px; padding: 16px; border: 1px solid var(--wotex-semantic-color-border); border-radius: 6px; background: var(--wotex-semantic-color-surface); color: var(--wotex-semantic-color-text); box-shadow: 0 8px 28px #0002; font-size: 12px; }
+.tracker-map-library-panel p { margin: 10px 0; }
+.tracker-map-library-panel .wl-button { margin: 4px 4px 4px 0; }
+.map-library-heading { display: flex; align-items: center; justify-content: space-between; }
+.tracker-world-map-status { position: absolute; left: 76px; bottom: 8px; max-width: calc(100% - 560px); font-size: 10px; color: var(--wotex-semantic-color-text); background: var(--wotex-semantic-color-surface); padding: 2px 5px; }
+.tracker-world-map-status a { color: inherit; }
+.tracker-geography[data-world=true] .tracker-map-attribution { display: none; }
+.history-management { padding: 12px 0; border-bottom: 1px solid var(--wotex-semantic-color-border); font-size: 12px; }
+.history-management form { display: grid; gap: 8px; margin: 12px 0; }
+@container tracker-workspace (max-width: 599px) {
+  .tracker-map-library { left: 16px; top: 76px; }
+  .tracker-world-map-status { left: 12px; top: calc(48dvh - 26px); bottom: auto; max-width: calc(100% - 24px); }
+}
+.geography-water_area { fill: var(--map-water); stroke: none; }
+.geography-park { fill: var(--map-park); stroke: none; }
+.geography-building { fill: var(--map-building); stroke: var(--map-building-edge); stroke-width: .5; }
+.geography-casing, .geography-road, .geography-major_road, .geography-path, .geography-rail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.geography-casing { stroke: var(--map-road-edge); stroke-width: 5; }
+.geography-casing-major_road { stroke-width: 8; }
+.geography-road { stroke: var(--map-road); stroke-width: 3.5; }
+.geography-major_road { stroke: var(--map-major); stroke-width: 6; }
+.geography-path { stroke: var(--map-road); stroke-width: 2; stroke-dasharray: 2 3; }
+.geography-rail { stroke: var(--map-label); stroke-width: 1; stroke-dasharray: 5 5; opacity: .45; }
+.geography-water { fill: none; stroke: var(--map-water); stroke-width: 4; opacity: 1; }
+.geography-label { fill: var(--map-label); font-family: var(--wl-font-sans); font-size: 11px; font-weight: 400; paint-order: stroke; stroke: var(--map-land); stroke-width: 3px; stroke-linejoin: round; }
+.geography-label-place { font-size: 14px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.geography-label-water { fill: var(--map-water-label); font-style: italic; stroke: var(--map-water); font-size: 12px; }
+.geography-label-park { fill: var(--map-park-label); stroke: var(--map-park); }
+.geography-pin { fill: var(--map-pin); stroke: var(--wotex-semantic-color-surface); stroke-width: 2; }
+.tracker-geography[data-connected=true] [data-marker] { cursor: pointer; }
+.geography-pin-icon { stroke: var(--wotex-semantic-color-surface); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.geography-zone { fill: var(--map-zone-fill); fill-opacity: .16; stroke: var(--map-zone); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.geography-zone[data-state=saved] { stroke-dasharray: none; fill-opacity: .08; }
+.geography-zone[data-state=unknown] { stroke-dasharray: 2 5; opacity: .65; }
+[data-boundary-handle] { cursor: ew-resize; }
+.tracker-map-journey .tracker-boundary-state { margin: 0 0 6px; color: var(--wotex-semantic-color-text); font-size: 11px; font-weight: 500; }
+.tracker-map-journey button { margin: 0 4px 4px 0; }
+.geography-zone-handle, .geography-zone-caption { fill: var(--wotex-semantic-color-surface); stroke: var(--map-zone); stroke-width: 1; }
+.geography-zone-label { fill: var(--wotex-semantic-color-text); font-size: 10px; }
+.tracker-map-scale { position: absolute; bottom: 28px; left: 76px; color: var(--wotex-semantic-color-text); }
+.tracker-map-scale text { fill: currentColor; font-size: 10px; paint-order: stroke; stroke: var(--map-land); stroke-width: 3; }
+.tracker-map-scale path { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.tracker-map-scale.has-timeline { bottom: 150px; }
+.tracker-map-north { position: absolute; bottom: 136px; left: 27px; font-size: 10px; text-align: center; color: var(--wotex-semantic-color-muted); }
+.tracker-map-north span { display: block; font-size: 16px; line-height: 16px; }
+.tracker-map-attribution a { color: inherit; }
+@container tracker-workspace (max-width: 599px) {
+  .tracker-map-scale, .tracker-map-scale.has-timeline { top: calc(48dvh - 64px); left: 16px; bottom: auto; }
+  .tracker-map-attribution { top: calc(48dvh - 26px); bottom: auto; left: 12px; right: 12px; max-width: none; padding: 1px 2px; line-height: 12px; }
+  .tracker-map-north { top: 150px; bottom: auto; left: auto; right: 24px; }
+}
+.tracker-workspace { --map-route: #2f7770; }
+.tracker-workspace[data-wotex-theme=dark] { --map-route: #75c4b4; }
+@media (prefers-color-scheme: dark) { .tracker-workspace[data-wotex-theme=system] { --map-route: #75c4b4; } }
+.geography-route-casing, .geography-route { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.geography-route-casing { stroke: var(--wotex-semantic-color-surface); stroke-width: 8; opacity: .9; }
+.geography-route { stroke: var(--map-route); stroke-width: 4; }
+.geography-waypoint { fill: var(--map-route); stroke: var(--wotex-semantic-color-surface); stroke-width: 1; }
+.geography-marker-dot { fill: var(--map-route); stroke: var(--wotex-semantic-color-surface); stroke-width: 3; }

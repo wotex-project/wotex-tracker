@@ -160,6 +160,17 @@ defmodule Wotex.Tracker.UI.AlertLive do
         </p>
         <p class="identifier">Event {@alert["event_id"]}</p>
       </section>
+      <nav
+        :if={@alert && @alert["thing_id"]}
+        class="tracker-next-actions"
+        aria-label="Investigate context"
+      >
+        <a
+          class="tracker-choice"
+          href={Presenter.path(:asset, @alert["thing_id"]) <> "/route?" <> URI.encode_query(%{"alert" => @id})}
+        ><strong>Check reported movement</strong><span>Review the alert's recorded day and inspect actual reports.</span></a>
+        <a href={Presenter.path(:asset, @alert["thing_id"])}>Inspect latest report</a>
+      </nav>
       <section :if={@alert && @identity["can_manage_queries"]} class="panel">
         <h2>Review</h2>
         <.notice error={@manage_error} />

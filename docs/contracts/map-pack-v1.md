@@ -1,8 +1,14 @@
 # Offline map-pack contract
 
+Version one remains supported for line-only packs. The workspace also admits
+[version two cartography](map-pack-v2.md), including buildings, water areas,
+parks and geographic labels.
+
 `wtr.map-pack.v1` is the shared application's operator-controlled geographic
 context format. It is a bounded public presentation input, not Tracker evidence,
-a tile protocol or a route-matching source. The UI reads no map network endpoint.
+a tile protocol or a route-matching source. Loading this pack performs no map
+network request. The workspace's separate automatic world-cartography layer and
+offline disk storage are defined by the [map-cache contract](map-cache.md).
 
 ## Document
 

@@ -14,7 +14,7 @@ defmodule Wotex.Tracker.Nerves.BrowserConfig do
   import Bitwise
   @derive {Inspect, only: [:ip, :port, :public_origin]}
   @enforce_keys [:ip, :port, :public_origin, :secret_key_base, :device_session]
-  defstruct @enforce_keys ++ [map_pack: nil]
+  defstruct @enforce_keys ++ [map_pack: nil, map_cache_directory: nil]
 
   alias Wotex.Tracker.Service.Credentials
   alias Wotex.Tracker.Service.HTTP.Config, as: ServerConfig
@@ -50,7 +50,8 @@ defmodule Wotex.Tracker.Nerves.BrowserConfig do
          public_origin: origin,
          secret_key_base: secret,
          device_session: device_session,
-         map_pack: map_pack
+         map_pack: map_pack,
+         map_cache_directory: Path.join(root, "map-cache")
        }}
     else
       _ -> {:error, :invalid_configuration}

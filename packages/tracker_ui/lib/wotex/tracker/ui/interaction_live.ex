@@ -159,14 +159,14 @@ defmodule Wotex.Tracker.UI.InteractionLive do
             <label :if={action["input"]} for={"action-input-#{index}"}>
               Input {input_unit(action["input"])}
             </label>
-            <select
+            <.select_control
               :if={input_type(action) == "boolean"}
               id={"action-input-#{index}"}
               name="interaction[value]"
             >
-              <option value="true">True</option>
-              <option value="false">False</option>
-            </select>
+              <:option value="true">True</:option>
+              <:option value="false">False</:option>
+            </.select_control>
             <input
               :if={input_type(action) in ~w(integer number)}
               id={"action-input-#{index}"}

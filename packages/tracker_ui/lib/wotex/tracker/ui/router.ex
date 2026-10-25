@@ -20,7 +20,7 @@ defmodule Wotex.Tracker.UI.Router do
 
     plug(:put_secure_browser_headers, %{
       "content-security-policy" =>
-        "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+        "default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; connect-src 'self'; img-src 'self' blob: data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
       "referrer-policy" => "no-referrer"
     })
 
@@ -30,38 +30,41 @@ defmodule Wotex.Tracker.UI.Router do
   scope "/", Wotex.Tracker.UI, log: false do
     pipe_through(:browser)
     get("/sign-in", SessionController, :new, log: false)
+    get("/map-assets/*path", MapAssetsController, :show, log: false)
+    get("/map-cache", MapAssetsController, :status, log: false)
+    post("/map-cache", MapAssetsController, :manage, log: false)
     post("/session", SessionController, :create, log: false)
     post("/session/logout", SessionController, :delete, log: false)
     live("/safety", SafetyLive, :show)
 
     live_session :tracker, on_mount: [{Wotex.Tracker.UI.Auth, :default}] do
-      live("/", BrowseLive, :assets)
-      live("/setup", BrowseLive, :observations)
-      live("/dashboards", DashboardIndexLive, :index)
-      live("/dashboards/compare", DashboardCompareLive, :new)
-      live("/operations", OperationalLive, :index)
-      live("/access", AccessLive, :index)
-      live("/privacy", PrivacyLive, :index)
-      live("/activity", ActivityLive, :index)
-      live("/protection", ProtectionLive, :index)
-      live("/protection/alerts", AlertIndexLive, :index)
-      live("/protection/alerts/:id", AlertLive, :show)
-      live("/protection/:id", RuleLive, :show)
-      live("/dashboards/:id", DashboardLive, :show)
-      live("/observations/:id", ObservationLive, :show)
-      live("/assets/:id/observations", AssociationSelectLive, :index)
-      live("/assets/:thing_id/observations/:observation_id", AssociationLive, :show)
-      live("/assets/:id/analytics", AnalyticsLive, :show)
-      live("/assets/:id/route", RouteLive, :show)
-      live("/assets/:id/trips/:trip_id", TripSummaryLive, :show)
-      live("/assets/:id/trips", TripLive, :show)
-      live("/assets/:id/arming", ArmingLive, :show)
-      live("/assets/:id/presence", PresenceLive, :show)
-      live("/assets/:id/interactions", InteractionLive, :show)
-      live("/assets/:id/provisioning", ProvisioningLive, :show)
-      live("/assets/:id/protection", RuleCreateLive, :new)
-      live("/assets/:id/remove", AssetRemoveLive, :edit)
-      live("/assets/:id", AssetLive, :show)
+      live("/", WorkspaceLive, :assets)
+      live("/setup", WorkspaceLive, :observations)
+      live("/dashboards", WorkspaceLive, :dashboard_index)
+      live("/dashboards/compare", WorkspaceLive, :dashboard_compare)
+      live("/operations", WorkspaceLive, :operational)
+      live("/access", WorkspaceLive, :access)
+      live("/privacy", WorkspaceLive, :privacy)
+      live("/activity", WorkspaceLive, :activity)
+      live("/protection", WorkspaceLive, :protection)
+      live("/protection/alerts", WorkspaceLive, :alert_index)
+      live("/protection/alerts/:id", WorkspaceLive, :alert)
+      live("/protection/:id", WorkspaceLive, :rule)
+      live("/dashboards/:id", WorkspaceLive, :dashboard)
+      live("/observations/:id", WorkspaceLive, :observation)
+      live("/assets/:id/observations", WorkspaceLive, :association_select)
+      live("/assets/:thing_id/observations/:observation_id", WorkspaceLive, :association)
+      live("/assets/:id/analytics", WorkspaceLive, :analytics)
+      live("/assets/:id/route", WorkspaceLive, :route)
+      live("/assets/:id/trips/:trip_id", WorkspaceLive, :trip_summary)
+      live("/assets/:id/trips", WorkspaceLive, :trip)
+      live("/assets/:id/arming", WorkspaceLive, :arming)
+      live("/assets/:id/presence", WorkspaceLive, :presence)
+      live("/assets/:id/interactions", WorkspaceLive, :interaction)
+      live("/assets/:id/provisioning", WorkspaceLive, :provisioning)
+      live("/assets/:id/protection", WorkspaceLive, :rule_create)
+      live("/assets/:id/remove", WorkspaceLive, :asset_remove)
+      live("/assets/:id", WorkspaceLive, :asset)
     end
   end
 

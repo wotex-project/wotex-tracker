@@ -269,6 +269,7 @@ defmodule Wotex.Tracker.UI.ProvisioningLive do
     do: {:noreply, ble_failure(socket, "The native BLE operation timed out.")}
 
   def handle_info({:eye_ble_timeout, _}, socket), do: {:noreply, socket}
+  def handle_info(_, socket), do: {:noreply, socket}
 
   @impl true
   def render(assigns) do
@@ -285,10 +286,10 @@ defmodule Wotex.Tracker.UI.ProvisioningLive do
         <h2 id="device-choice-title">Choose the tracker being configured</h2>
         <form id="device-choice" phx-change="select-device">
           <label>Tracker model
-          <select name="device[model]">
-            <option value="tat140" selected={@device == :tat140}>Teltonika TAT140</option>
-            <option value="atc700" selected={@device == :atc700}>Teltonika ATC700</option>
-          </select></label>
+          <.select_control name="device[model]">
+            <:option value="tat140" selected={@device == :tat140}>Teltonika TAT140</:option>
+            <:option value="atc700" selected={@device == :atc700}>Teltonika ATC700</:option>
+          </.select_control></label>
         </form>
         <p class="muted">
           Each model has a separate bounded configuration contract. Selecting ATC700 does not

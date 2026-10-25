@@ -16,10 +16,7 @@ defmodule Wotex.Tracker.UI.AssetLive do
   alias Wotex.Tracker.UI.{
     Auth,
     HistoryExport,
-    LocationMap,
-    MapContext,
-    Presenter,
-    RouteViewport
+    Presenter
   }
 
   @history_back_limit 32
@@ -37,9 +34,6 @@ defmodule Wotex.Tracker.UI.AssetLive do
          history: nil,
          history_params: nil,
          history_back: [],
-         location_map: nil,
-         map_context: MapContext.project(nil, nil),
-         map_viewport: RouteViewport.new(),
          generation: nil,
          needs_materialization: false,
          operation: nil,
@@ -52,7 +46,7 @@ defmodule Wotex.Tracker.UI.AssetLive do
     case params["operation"] do
       nil ->
         {:noreply,
-         redirect(socket, to: Presenter.path(:asset, id) <> "?operation=" <> Identifier.uuid())}
+         push_patch(socket, to: Presenter.path(:asset, id) <> "?operation=" <> Identifier.uuid())}
 
       operation ->
         if Identifier.operation?(operation) do
@@ -87,20 +81,6 @@ defmodule Wotex.Tracker.UI.AssetLive do
 
   def handle_event("refresh", _, socket),
     do: {:noreply, socket |> assign(error: nil) |> recover() |> load()}
-
-  def handle_event(
-        "asset-map-view",
-        %{"action" => action},
-        %{assigns: %{location_map: %{}, map_viewport: viewport}} = socket
-      ) do
-    case RouteViewport.update(viewport, action) do
-      {:ok, viewport} -> {:noreply, assign(socket, map_viewport: viewport, error: nil)}
-      :error -> {:noreply, assign(socket, error: %{"code" => "invalid_request"})}
-    end
-  end
-
-  def handle_event("asset-map-view", _, socket),
-    do: {:noreply, assign(socket, error: %{"code" => "invalid_request"})}
 
   def handle_event("read-property", %{"name" => name}, socket) when is_binary(name) do
     properties = if socket.assigns.thing, do: socket.assigns.thing["properties"], else: nil
@@ -220,19 +200,8 @@ defmodule Wotex.Tracker.UI.AssetLive do
       </div>
       <.notice error={@error} />
       <.offline_status projection={@history} />
-      <.tracker_map
-        :if={@enrollment}
-        id="asset-location-map"
-        title="Last reported position"
-        description="Find this tracker from its latest retained position evidence. Multiple source claims stay separate and are numbered on the map."
-        empty_message="This tracker has not supplied an available position yet. Sensor readings and setup remain available below."
-        map={@location_map}
-        map_context={@map_context}
-        viewport={@map_viewport}
-        event="asset-map-view"
-        primary
-      />
-      <section :if={@enrollment} class="panel">
+      <details :if={@enrollment} class="panel" open={@needs_materialization}>
+        <summary>Identity and setup</summary>
         <h2>Identity and provisioning</h2>
         <p class="identifier">{@id}</p>
         <p>Ownership confirmed · {@enrollment["identity_strategy"]}</p>
@@ -259,10 +228,11 @@ defmodule Wotex.Tracker.UI.AssetLive do
         <p :if={@state && !@needs_materialization}>
           Provisioned. The service exposes the measurements supplied by this profile.
         </p>
-      </section>
+      </details>
       <.measurements :if={@state} state={@state} />
       <.positions :if={@state} state={@state} />
-      <section :if={@thing && map_size(@thing["properties"]) > 0} class="panel">
+      <details :if={@thing && map_size(@thing["properties"]) > 0} class="panel">
+        <summary>Read a service Property</summary>
         <h2>Read a Property</h2>
         <p>
           Read a declared Property at the service's current committed snapshot. This does not contact the physical device.
@@ -284,7 +254,7 @@ defmodule Wotex.Tracker.UI.AssetLive do
             "generation"
           ]}
         </p>
-      </section>
+      </details>
       <nav class="asset-actions" aria-label="Asset workflows">
         <a :if={@state} class="button" href={Presenter.path(:asset, @id) <> "/analytics"}>
           Explore measurement history
@@ -324,7 +294,8 @@ defmodule Wotex.Tracker.UI.AssetLive do
           This profile supplied retained position evidence. The screen has not selected a canonical source, inferred movement, contacted the device or dispatched a physical Action.
         </p>
       </section>
-      <section :if={@history} class="panel" aria-labelledby="history-title">
+      <details :if={@history} class="panel" aria-labelledby="history-title">
+        <summary>Retained measurement history and exports</summary>
         <h2 id="history-title">Measurement history</h2>
         <p>Retained snapshots in commit order. Missing intervals are not interpolated.</p>
         <p>
@@ -376,7 +347,7 @@ defmodule Wotex.Tracker.UI.AssetLive do
         <button class="secondary" phx-click="export-all-history">Export retained history (JSON)</button>
         <button :if={@history_back != []} class="secondary" phx-click="previous-history">Previous history page</button>
         <button :if={@history["cursor"]} class="secondary" phx-click="next-history">Next history page</button>
-      </section>
+      </details>
       <div :if={@operation} class="operation">
         <p :if={@outcome} role="status">
           Provisioning outcome: {@outcome["outcome"]}. This describes the service commit, not a physical device change.
@@ -410,9 +381,6 @@ defmodule Wotex.Tracker.UI.AssetLive do
         history: nil,
         history_params: nil,
         history_back: [],
-        location_map: nil,
-        map_context: MapContext.project(nil, nil),
-        map_viewport: RouteViewport.new(),
         generation: nil,
         needs_materialization: false,
         outcome: nil,
@@ -450,7 +418,8 @@ defmodule Wotex.Tracker.UI.AssetLive do
          {:ok, state} <- state(socket) do
       needs_materialization =
         is_nil(state) or
-          state["value"]["observation_id"] != enrollment["value"]["observation_id"]
+          Map.get(state["value"], "binding_observation_id", state["value"]["observation_id"]) !=
+            enrollment["value"]["observation_id"]
 
       state_value = if(state, do: state["value"], else: nil)
 
@@ -463,7 +432,6 @@ defmodule Wotex.Tracker.UI.AssetLive do
         property_result: nil,
         property_error: nil
       )
-      |> assign_location_map(enrollment["value"], state_value)
       |> assign(history_back: [])
       |> history(%{})
       |> load_thing()
@@ -483,35 +451,6 @@ defmodule Wotex.Tracker.UI.AssetLive do
       error -> error
     end
   end
-
-  defp assign_location_map(socket, enrollment, %{} = state) do
-    location_map =
-      LocationMap.project([
-        %{
-          id: socket.assigns.id,
-          title: enrollment["title"],
-          href: nil,
-          observed_at: state["observed_at"],
-          positions: Map.get(state, "positions", [])
-        }
-      ])
-
-    assign(socket,
-      location_map: location_map,
-      map_context: MapContext.project(map_pack(socket), location_map && location_map.chart),
-      map_viewport: RouteViewport.new()
-    )
-  end
-
-  defp assign_location_map(socket, _enrollment, nil),
-    do:
-      assign(socket,
-        location_map: nil,
-        map_context: MapContext.project(map_pack(socket), nil),
-        map_viewport: RouteViewport.new()
-      )
-
-  defp map_pack(socket), do: socket.endpoint.config(:tracker_ui)[:map_pack]
 
   defp load_thing(%{assigns: %{state: nil}} = socket), do: assign(socket, thing: nil)
 
@@ -563,9 +502,6 @@ defmodule Wotex.Tracker.UI.AssetLive do
       history: nil,
       history_params: nil,
       history_back: [],
-      location_map: nil,
-      map_context: MapContext.project(nil, nil),
-      map_viewport: RouteViewport.new(),
       generation: nil,
       needs_materialization: false,
       outcome: nil,

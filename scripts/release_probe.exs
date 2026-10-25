@@ -542,8 +542,16 @@ defmodule Wotex.Tracker.ReleaseProbe do
     true = String.contains?(dashboards, "Dashboards")
     false = String.contains?(dashboards, instance.token)
 
+    assets =
+      Regex.scan(~r{(?:src|href)="(/assets/built/[^"<>]+)"}, dashboards, capture: :all_but_first)
+      |> List.flatten()
+      |> Enum.uniq()
+
+    true = Enum.any?(assets, &String.ends_with?(&1, ".js"))
+    true = Enum.any?(assets, &String.ends_with?(&1, ".css"))
+
     for path <-
-          ~w(/assets/tracker.js /assets/tracker.css /assets/phoenix/phoenix.min.js /assets/liveview/phoenix_live_view.min.js) do
+          assets ++ ~w(/assets/phoenix/phoenix.min.js /assets/liveview/phoenix_live_view.min.js) do
       {200, _headers, bytes} = browser_request(:get, origin <> path, [], nil)
       true = byte_size(bytes) > 100
     end

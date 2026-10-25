@@ -1,8 +1,10 @@
 defmodule Wotex.Tracker.Host.UIDevelopment do
   @moduledoc false
 
+  import Bitwise
+
   alias Wotex.Tracker.Observation
-  alias Wotex.Tracker.Protocols.Teltonika.{ATC700, TAT140}
+  alias Wotex.Tracker.Protocols.Teltonika.{ATC700, Codec8Extended, TAT140}
   alias Wotex.Tracker.Host.{Browser, BrowserConfig, Supervisor}
   alias Wotex.Tracker.Service
   alias Wotex.Tracker.Service.{Credentials, Identifier}
@@ -38,7 +40,8 @@ defmodule Wotex.Tracker.Host.UIDevelopment do
       tls: nil,
       secret_key_base: Base.encode64(:crypto.strong_rand_bytes(64)),
       prompt: nil,
-      map_pack: map_pack
+      map_pack: map_pack,
+      map_cache_directory: Path.join(directory, "map-cache")
     }
 
     {:ok, host} =
@@ -119,43 +122,58 @@ defmodule Wotex.Tracker.Host.UIDevelopment do
   end
 
   defp development_map_pack do
-    %{
-      "schema" => "wtr.map-pack.v1",
-      "id" => "stockholm-development",
-      "revision" => "1",
-      "attribution" => "Deterministic development fixture — not navigation data",
-      "coverage" => %{"west" => 17.4, "south" => 58.4, "east" => 18.6, "north" => 59.6},
-      "features" => [
-        %{
-          "class" => "water",
-          "points" => [[58.5, 17.62], [58.78, 17.76], [59.02, 17.72], [59.45, 17.9]]
-        },
-        %{
-          "class" => "boundary",
-          "points" => [[58.62, 17.48], [58.9, 18.02], [59.42, 18.48]]
-        },
-        %{
-          "class" => "road",
-          "points" => [
-            [58.55, 17.72],
-            [58.82, 17.9],
-            [59.0, 18.0],
-            [59.34, 18.24],
-            [59.48, 18.42]
-          ]
-        },
-        %{
-          "class" => "road",
-          "points" => [
-            [58.65, 18.42],
-            [58.9, 18.18],
-            [59.0, 18.0],
-            [59.25, 17.82],
-            [59.46, 17.66]
-          ]
-        }
-      ]
-    }
+    :wotex_tracker_ui
+    |> Application.app_dir("priv/maps/stockholm-sodermalm.json")
+    |> File.read!()
+    |> Jason.decode!()
+  end
+
+  # Only the disposable development fixture is relocated to the example map.
+  defp map_fixture(frame, points) do
+    {:ok, packet} = Codec8Extended.decode_frame(frame)
+    last = List.last(points)
+
+    points =
+      Enum.map(0..(packet.record_count - 1), fn index ->
+        Enum.at(points, index) || %{last | at: last.at + (index - length(points) + 1) * 1000}
+      end)
+
+    size = byte_size(frame) - 12
+    <<header::binary-size(8), data::binary-size(^size), _crc::32>> = frame
+
+    data =
+      packet.records
+      |> Enum.with_index()
+      |> Enum.reduce(data, fn {record, index}, data ->
+        priority = %{low: 0, high: 1, panic: 2}[record.priority]
+        gps = record.gps
+
+        point = Enum.at(points, index)
+
+        old =
+          <<record.timestamp_ms::64, priority, gps.longitude_raw::signed-32,
+            gps.latitude_raw::signed-32, gps.altitude_m::signed-16, gps.angle_deg::16,
+            gps.satellites, gps.speed_km_h::16>>
+
+        longitude = round(point.longitude * 10_000_000)
+        latitude = round(point.latitude * 10_000_000)
+        satellites = if Map.get(point, :missing, false), do: 0, else: gps.satellites
+
+        updated =
+          <<point.at::64, priority, longitude::signed-32, latitude::signed-32,
+            gps.altitude_m::signed-16, gps.angle_deg::16, satellites, gps.speed_km_h::16>>
+
+        :binary.replace(data, old, updated)
+      end)
+
+    crc =
+      Enum.reduce(:binary.bin_to_list(data), 0, fn byte, crc ->
+        Enum.reduce(1..8, bxor(crc, byte), fn _, value ->
+          if band(value, 1) == 1, do: bxor(bsr(value, 1), 0xA001), else: bsr(value, 1)
+        end)
+      end)
+
+    <<header::binary, data::binary, crc::32>>
   end
 
   defp development_device! do
@@ -196,36 +214,9 @@ defmodule Wotex.Tracker.Host.UIDevelopment do
     {:ok, fixture} = fixture_path |> File.read!() |> Wotex.JSON.decode()
     [vector] = fixture["vectors"]
     frame = Base.decode16!(vector["hex"])
-    <<_::binary-size(9), record_count, _::binary>> = frame
-
-    {:ok, observation} =
-      Observation.new(%{
-        id: device.observation_id,
-        observed_at: now,
-        ingress: "cellular",
-        source: %{"adapter" => "teltonika-tcp", "device" => device.source_device},
-        addressing: %{"identity_digest" => String.duplicate("a", 64)},
-        payload: {:bytes, frame},
-        radio: %{},
-        transport: %{"codec" => 0x8E, "record_count" => record_count},
-        provenance: %{
-          "protocol" => "teltonika-codec8-extended",
-          "configured_profile" => device.configured_profile,
-          "identity_assurance" => "configured-routing-identifier"
-        }
-      })
-
-    {:ok, observation_document} = Observation.to_map(observation)
-
-    {:ok, imported} =
-      Service.submit(
-        service,
-        token,
-        "workshop",
-        Identifier.uuid(),
-        %{"observation" => observation_document, "expected_generation" => "0"},
-        now
-      )
+    {:ok, packet} = Codec8Extended.decode_frame(frame)
+    [first | remaining] = development_reports(now) |> Enum.chunk_every(packet.record_count)
+    imported = submit_fixture!(service, token, device, frame, first, 0, "0", now)
 
     {:ok, enrolled} =
       Service.enroll(
@@ -237,24 +228,111 @@ defmodule Wotex.Tracker.Host.UIDevelopment do
           "observation_id" => imported["data"]["observation_id"],
           "title" => device.title,
           "owner_confirmed" => true,
-          "expected_generation" => "1"
+          "expected_generation" => imported["generation"]
         },
         now
       )
 
     thing = enrolled["data"]["thing_id"]
 
-    {:ok, %{"outcome" => "committed"}} =
+    {:ok, provisioned} =
       Service.materialize(
         service,
         token,
         "workshop",
         Identifier.uuid(),
-        %{"thing_id" => thing, "expected_generation" => "2"},
+        %{"thing_id" => thing, "expected_generation" => enrolled["generation"]},
         now
       )
 
+    remaining
+    |> Enum.with_index(1)
+    |> Enum.reduce(provisioned["generation"], fn {points, index}, generation ->
+      submit_fixture!(service, token, device, frame, points, index, generation, now)["generation"]
+    end)
+
     thing
+  end
+
+  defp submit_fixture!(service, token, device, frame, points, index, generation, now) do
+    frame = map_fixture(frame, points)
+    {:ok, packet} = Codec8Extended.decode_frame(frame)
+    received = Enum.max(Enum.map(packet.records, & &1.timestamp_ms)) + 5000
+
+    {:ok, observation} =
+      Observation.new(%{
+        id: device.observation_id <> "-" <> to_string(index),
+        observed_at: received,
+        ingress: "cellular",
+        source: %{"adapter" => "teltonika-tcp", "device" => device.source_device},
+        addressing: %{"identity_digest" => String.duplicate("a", 64)},
+        payload: {:bytes, frame},
+        radio: %{},
+        transport: %{"codec" => 0x8E, "record_count" => packet.record_count},
+        provenance: %{
+          "protocol" => "teltonika-codec8-extended",
+          "configured_profile" => device.configured_profile,
+          "identity_assurance" => "configured-routing-identifier",
+          "kind" => "synthetic-map-development"
+        }
+      })
+
+    {:ok, observation_document} = Observation.to_map(observation)
+
+    {:ok, imported} =
+      Service.submit(
+        service,
+        token,
+        "workshop",
+        Identifier.uuid(),
+        %{"observation" => observation_document, "expected_generation" => generation},
+        now
+      )
+
+    imported
+  end
+
+  # Synthetic movement follows these vertices from the attributed local pack.
+  # It demonstrates cartography and gaps; it is not a road-matching algorithm or
+  # a physical capture. Device clocks retain their untrusted profile status.
+  defp development_reports(now) do
+    path = [
+      [59.319232, 18.056722],
+      [59.319536, 18.059388],
+      [59.319128, 18.059598],
+      [59.318636, 18.059828],
+      [59.31845, 18.059973],
+      [59.314571, 18.061867]
+    ]
+
+    yesterday = sample_path(path, 8, now - 86_400_000 - 480_000)
+
+    outward =
+      sample_path(path, 16, now - 90 * 60_000) |> List.update_at(8, &Map.put(&1, :missing, true))
+
+    homeward = sample_path(Enum.reverse(path), 8, now - 8 * 60_000)
+    yesterday ++ outward ++ homeward
+  end
+
+  defp sample_path(path, count, start) do
+    edges =
+      Enum.chunk_every(path, 2, 1, :discard)
+      |> Enum.map(fn [[a, b], [c, d]] ->
+        {[[a, b], [c, d]], :math.sqrt(:math.pow(c - a, 2) + :math.pow((d - b) * 0.51, 2))}
+      end)
+
+    total = Enum.reduce(edges, 0, fn {_edge, length}, sum -> sum + length end)
+
+    Enum.map(0..(count - 1), fn index ->
+      [latitude, longitude] = along(edges, total * index / (count - 1))
+      %{latitude: latitude, longitude: longitude, at: start + index * 60_000}
+    end)
+  end
+
+  defp along([{[[a, b], [c, d]], length} | rest], offset) do
+    if offset > length and rest != [],
+      do: along(rest, offset - length),
+      else: [a + (c - a) * min(1, offset / length), b + (d - b) * min(1, offset / length)]
   end
 end
 

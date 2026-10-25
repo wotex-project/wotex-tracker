@@ -162,7 +162,7 @@ defmodule Wotex.Tracker.Mobile.HostTest do
       request(:get, c.origin <> "/sign-in", [{~c"cookie", bootstrap_cookie}], nil)
 
     assert sign_in =~ "Sign in"
-    assert sign_in =~ ~s(id="mob-bridge")
+    refute sign_in =~ ~s(id="mob-bridge")
     refute sign_in =~ c.capability
     [_, csrf] = Regex.run(~r/name="_csrf_token"[^>]*value="([^"]+)"/, sign_in)
     sign_in_cookie = cookie(sign_in_headers)
@@ -190,8 +190,9 @@ defmodule Wotex.Tracker.Mobile.HostTest do
       request(:get, c.origin <> "/", [{~c"cookie", browser_cookie}], nil)
 
     asset_cookie = cookie(asset_headers)
-    assert assets =~ "Your assets"
-    assert assets =~ "No assets on this page"
+    assert assets =~ "Your tracker"
+    assert assets =~ "Bring your tracker onto the map"
+    assert assets =~ ~s(id="mob-bridge")
     refute assets =~ token
     refute assets =~ c.capability
 
@@ -199,16 +200,27 @@ defmodule Wotex.Tracker.Mobile.HostTest do
     assert Enum.any?(requests, &({"authorization", "Bearer " <> token} in &1.headers))
     assert Enum.all?(requests, &String.starts_with?(&1.path, "/api/v1/scopes/bikes/"))
 
+    {:ok, manifest} =
+      PhoenixAssets.Manifest.load(
+        Application.app_dir(:wotex_tracker_ui, "priv/static/.vite/manifest.json")
+      )
+
+    asset_entry = PhoenixAssets.Manifest.resolve!(manifest, "assets/app.js")
+
     {200, _, script} =
-      request(:get, c.origin <> "/assets/tracker.js", [{~c"cookie", browser_cookie}], nil)
+      request(
+        :get,
+        c.origin <> "/assets" <> asset_entry.file,
+        [{~c"cookie", browser_cookie}],
+        nil
+      )
 
     assert script =~ "MobHook"
     assert script =~ "TargetBLEHook"
-    assert script =~ ~s(hooks: { MobHook, TargetBLEHook })
+    assert script =~ "TrackerMap"
     assert script =~ "wtr.mobile-share.v1"
     assert script =~ "wtr.mobile-ble-central-command.v1"
     assert script =~ "wotex:ble-central-command"
-    assert script =~ "nativeMob.send"
     assert script =~ "URL.createObjectURL"
 
     [_, logout_csrf] = Regex.run(~r/name="_csrf_token"[^>]*value="([^"]+)"/, assets)
@@ -276,7 +288,7 @@ defmodule Wotex.Tracker.Mobile.HostTest do
     assert {302, login_headers, _} = sign_in(c, cookie, csrf, token)
     browser_cookie = cookie(login_headers)
     assert {200, _, body} = request(:get, c.origin <> "/", [{~c"cookie", browser_cookie}], nil)
-    assert body =~ "Your assets"
+    assert body =~ "Your tracker"
     assert :ok = stop_supervised(Host)
     start_supervised!({Host, c.config})
 
@@ -285,7 +297,7 @@ defmodule Wotex.Tracker.Mobile.HostTest do
 
     restored_cookie = cookie(headers)
     assert {200, _, body} = request(:get, c.origin <> "/", [{~c"cookie", restored_cookie}], nil)
-    assert body =~ "Your assets"
+    assert body =~ "Your tracker"
     refute body =~ token
   end
 
@@ -312,7 +324,7 @@ defmodule Wotex.Tracker.Mobile.HostTest do
     assert {200, _, offline} =
              request(:get, c.origin <> "/", [{~c"cookie", restored_cookie}], nil)
 
-    assert offline =~ "Your assets"
+    assert offline =~ "Your tracker"
     assert offline =~ "Offline cached data"
     assert offline =~ "complete for this request"
     refute offline =~ token
@@ -394,7 +406,7 @@ defmodule Wotex.Tracker.Mobile.HostTest do
     assert {200, retry_headers, retry_page} =
              request(:get, c.origin <> "/", [{~c"cookie", retry_cookie}], nil)
 
-    assert retry_page =~ "Your assets"
+    assert retry_page =~ "Your tracker"
 
     Agent.update(c.secure_store, &Map.delete(&1, :failure))
     [_, retry_csrf] = Regex.run(~r/name="_csrf_token"[^>]*value="([^"]+)"/, retry_page)

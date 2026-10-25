@@ -130,6 +130,10 @@ defmodule Wotex.Tracker.Host.Config do
        |> Map.put(:secret_key_base, secret)
        |> Map.put(:prompt, prompt)
        |> Map.put(:map_pack, map_pack)
+       |> Map.put(
+         :map_cache_directory,
+         Path.join(Keyword.fetch!(service_options, :directory), "map-cache")
+       )
        |> then(&struct!(BrowserConfig, &1))}
     else
       _ -> {:error, :invalid_configuration}

@@ -27,6 +27,19 @@ defmodule Wotex.Tracker.UI.RouteExport do
   @doc "Emits a bounded cursor-free public route-page export."
   @spec push(LiveView.Socket.t(), map()) ::
           {:ok, LiveView.Socket.t()} | {:error, map()}
+  def push(socket, %{"schema" => "wtr.route-history-page.v2"} = page) do
+    document =
+      page
+      |> Map.drop(["cursor", "_offline"])
+      |> Map.put("schema", "wtr.recorded-route-page-export.v2")
+
+    encoded = Jason.encode!(document)
+
+    if byte_size(encoded) <= @max_bytes,
+      do: {:ok, LiveView.push_event(socket, "download-route-page", %{"content" => encoded})},
+      else: {:error, %{"code" => "export_limit"}}
+  end
+
   def push(socket, page) when is_map(page) do
     document = %{
       "schema" => "wtr.route-page-export.v1",

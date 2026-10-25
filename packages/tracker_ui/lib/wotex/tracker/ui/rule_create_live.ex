@@ -175,117 +175,24 @@ defmodule Wotex.Tracker.UI.RuleCreateLive do
   def render(assigns) do
     ~H"""
     <main id="main" class="workspace narrow">
-      <a href={Presenter.path(:asset, @id)}>← Asset details</a>
-      <p class="eyebrow">Protection</p>
+      <a :if={is_nil(@operation)} href={Presenter.path(:asset, @id)}>← Asset details</a>
+      <p :if={is_nil(@operation)} class="eyebrow">Protection</p>
       <div class="heading">
-        <h1>{if @asset, do: "Rules for #{@asset["title"]}", else: "Asset unavailable"}</h1>
-        <button class="secondary" phx-click="refresh">Refresh</button>
+        <h1>{page_title(assigns)}</h1>
+        <button :if={is_nil(@operation)} class="secondary" phx-click="refresh">Refresh</button>
       </div>
-      <p>
-        The service evaluates a rule from this asset's committed evidence when it is saved and
-        whenever the asset is provisioned again. Alerts are recorded, not sent, and no physical
-        Action is requested. Suspicious movement is event-only: it records alerts without
-        manufacturing a current status.
+      <p :if={is_nil(@operation)}>
+        Watch reported evidence and record alerts when its conditions change. Review each rule before applying it.
       </p>
       <.notice error={@error} />
       <p :if={@asset && is_nil(@thing)}>
         Provision this asset before adding a rule; rules need its committed evidence.
       </p>
-      <section :if={@thing} class="panel" aria-labelledby="asset-rules-title">
-        <h2 id="asset-rules-title">Defined rules</h2>
-        <p :if={is_nil(@definitions)} role="status">
-          Defined rules are unavailable. Refresh to retry.
+      <section :if={@thing && is_nil(@outcome)} class="panel" aria-labelledby="add-rule-title">
+        <h2 id="add-rule-title" class={if @operation, do: "sr-only"}>Set up protection</h2>
+        <p :if={is_nil(@operation)}>
+          Place a boundary on the map, or prepare a rule to watch for silence, battery or movement.
         </p>
-        <p :if={@definitions == []}>No rules are defined for this asset.</p>
-        <div
-          :if={@definitions not in [nil, []]}
-          class="table-scroll"
-          tabindex="0"
-          role="region"
-          aria-labelledby="asset-rules-title"
-        >
-          <table>
-            <caption>
-              {length(@definitions)} of {@maximum} rule definitions for this asset
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Rule</th><th scope="col">Status</th><th scope="col">Revision</th><th scope="col">
-                  Settings
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr :for={definition <- @definitions}>
-                <td>
-                  <a href={Presenter.rule_path(definition["kind"] <> ":" <> definition["id"])}>
-                    {Presenter.rule_kind(definition["kind"])}
-                  </a>
-                  <span class="identifier">{definition["id"]}</span>
-                </td>
-                <td>{status_label(@statuses, definition)}</td>
-                <td>{definition["revision"]}</td>
-                <td>{Presenter.rule_parameters(definition["kind"], definition["parameters"])}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p :if={is_list(@definitions) && length(@definitions) >= @maximum} role="status">
-          This asset has the maximum of {@maximum} rule definitions. Delete one from its rule page
-          before adding another.
-        </p>
-        <a :if={motion?(@definitions)} href={Presenter.arming_path(@id)}>Review arming state</a>
-        <a href={Presenter.presence_path(@id)}>Review owner-presence evidence</a>
-      </section>
-      <section :if={@thing} class="panel" aria-labelledby="asset-alerts-title">
-        <h2 id="asset-alerts-title">Alerts for this asset</h2>
-        <p>
-          Alerts recorded by this asset's defined rules, newest first. Alerts from host-managed rules
-          appear only in the full alert list.
-        </p>
-        <.notice error={@alerts_error} />
-        <p :if={is_nil(@alerts)} role="status">Alerts are unavailable. Refresh to retry.</p>
-        <p :if={@alerts && @alerts["items"] == []}>No alerts on this page.</p>
-        <div
-          :if={@alerts && @alerts["items"] != []}
-          class="table-scroll"
-          tabindex="0"
-          role="region"
-          aria-labelledby="asset-alerts-title"
-        >
-          <table>
-            <caption>Alerts at scope version {@alerts["generation"]}</caption>
-            <thead>
-              <tr>
-                <th scope="col">Alert</th><th scope="col">Rule</th><th scope="col">Recorded</th><th scope="col">
-                  Review
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr :for={row <- @alerts["items"]}>
-                <td>
-                  <a href={Presenter.alert_path(row["id"])}>
-                    {Presenter.alert_kind(row["value"]["event"]["kind"])}
-                  </a>
-                </td>
-                <td>{row["value"]["rule"]["id"]}</td>
-                <td>{Presenter.timestamp(%{"value" => row["value"]["created_at"]})}</td>
-                <td>{Presenter.alert_state(row["value"])}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <button :if={@alert_back != []} class="secondary" phx-click="previous-alerts">
-          Newer alerts
-        </button>
-        <button :if={@alerts && @alerts["cursor"]} class="secondary" phx-click="next-alerts">
-          Older alerts
-        </button>
-        <a href="/protection/alerts">All alerts</a>
-      </section>
-      <section :if={@thing} class="panel" aria-labelledby="add-rule-title">
-        <h2 id="add-rule-title">Add a rule</h2>
         <p :if={!@identity["can_manage_queries"]}>
           Your credential can inspect rule status but cannot add rules.
         </p>
@@ -301,36 +208,58 @@ defmodule Wotex.Tracker.UI.RuleCreateLive do
           for={%{}}
           id="rule-definition"
           phx-submit="save"
+          phx-change="workspace:change-rule"
         >
-          <fieldset>
-            <legend>Rule</legend>
-            <label>
-              <input type="radio" name="rule[kind]" value="heartbeat" checked />
-              Reporting heartbeat: alert when no newer capture is committed in time
-            </label>
-            <label :if={RuleForm.battery?(@thing)}>
-              <input type="radio" name="rule[kind]" value="battery" />
-              Low battery voltage, with separate low and recovery thresholds
-            </label>
-            <label>
-              <input type="radio" name="rule[kind]" value="motion" />
-              Motion and trips, confirmed from ordered position evidence
-            </label>
-            <label>
-              <input type="radio" name="rule[kind]" value="geofence" />
-              Geofence membership and entry or exit transitions
-            </label>
-            <label :if={motion?(@definitions)}>
-              <input type="radio" name="rule[kind]" value="suspicious_movement" />
-              Suspicious movement while armed and the owner is absent (event-only)
-            </label>
-          </fieldset>
-          <p>
-            Position rules evaluate only evidence bundles with exactly one position. Multiple
-            sources remain unchanged until an explicit selection policy is configured through the
-            service API.
-          </p>
+          <details class="tracker-protection-type" open={selected_kind(assigns) != "geofence"}>
+            <summary>Protection type · {Presenter.rule_kind(selected_kind(assigns))}</summary>
+            <fieldset>
+              <legend>Rule</legend>
+              <label>
+                <input
+                  type="radio"
+                  name="rule[kind]"
+                  value="heartbeat"
+                  checked={selected_kind(assigns) == "heartbeat"}
+                /> Reporting heartbeat: alert when no newer capture is committed in time
+              </label>
+              <label :if={RuleForm.battery?(@thing)}>
+                <input
+                  type="radio"
+                  name="rule[kind]"
+                  value="battery"
+                  checked={selected_kind(assigns) == "battery"}
+                /> Low battery voltage, with separate low and recovery thresholds
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="rule[kind]"
+                  value="motion"
+                  checked={selected_kind(assigns) == "motion"}
+                /> Motion and trips, confirmed from ordered position evidence
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="rule[kind]"
+                  value="geofence"
+                  checked={selected_kind(assigns) == "geofence"}
+                /> Geofence membership and entry or exit transitions
+              </label>
+              <label :if={motion?(@definitions)}>
+                <input
+                  type="radio"
+                  name="rule[kind]"
+                  value="suspicious_movement"
+                  checked={selected_kind(assigns) == "suspicious_movement"}
+                /> Suspicious movement while armed and the owner is absent (event-only)
+              </label>
+            </fieldset>
+          </details>
           <RuleForm.fields
+            parameters={Map.get(assigns, :workspace_rule_parameters, %{})}
+            input={Map.get(assigns, :workspace_rule_input, %{})}
+            guided={true}
             kinds={
               if RuleForm.battery?(@thing),
                 do: rule_kinds(@definitions, ~w(heartbeat battery motion geofence)),
@@ -338,27 +267,156 @@ defmodule Wotex.Tracker.UI.RuleCreateLive do
             }
             motion_rules={motion_definitions(@definitions)}
           />
-          <button type="submit" phx-disable-with="Saving…">Save rule</button>
+          <div class="tracker-protection-actions">
+            <button type="submit">Review protection</button>
+            <p>Preview only. Nothing is saved until you review and apply.</p>
+          </div>
         </.form>
       </section>
-      <section :if={@operation} class="operation">
-        <p :if={@outcome} role="status">
-          {if @outcome["outcome"] == "committed", do: "Rule saved", else: "Rule outcome unknown"}
-        </p>
-        <a :if={@saved} href={Presenter.rule_path(@saved["kind"] <> ":" <> @saved["id"])}>
-          {if @saved["kind"] == "suspicious_movement",
-            do: "Review event-only definition",
-            else: "Open rule status"}
-        </a>
-        <p :if={@outcome && @outcome["outcome"] != "committed"}>
-          Keep this page's address and check the operation outcome before trying again.
-        </p>
-        <p class="identifier">Operation {@operation}</p>
-        <button class="secondary" phx-click="check-operation">Check operation outcome</button>
-      </section>
+      <.operation_panel :if={@operation} operation={@operation} outcome={@outcome} saved={@saved} />
+      <details class="tracker-protection-history" open={is_nil(@operation)}>
+        <summary>Existing rules and recent alerts</summary>
+        <section :if={@thing} class="panel" aria-labelledby="asset-rules-title">
+          <h2 id="asset-rules-title">Defined rules</h2>
+          <p :if={is_nil(@definitions)} role="status">
+            Defined rules are unavailable. Refresh to retry.
+          </p>
+          <p :if={@definitions == []}>No rules are defined for this asset.</p>
+          <div
+            :if={@definitions not in [nil, []]}
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-labelledby="asset-rules-title"
+          >
+            <table>
+              <caption>
+                {length(@definitions)} of {@maximum} rule definitions for this asset
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Rule</th><th scope="col">Status</th><th scope="col">Revision</th><th scope="col">
+                    Settings
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr :for={definition <- @definitions}>
+                  <td>
+                    <a href={Presenter.rule_path(definition["kind"] <> ":" <> definition["id"])}>
+                      {Presenter.rule_kind(definition["kind"])}
+                    </a>
+                    <span class="identifier">{definition["id"]}</span>
+                  </td>
+                  <td>{status_label(@statuses, definition)}</td>
+                  <td>{definition["revision"]}</td>
+                  <td>{Presenter.rule_parameters(definition["kind"], definition["parameters"])}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p :if={is_list(@definitions) && length(@definitions) >= @maximum} role="status">
+            This asset has the maximum of {@maximum} rule definitions. Delete one from its rule page
+            before adding another.
+          </p>
+          <a :if={motion?(@definitions)} href={Presenter.arming_path(@id)}>Review arming state</a>
+          <a href={Presenter.presence_path(@id)}>Review owner-presence evidence</a>
+        </section>
+        <section :if={@thing} class="panel" aria-labelledby="asset-alerts-title">
+          <h2 id="asset-alerts-title">Alerts for this asset</h2>
+          <p>
+            Alerts recorded by this asset's defined rules, newest first. Alerts from host-managed rules
+            appear only in the full alert list.
+          </p>
+          <.notice error={@alerts_error} />
+          <p :if={is_nil(@alerts)} role="status">Alerts are unavailable. Refresh to retry.</p>
+          <p :if={@alerts && @alerts["items"] == []}>No alerts on this page.</p>
+          <div
+            :if={@alerts && @alerts["items"] != []}
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-labelledby="asset-alerts-title"
+          >
+            <table>
+              <caption>Alerts at scope version {@alerts["generation"]}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Alert</th><th scope="col">Rule</th><th scope="col">Recorded</th><th scope="col">
+                    Review
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr :for={row <- @alerts["items"]}>
+                  <td>
+                    <a href={Presenter.alert_path(row["id"])}>
+                      {Presenter.alert_kind(row["value"]["event"]["kind"])}
+                    </a>
+                  </td>
+                  <td>{row["value"]["rule"]["id"]}</td>
+                  <td>{Presenter.timestamp(%{"value" => row["value"]["created_at"]})}</td>
+                  <td>{Presenter.alert_state(row["value"])}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button :if={@alert_back != []} class="secondary" phx-click="previous-alerts">
+            Newer alerts
+          </button>
+          <button :if={@alerts && @alerts["cursor"]} class="secondary" phx-click="next-alerts">
+            Older alerts
+          </button>
+          <a href="/protection/alerts">All alerts</a>
+        </section>
+      </details>
     </main>
     """
   end
+
+  attr(:operation, :string, required: true)
+  attr(:outcome, :any, required: true)
+  attr(:saved, :any, required: true)
+
+  defp operation_panel(assigns) do
+    ~H"""
+    <details class="operation tracker-save-receipt" open={!is_nil(@outcome)}>
+      <summary>{if @outcome, do: "Save receipt", else: "Operation recovery"}</summary>
+      <p :if={@outcome} role="status">
+        {if @outcome["outcome"] == "committed", do: "Rule saved", else: "Rule outcome unknown"}
+      </p>
+      <p :if={@saved && @saved["kind"] == "geofence"}>
+        The boundary definition is saved. Its map outline does not confirm the tracker's position or device contact.
+      </p>
+      <a :if={@saved} href={Presenter.rule_path(@saved["kind"] <> ":" <> @saved["id"])}>
+        {if @saved["kind"] == "suspicious_movement",
+          do: "Review event-only definition",
+          else: "Open rule status"}
+      </a>
+      <p :if={@outcome && @outcome["outcome"] != "committed"}>
+        Keep this page's address and check the operation outcome before trying again.
+      </p>
+      <p class="identifier">Operation {@operation}</p>
+      <button class="secondary" phx-click="check-operation">Check operation outcome</button>
+      <button class="secondary" phx-click="refresh">Refresh</button>
+    </details>
+    """
+  end
+
+  defp selected_kind(assigns), do: Map.get(assigns, :workspace_rule_kind) || "heartbeat"
+
+  defp page_title(%{asset: nil}), do: "Asset unavailable"
+  defp page_title(%{saved: %{}}), do: "Your protection is saved"
+  defp page_title(%{outcome: %{}}), do: "Check the save outcome"
+
+  defp page_title(%{operation: operation} = assigns) when is_binary(operation),
+    do:
+      if(selected_kind(assigns) == "geofence",
+        do: "Set your boundary",
+        else: "Choose your protection"
+      )
+
+  defp page_title(%{asset: asset}), do: "Rules for #{asset["title"]}"
 
   defp load(socket) do
     with {:ok, %{"value" => asset}} <-

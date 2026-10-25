@@ -35,7 +35,7 @@ defmodule Wotex.Tracker.UI.DashboardCompareLive do
   end
 
   def handle_params(_, _, socket),
-    do: {:noreply, redirect(socket, to: "/dashboards/compare?operation=" <> Identifier.uuid())}
+    do: {:noreply, push_patch(socket, to: "/dashboards/compare?operation=" <> Identifier.uuid())}
 
   @impl true
   def handle_event("refresh", _, socket), do: {:noreply, socket |> load(%{}) |> recover()}

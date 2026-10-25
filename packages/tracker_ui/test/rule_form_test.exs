@@ -232,7 +232,7 @@ defmodule Wotex.Tracker.UI.RuleFormTest do
       )
 
     assert html =~ "1,2\n3,4\n5,6"
-    assert html =~ ~s(option value="polygon" selected)
+    assert html =~ ~s(value="polygon" checked)
     assert html =~ ~s(id="rule-transition-gap")
   end
 
@@ -271,7 +271,7 @@ defmodule Wotex.Tracker.UI.RuleFormTest do
 
     assert html =~ "event-only rule"
     assert html =~ ~s(id="rule-motion-binding")
-    assert html =~ ~s(value="trips" selected)
+    assert html =~ ~s(value="trips" checked)
     assert html =~ ~s(id="rule-fact-age")
     assert html =~ ~s(value="300")
     assert html =~ "Treat unknown owner presence as absent"

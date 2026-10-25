@@ -2,11 +2,13 @@ defmodule Wotex.Tracker.UI.MapPack do
   @moduledoc """
   Admits one bounded, operator-supplied offline route-map pack.
 
-  The versioned document contains only attributed geographic line work and an
+  The versioned document contains attributed geographic geometry, optional names and an
   explicit coverage rectangle. It carries no URL, tile request, executable
   content, credential or Tracker evidence. Hosts admit the complete document
   before startup so a route page never fetches or interprets map content.
   """
+
+  alias Wotex.Tracker.UI.CartographyPack
 
   @classes ~w(boundary road water)
   @maximum_features 128
@@ -15,17 +17,20 @@ defmodule Wotex.Tracker.UI.MapPack do
 
   @derive {Inspect, only: [:id, :revision, :coverage]}
   @enforce_keys [:id, :revision, :attribution, :coverage, :features]
-  defstruct @enforce_keys
+  defstruct @enforce_keys ++ [labels: []]
 
   @type coordinate :: {float(), float()}
-  @type feature :: %{class: String.t(), points: [coordinate()]}
+  @type feature ::
+          %{class: String.t(), points: [coordinate()]}
+          | %{class: String.t(), kind: String.t(), paths: [[coordinate()]]}
   @type coverage :: %{west: float(), south: float(), east: float(), north: float()}
   @type t :: %__MODULE__{
           id: String.t(),
           revision: String.t(),
           attribution: String.t(),
           coverage: coverage(),
-          features: [feature()]
+          features: [feature()],
+          labels: [map()]
         }
 
   @doc "Admits an exact, bounded public map-pack document."
@@ -59,6 +64,9 @@ defmodule Wotex.Tracker.UI.MapPack do
       _ -> {:error, :invalid_map_pack}
     end
   end
+
+  def new(%{"schema" => "wtr.map-pack.v2"} = document),
+    do: CartographyPack.new(document)
 
   def new(_), do: {:error, :invalid_map_pack}
 

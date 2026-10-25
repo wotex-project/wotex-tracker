@@ -12,6 +12,8 @@
 **/deps/
 **/doc/
 **/cover/
+**/node_modules/
+**/storybook-static/
 **/target/
 **/.zig-cache/
 **/zig-out/

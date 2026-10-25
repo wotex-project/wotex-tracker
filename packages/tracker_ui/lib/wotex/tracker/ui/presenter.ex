@@ -34,7 +34,7 @@ defmodule Wotex.Tracker.UI.Presenter do
     "invalid_cursor" => "This operational page can no longer be resumed. Refresh to start again.",
     "invalid_query" => "Check the selected operational filter and refresh.",
     "export_limit" =>
-      "This retained history exceeds the 1,000-row or 1 MB download limit. Export individual pages instead.",
+      "This export exceeds its size limit. Complete route exports support up to 2,000 reports and 3 MB; choose a shorter window or export individual pages.",
     "unavailable" => "Operational history is temporarily unavailable. Refresh to retry.",
     "prompt_unavailable" =>
       "The question provider is unavailable. You can still run a structured query.",

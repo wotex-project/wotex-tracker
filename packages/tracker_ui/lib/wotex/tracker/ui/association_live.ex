@@ -47,7 +47,7 @@ defmodule Wotex.Tracker.UI.AssociationLive do
 
   def handle_params(%{"thing_id" => thing, "observation_id" => observation}, _, socket) do
     {:noreply,
-     redirect(socket,
+     push_patch(socket,
        to: Presenter.association_path(thing, observation) <> "?operation=" <> Identifier.uuid()
      )}
   end

@@ -320,15 +320,15 @@ defmodule Wotex.Tracker.UI.DashboardLive do
           <label for="edit-title">Title</label>
           <input id="edit-title" name="edit[title]" type="text" value={@definition["title"]} required />
           <label for="edit-view">View</label>
-          <select id="edit-view" name="edit[view]">
-            <option
+          <.select_control id="edit-view" name="edit[view]">
+            <:option
               :for={view <- ~w(line area points table)}
               value={view}
               selected={@definition["visualization"]["type"] == view}
             >
               {view}
-            </option>
-          </select>
+            </:option>
+          </.select_control>
           <button type="submit" phx-disable-with="Saving…">Save changes</button>
         </.form>
         <button

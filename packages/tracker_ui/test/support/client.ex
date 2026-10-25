@@ -12,7 +12,8 @@ defmodule Wotex.Tracker.UI.TestClient do
         persistent =
           match?({:page, _}, value) or match?({:route_page, _}, value) or
             match?({:trip_page, _}, value) or match?({:trip_summary, _}, value) or
-            match?({:get_page, _}, value) or match?({:persistent, _}, value)
+            match?({:get_page, _}, value) or match?({:alert_page, _}, value) or
+            match?({:persistent, _}, value)
 
         next = if persistent, do: current, else: Map.delete(current, action)
         {value, next}
@@ -59,6 +60,24 @@ defmodule Wotex.Tracker.UI.TestClient do
       error -> error
     end
   end
+
+  defp respond(
+         {:alert_page, result},
+         provider,
+         token,
+         scope,
+         :get,
+         %{"resource" => "alerts"},
+         now
+       ) do
+    case Local.request(provider, token, scope, :authorize, %{}, now) do
+      {:ok, _} -> result
+      error -> error
+    end
+  end
+
+  defp respond({:alert_page, _}, provider, token, scope, action, args, now),
+    do: Local.request(provider, token, scope, action, args, now)
 
   defp respond(fault, provider, token, scope, action, args, now) do
     case fault do

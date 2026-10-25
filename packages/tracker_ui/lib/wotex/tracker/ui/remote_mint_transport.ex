@@ -2,6 +2,7 @@ defmodule Wotex.Tracker.UI.RemoteMintTransport do
   @moduledoc false
 
   @behaviour Wotex.Tracker.UI.RemoteTransport
+  alias Wotex.Tracker.UI.MapAssetsController
 
   @maximum_request_bytes 1_048_576
   @maximum_response_bytes 4_194_304
@@ -186,11 +187,17 @@ defmodule Wotex.Tracker.UI.RemoteMintTransport do
        )
        when map_size(request) == 5 do
     method in ["GET", "POST"] and is_binary(path) and byte_size(path) in 1..16_384 and
-      String.starts_with?(path, "/api/v1/scopes/") and headers?(headers) and is_binary(body) and
+      admitted_path?(path) and headers?(headers) and
+      is_binary(body) and
       byte_size(body) <= @maximum_request_bytes and is_integer(timeout) and timeout in 100..30_000
   end
 
   defp request?(_), do: false
+
+  defp admitted_path?(path),
+    do:
+      String.starts_with?(path, "/api/v1/scopes/") or
+        MapAssetsController.allowed?(URI.decode(path))
 
   defp headers?(headers) when is_list(headers) and length(headers) <= @maximum_headers do
     Enum.all?(headers, fn

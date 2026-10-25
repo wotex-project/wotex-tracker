@@ -1,0 +1,3 @@
+# Preserve literal whitespace emitted by the bundler and upstream license text.
+packages/tracker_ui/priv/static/built/* whitespace=-blank-at-eol
+packages/tracker_ui/priv/licenses/* whitespace=-blank-at-eol

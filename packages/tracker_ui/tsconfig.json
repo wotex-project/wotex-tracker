@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": { "$lib/*": ["./assets/*"] },
+    "types": ["vite/client", "node"]
+  },
+  "include": ["assets/**/*.ts", "assets/**/*.svelte", "vite.config.ts"]
+}

@@ -367,18 +367,25 @@ defmodule Wotex.Tracker.Host.BrowserTest do
     assert dashboard =~ "Run saved query"
     refute dashboard =~ c.token
 
-    for path <- [
-          "/assets/tracker.js",
-          "/assets/tracker.css",
-          "/assets/phoenix/phoenix.min.js",
-          "/assets/liveview/phoenix_live_view.min.js"
-        ] do
+    {:ok, manifest} =
+      PhoenixAssets.Manifest.load(
+        Application.app_dir(:wotex_tracker_ui, "priv/static/.vite/manifest.json")
+      )
+
+    assets = PhoenixAssets.Manifest.resolve!(manifest, "assets/app.js")
+
+    for path <-
+          ["/assets" <> assets.file | Enum.map(assets.css, &("/assets" <> &1))] ++
+            [
+              "/assets/phoenix/phoenix.min.js",
+              "/assets/liveview/phoenix_live_view.min.js"
+            ] do
       assert {200, _, bytes} = request(:get, origin <> path, [], nil)
       assert byte_size(bytes) > 100
     end
 
-    {200, _, tracker_script} = request(:get, origin <> "/assets/tracker.js", [], nil)
-    assert tracker_script =~ ~s(wotex_reconnect: socketOpened ? "1" : "0")
+    {200, _, tracker_script} = request(:get, origin <> "/assets" <> assets.file, [], nil)
+    assert tracker_script =~ "wotex_reconnect"
     refute tracker_script =~ c.token
     refute tracker_script =~ browser.prompt.api_key
 

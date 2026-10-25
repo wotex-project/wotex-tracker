@@ -3,3 +3,15 @@ Copyright 2026 WoTEx contributors
 
 Licensed under Apache-2.0. Dependencies retain their own licenses.
 Protocol fixture provenance and qualifications are recorded under docs/provenance.
+
+World cartography uses MapLibre GL JS (BSD-3-Clause) and a modified OpenFreeMap
+Positron style. OpenFreeMap styles: Copyright (c) 2023 Zsolt Ero, MIT.
+Positron: Copyright (c) 2024 MapTiler.com & OpenMapTiles contributors;
+Copyright (c) 2015 CartoDB Inc. Code: BSD-3-Clause; design: CC BY 4.0.
+Derived from CartoDB Basemaps, designed by Stamen and Paul Norman for CartoDB
+Inc., CC BY 3.0. Tracker changes remove raster/sprite assets and bind paint
+colors to WoTEx cartographic theme tokens. Map data: OpenStreetMap contributors,
+ODbL, via OpenFreeMap/OpenMapTiles. Noto Sans glyphs: SIL Open Font License 1.1.
+Included upstream notices are in priv/licenses. On-map attribution links to
+OpenFreeMap and OpenStreetMap; https://github.com/hyperknot/openfreemap-styles
+and https://github.com/openmaptiles/positron-gl-style identify the source styles.
