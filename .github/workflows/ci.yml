@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wotex-project/wotex
-          ref: ba8ea373244ce57987f47a731b8eca3ccae9b45f
+          ref: ff614cff77b88f56d3b48b22b052042baa7ce7d9
           path: wotex
           persist-credentials: false
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
@@ -107,7 +107,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wotex-project/wotex
-          ref: ba8ea373244ce57987f47a731b8eca3ccae9b45f
+          ref: ff614cff77b88f56d3b48b22b052042baa7ce7d9
           path: wotex
           persist-credentials: false
       - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1

@@ -70,6 +70,21 @@ ingress gate remains blocked on a separately owned public scanner contract and
 physical qualification. This focused source observation is not a promoted
 Tracker dependency cohort or published-package compatibility result.
 
+## Current development dependency cohort — 2026-10-25
+
+Tracker's CI source pin and local path-dependency verification now select the
+clean WoTEx monorepo revision
+[`ff614cff77b88f56d3b48b22b052042baa7ce7d9`](https://github.com/wotex-project/wotex/tree/ff614cff77b88f56d3b48b22b052042baa7ce7d9/packages).
+The local checkout and the remote default-branch HEAD agreed during this check.
+This cohort requires `doc_shell` 1.0.0 for development documentation; the root
+and Nerves headless/QEMU locks were reconciled with the component locks.
+Normal resolution also selected compatible `plug_crypto` 2.2.1 in the Nerves
+headless/QEMU locks. These target dependency checks do not claim a newly built
+or booted firmware image. The dated
+September source observations above remain historical provenance. Current
+consumer results belong in [implementation evidence](../evidence/implementation.md),
+and do not establish published-package or physical-device qualification.
+
 ## Elixir and OTP design references
 
 - [Let libraries be libraries](https://jola.dev/posts/let-libraries-be-libraries), Johanna Larsson, 7 July 2026: caller-controlled configuration and supervision, including independent instances. Libraries may expose supervised components without application-owned singletons.

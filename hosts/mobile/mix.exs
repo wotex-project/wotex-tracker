@@ -4,9 +4,6 @@ defmodule WotexTrackerMobile.MixProject do
   def project do
     [
       app: :wotex_tracker_mobile,
-      # Bandit has no patched Hex release for its HTTP/2 send deadline advisory.
-      # Every Tracker listener disables HTTP/2; recheck the upstream release feed.
-      hex: [ignore_advisories: ["EEF-CVE-2026-105659"]],
       version: "0.1.0",
       elixir: "== 1.20.4",
       start_permanent: Mix.env() == :prod,
@@ -38,7 +35,7 @@ defmodule WotexTrackerMobile.MixProject do
       {:mob, "== 0.9.18"},
       {:mob_dev, "== 0.7.25", only: :dev, runtime: false},
       {:mob_notify, "== 0.2.1"},
-      {:bandit, "== 1.12.5"},
+      {:bandit, "== 1.13.1"},
       {:mint, "== 1.11.0"},
       {:phoenix, "== 1.8.15"},
       {:phoenix_live_view, "== 1.2.12"},

@@ -4,9 +4,6 @@ defmodule WotexTrackerUI.MixProject do
   def project do
     [
       app: :wotex_tracker_ui,
-      # Bandit has no patched Hex release for its HTTP/2 send deadline advisory.
-      # Every Tracker listener disables HTTP/2; recheck the upstream release feed.
-      hex: [ignore_advisories: ["EEF-CVE-2026-105659"]],
       version: "0.1.0",
       elixir: "~> 1.18",
       description: "Shared authorized LiveView workflows for WoTEx Tracker",

@@ -7,9 +7,6 @@ defmodule WotexTrackerNerves.MixProject do
   def project do
     [
       app: @app,
-      # Bandit has no patched Hex release for its HTTP/2 send deadline advisory.
-      # Every Tracker listener disables HTTP/2; recheck the upstream release feed.
-      hex: [ignore_advisories: ["EEF-CVE-2026-105659"]],
       version: "0.1.0",
       elixir: "~> 1.18",
       archives: [nerves_bootstrap: "~> 1.17.3"],

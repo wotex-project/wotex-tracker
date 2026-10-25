@@ -4,9 +4,6 @@ defmodule WotexTrackerService.MixProject do
   def project do
     [
       app: :wotex_tracker_service,
-      # Bandit has no patched Hex release for its HTTP/2 send deadline advisory.
-      # Every Tracker listener disables HTTP/2; recheck the upstream release feed.
-      hex: [ignore_advisories: ["EEF-CVE-2026-105659"]],
       version: "0.1.0",
       elixir: "~> 1.18",
       deps: deps(),
@@ -36,8 +33,8 @@ defmodule WotexTrackerService.MixProject do
       runtime(),
       http_binding(),
       ble(),
-      {:bandit, "== 1.12.5"},
-      {:thousand_island, "== 1.5.0"},
+      {:bandit, "== 1.13.1"},
+      {:thousand_island, "== 1.6.0"},
       {:plug, "== 1.20.3"},
       {:mint, "== 1.11.0"},
       {:exqlite, "== 0.42.0"},
