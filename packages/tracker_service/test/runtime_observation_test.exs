@@ -75,16 +75,22 @@ defmodule Wotex.Tracker.RuntimeObservationTest do
   test "receiver death, killed owner and unavailable state release the actual connection" do
     {c, thing, document, config, vault} = instance()
     consumed = consumed(document, config, vault)
+    parent = self()
 
     receiver =
       spawn(fn ->
+        receive do
+          {:wotex_runtime, :receiver, {:ok, 24.3, _}} = snapshot -> send(parent, snapshot)
+        end
+
         receive do
           :stop -> :ok
         end
       end)
 
+    on_exit(fn -> Process.exit(receiver, :kill) end)
     pid = subscribe(consumed, "temperature", :receiver, receiver)
-    wait_active(pid)
+    assert_receive {:wotex_runtime, :receiver, {:ok, 24.3, _}}, 2000
     connection = connection(pid)
     monitor = Process.monitor(connection)
     send(receiver, :stop)
@@ -169,16 +175,6 @@ defmodule Wotex.Tracker.RuntimeObservationTest do
       HTTP.Subscription.unwrap(state.handle)
 
     connection
-  end
-
-  defp wait_active(pid, remaining \\ 100) do
-    if :sys.get_state(pid).active? do
-      :ok
-    else
-      assert remaining > 0
-      Process.sleep(10)
-      wait_active(pid, remaining - 1)
-    end
   end
 
   defp change(c, thing, generation, raw) do
