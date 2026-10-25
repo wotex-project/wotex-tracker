@@ -7,7 +7,8 @@
     {:ex_unit, command: "mix coveralls"},
     {:credo, command: "mix credo --strict"},
     {:boundary_credo,
-     command: "mix credo --strict ../../scripts/openapi.exs ../../scripts/http_consumer.exs"},
+     command:
+       "mix credo --strict ../../scripts/openapi.exs ../../scripts/http_consumer.exs ../../scripts/simulator/container.exs ../../scripts/simulator/harness.exs ../../scripts/simulator/peer.exs"},
     {:dialyzer, command: "mix dialyzer --force-check"},
     {:ex_doc, command: "mix docs --warnings-as-errors"},
     {:mix_audit, command: "mix deps.audit"},

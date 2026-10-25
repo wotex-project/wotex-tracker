@@ -89,6 +89,12 @@ and test, never into a production package or release. It establishes determinist
 simulator evidence only; it is not a fallback for an absent OS scanner and does
 not qualify a radio, controller, backend or physical device.
 
+The independent [container tracker simulator](../../scripts/simulator/README.md)
+adds a real TCP/HTTP acceptance lane. Run
+`WOTEX_PATH_DEPS=1 MIX_ENV=test mix test test/container_simulator_test.exs --include container`
+with local Docker. The same peer drives a browser demo from the application host.
+It is not included in the production package or default fast test run.
+
 `Service.access/4` and `GET …/access` return the current credential's non-secret
 ID, principal, exact scope permissions and expiry after the ordinary durable
 revocation check. Bearer material, its digest, the internal access proof and

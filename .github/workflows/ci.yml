@@ -156,3 +156,6 @@ jobs:
               ;;
             *) mix check --no-retry ;;
           esac
+      - name: Verify container tracker scenario
+        if: matrix.profile == 'service'
+        run: mix test test/container_simulator_test.exs --include container
