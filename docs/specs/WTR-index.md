@@ -25,12 +25,20 @@ run without the external prerequisite MUST be completed first. Conversely, a
 simulator, screenshot, local APNs peer, unsigned iOS build or QEMU boot never
 promotes the corresponding physical/provider/distribution axis.
 
-Reconciled 2026-10-25: all nine delivery targets report development complete and
-local acceptance passed in the catalogue. The
+The 2026-10-25 baseline recorded all nine targets' development complete and
+local acceptance passed for that scope. The
 [current quality receipt](../../verification/quality-gates-20261025.json) records
 the fresh software matrix. Physical/provider qualification and distribution
 remain unpassed where required; older firmware and QEMU receipts retain their
 original dates and artifact identities.
+
+The expanded 2026-11-01 agent-led profile reopens development/local acceptance
+for the shared application, Pi headless/panel, iPhone and integrated targets;
+the catalogue records their remaining work. Prior native evidence remains
+bounded to its original baseline. Start with the
+[first agentic milestone](../plans/software-implementation.md#first-agentic-product-milestone),
+[capability map](WTR.11-refpath-integration.md#agent-capability-map) and
+[complete journeys and surfaces](WTR.15-product-and-mobile-applications.md#agent-led-journeys-and-required-surfaces).
 
 The language policy in WTR.13 also applies to every contract. For this greenfield
 product, Zig is the default language for bounded standalone native code and
@@ -49,7 +57,7 @@ it with manual runtime calls would weaken type, ownership or lifecycle safety.
 - [WTR.08 Security, privacy, anti-stalking and physical actions](WTR.08-security-and-privacy.md)
 - [WTR.09 Hardware qualification and vendor-independence](WTR.09-hardware-qualification.md)
 - [WTR.10 WoTEx ecosystem integration](WTR.10-wotex-integration.md)
-- [WTR.11 Optional Refpath AI integration](WTR.11-refpath-integration.md)
+- [WTR.11 Agent-led tracking and Refpath integration](WTR.11-refpath-integration.md)
 - [WTR.12 Executable evidence, fixtures and PoC graduation](WTR.12-evidence-and-graduation.md)
 - [WTR.13 Elixir/OTP implementation and verification floor](WTR.13-elixir-otp-and-verification.md)
 - [WTR.14 Nerves firmware and Pi control panel](WTR.14-nerves-and-liveview-hosts.md)
@@ -61,7 +69,9 @@ The complete application, service distribution, Pi control panel, iPhone compani
 and interactive/prompted analytics are required deliverables. Their hosts remain
 optional installations for library consumers. Required delivery targets and
 unexecuted evidence are recorded in the catalogue; a framework or funding gap
-cannot waive their gates. LoRaWAN and private Refpath remain optional integrations.
+cannot waive their gates. The qualified public agent-led profile is required
+for complete product acceptance while remaining an explicit host installation
+outside the inert core. LoRaWAN and private-source demonstrations remain optional.
 
 [Primary source revisions](../provenance/primary-sources.md), [hardware qualification](../provenance/hardware-qualification.md), and [executed evidence](../evidence/implementation.md) are separate records.
 

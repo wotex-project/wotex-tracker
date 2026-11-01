@@ -189,7 +189,8 @@ defines prompted queries and dynamic graphs. Its inspection surfaces also show:
 - current Properties/Events;
 - privacy/security state;
 - transport status and fallback decisions; and
-- optional AI investigation clearly separated from deterministic truth.
+- the required product agent profile, explicitly enabled at the host boundary
+  and clearly separated from deterministic truth under WTR.11.
 
 ## Persistence
 
@@ -198,6 +199,27 @@ tests pass immutable state directly. Volatile storage is a development/test
 profile and cannot satisfy product durability. WTR.06 owns the local SQLite
 target, crash/transaction acceptance and alternative-store boundary. ETS provides
 no durability. No store library is a pure-core dependency.
+
+## Agent profile and native service authority
+
+WTR.11's required product profile extends this public service through bounded
+domain adapters; it does not change the inert core or the native authority.
+The headless-service delivery target's existing foundation evidence proves its
+listed durability/machine interfaces. Full agent tool/journey acceptance belongs
+to the expanded shared/integrated targets and cannot be inferred from it.
+
+Reads/queries and prepared or reviewed mutations use the existing facade and
+HTTP/SSE authorization, generation checks and stable operation receipts. Do not
+add a second tracking projection, archive, query engine or generic runtime.
+Current read, raw, enrollment, admin and interaction permissions remain distinct.
+Per-call review/execution/status recovery cannot cache a revoked credential as
+authority. Rich domain DTOs have explicit separate versioned contracts; the
+existing primitive `agent_tools/5` projection is not silently widened.
+
+Agent/provider absence leaves ingress, durable recording, rules/alarms, native
+analytics and ordinary clients operational. Independent HTTP/SSE consumers
+verify current scope, typed pending/denied/stale/unknown outcomes and original
+receipt recovery using public contracts, without importing Tracker internals.
 
 ## API stability
 

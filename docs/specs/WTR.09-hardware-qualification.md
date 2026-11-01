@@ -126,6 +126,36 @@ No component is forced to implement unsupported capabilities merely to complete
 a matrix. Select or implement a suitable qualified path; missing required
 hardware coverage leaves the product gate unpassed.
 
+## Agent-led product hardware acceptance
+
+The WTR.11/15 agentic milestone uses the same required TAT140 direct EU/Swedish
+cellular and EYE Sensor path, complete smart-bike capability coverage, physical
+Pi 5 and signed iPhone gates. ATC700 remains optional comparison hardware,
+Ruuvi RAWv2 remains a fixture and LoRaWAN remains conditional on a selected
+operator-controlled profile. None substitutes for a required baseline lane.
+
+For each procedure, qualify exact device/firmware, interface, actor, configured
+reporting/power state and observed receipt/result. Sleeping, no-fix and lost
+carrier coverage cannot be shown as immediate location or guaranteed SMS wake.
+The assistant guides only supported human provisioning/configuration; BLE sensor
+reception does not establish an iPhone GATT provisioning interface.
+
+Production safety also requires a visible user procedure that changes the
+selected hardware's actual collection/reporting state, with evidence of its
+effect and safe reset/transfer/recovery. Disarmed service protection and deleted
+archive rows do not satisfy it. If a remote procedure is unsupported, show that
+and qualify the actual human/physical procedure; no fake remote switch or
+unsupported control may pass. Unauthorized association detection/indication,
+labels and permission-denial behavior require their actual hardware evidence.
+Phone-vendor detection compatibility must be proven, not inferred from BLE.
+
+Run WTR.15 journeys against the same qualified asset and expose genuine sleep,
+late upload, no-fix, permission denial, carrier outage, uncertain configuration,
+transfer and hardware stop/restart behavior. Fixture/container/QEMU/native-peer
+passes remain local evidence. Missing devices/accounts/carrier access leave
+qualification open while all locally implementable adapters and failure paths
+are completed first.
+
 ## Vendor lock
 
 Mandatory vendor cloud, non-exportable tenant identity, cloud-only decoding, or inability to point the device/network path at operator infrastructure is a hard failure for the OSS reference profile.

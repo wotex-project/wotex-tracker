@@ -241,6 +241,32 @@ Refpath integration is absent/disabled by default. An enabled showcase is clearl
 labelled as synthetic, private live execution, or unavailable under WTR.11.
 No private module reference enters shared UI/core compilation.
 
+## Required agent profile on Pi hosts
+
+The headless and panel compositions deliver WTR.11's explicitly enabled profile
+and WTR.15's applicable agent journeys. Reuse the same service, conversation/task
+adapter, native review controls and map workspace. The Pi is a required Tracker
+target, not an optional replacement for the browser or iPhone product gate.
+
+Select and qualify inference placement and its data/purpose limits explicitly.
+Do not assume a Pi can host an arbitrary model or silently send locations to a
+remote service. Provider credentials remain in native host custody and are never
+embedded in firmware examples, TDs, kiosk state or model prompts. Declare finite
+CPU/memory/concurrency/network/deadline bounds and preserve capacity for ingress,
+recording and deterministic alarms. Disabled/unavailable agent work cannot stop
+those services or require the panel browser to remain alive.
+
+The kiosk is not implicit administration. Recheck session/scope and exact native
+review for changes; locked/restarted panels cannot revive revoked authority.
+Browser/provider failure leaves source state visibly stale or unavailable and
+recovers original task/operation references after reconnect. Preserve authorized
+static controls and display/touch accessibility without inventing outcomes.
+
+Local tests cover explicit absent/enabled/unavailable provider profiles, bounded
+failure/load, storage/host restart and panel disconnection with native tracking
+still active. Physical Pi display/touch, power-cut/revert/storage and real radio
+acceptance remain independently required on the current artifact.
+
 ## Storage and firmware recovery
 
 The selected Nerves runtime normally uses a read-only root filesystem and a

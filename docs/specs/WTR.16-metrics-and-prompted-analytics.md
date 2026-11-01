@@ -201,7 +201,7 @@ resources and discard late results from a previous query/session generation.
 The application MUST provide a question-to-graph workflow over the same closed
 query contract. The host configures one model/provider adapter with explicit
 credentials, endpoint, disclosure policy, deadlines and budgets. A public
-provider path independent of private Refpath is required for product acceptance;
+provider path independent of the full Refpath agent profile is required for product acceptance;
 a synthetic model peer alone proves only boundary behavior.
 
 The model may propose a `QuerySpec` and explanatory text. The service validates
@@ -221,9 +221,31 @@ leave tracking, existing graphs and saved structured queries usable.
 BeamLens is an optional investigation integration over narrowly scoped service
 tools. Runtime introspection is privileged operator functionality and MUST NOT
 become the end-user analytics authorization boundary. A translator such as
-ReqLLM belongs in a separately enabled host adapter. Refpath is a separate
-optional connector under WTR.11 and remains absent/disabled by default. No
-specific agent framework is required by the query engine or shared UI.
+ReqLLM belongs in a separately enabled host adapter. WTR.11 separately requires
+the complete product's qualified agent-led profile. It remains an optional host
+installation for core/structured-query consumers and cannot become a dependency
+of native computation or this independent public-provider translation path.
+
+The full assistant calls this same closed query/result owner. It may clarify
+metrics/time, inspect authorized results and prepare saved views; it cannot
+introduce generated SQL, different arithmetic or its own query engine. A reader
+may run allowed queries; save/edit/delete still requires the existing `admin`
+grant and exact native operation. Query/graph identity, units, source snapshot,
+exclusions and coverage remain visible through conversational follow-ups.
+
+Question-to-form translation continues to receive only the allowed schema/context
+under its configured disclosure. Reading coordinates/history into a broader
+agent context requires WTR.11's separate explicit policy; enabling this translator
+does not grant it. Share/export reauthorizes source and recipient and preserves
+result identity. Generic serving/routing/work/budget mechanics are reused from
+their qualified shared owner; Tracker retains native query validation and the
+bounded existing adapter until its replacement is actually qualified.
+
+Agent acceptance compares native, prompted and conversational queries over the
+same fixtures, including unknown/no data, unsupported metrics, stale windows,
+clock basis, read-only save denial, budget exhaustion, cancellation and revoked
+cached results. The base analytics target's prior software evidence does not
+qualify these new full-agent integration cases or real provider execution.
 
 ## Dynamic views and saved dashboards
 

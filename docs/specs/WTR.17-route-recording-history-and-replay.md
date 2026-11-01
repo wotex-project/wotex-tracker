@@ -237,6 +237,34 @@ Missing final fixes clear the current position instead of borrowing an older fix
 Reassociation requires provisioning the new binding before it can update live
 state. `binding_observation_id` preserves that distinction from the latest report.
 
+## Agent-grounded history
+
+WTR.11/15 conversational history uses this archive, snapshot and player, never
+a second history store or model-generated route. Resolve the exact authorized
+Thing/association epoch, window and time basis before reading. Clarify local-day
+requests with explicit supported UTC/fixed-offset bounds; do not assume IANA/DST
+support or the timezone of another project or computer. Unverified device time
+remains unverified; a no-fix report cannot inherit a previous coordinate.
+
+Explain the distinction between retained reports, displayed segments and native
+confirmed trips. Display-only interpolation between eligible adjacent reports
+is allowed by this contract; it is not persisted/exported as an observed report
+or used by the model to invent distance, causation, evidence or alerts. Source
+gaps, late uploads, retention, rejected positions and epoch changes keep their
+original meanings. New data enters a subsequent snapshot, not an active replay.
+
+An answer/report binds its source snapshot, exact report references, time basis,
+coverage/exclusions and units. Reauthorize source access and explicit model
+disclosure before hydration or delivery. Complete-window export keeps the
+existing 2,000-report/3 MB bound and returns `export_limit` rather than a partial
+file or automatic paging workaround. Links/exports carry no cursor or private
+source identifier. Deleted/expired positions invalidate derived agent references
+and cached renderings without claiming to erase existing external copies.
+
+Acceptance compares native and assistant-selected history, checks ambiguous
+windows/epochs, stale/corrected sources and revoked cached answers, and proves
+that replay and explanatory interpolation create no live alarm or device action.
+
 ## Guided history and map journey
 
 The user opens **History** from the same WoTEx menu/rail or from an alert. Keep

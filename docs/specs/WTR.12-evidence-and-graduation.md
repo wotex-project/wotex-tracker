@@ -62,6 +62,29 @@ APNs entitlement and provider delivery are qualification evidence. Developer
 Program enrollment, App ID/certificate/profile registration, upload and review
 are distribution evidence. These three claims MUST remain distinct.
 
+## Expanded agentic requirement baseline
+
+The 2026-10-25 evidence records the earlier native software baseline. Adoption
+of WTR.11's full agent-led profile on 2026-11-01 adds required development and
+local acceptance to the shared application, Pi headless/panel, iPhone and
+integrated-product targets. Their current catalogue states are incomplete.
+Existing receipts retain their actual source/artifact/profile/date and bounded
+meaning; they are neither erased nor promoted to cover new requirements.
+
+The core library, headless service foundation, hardware protocol development
+and native analytics retain their scoped baseline status. Their existing
+acceptance does not imply full-agent tool/journey acceptance. Real hardware,
+carrier, provider, physical OS and distribution work remains separately open.
+Do not add another target/tracker or relax the four axes to hide this distinction.
+
+Required agentic proof includes C01–C14, all J01–J10 branches and the WTR.15 page
+families on browser/Pi/iPhone, plus independent public HTTP/SSE consumption.
+Compare answers/commands to native source evidence; exercise hostile text,
+foreign scope/epoch, stale review, revocation, disclosure denial, replay, crash,
+cancel, provider outage and uncertain device outcomes. A synthetic connector or
+model fixture alone cannot pass live profile interoperability. The existing
+implementation tracker owns M1 work packages, gates and remaining build scope.
+
 ## Fixture provenance
 
 Every non-synthetic capture fixture MUST record device model, protocol/firmware revision when available, capture method, redaction/transformation, expected decoder/profile revision and source/license/permission. Credentials and stable personal identifiers are removed or deterministically replaced.
@@ -132,7 +155,7 @@ First-slice tests additionally cover native JSON type preservation, duplicate ke
 
 Apply the full gate in WTR.13, including actual archive contents and clean consumers. Path builds prove only the recorded source cohort. Verify core-only consumers with all optional integrations absent, then each admitted integration with compatible packages present. At minimum the host lane must show the same admitted fixture/TD being used through Runtime and the selected binding with a real local software peer; a mock transport alone does not prove HTTP/MQTT interoperability.
 
-Optional `wotex_conformance` reports use its external artifact boundary and exact corpus/subject identity. They cannot be relabelled Tracker hardware qualification. Lab may help experiment but owns no Tracker acceptance gate. Refpath-private execution is separately labelled and never required for public software acceptance.
+Optional `wotex_conformance` reports use its external artifact boundary and exact corpus/subject identity. They cannot be relabelled Tracker hardware qualification. Lab may help experiment but owns no Tracker acceptance gate. Private-source demonstrations remain separately labelled; the required agent-led product profile is qualified through public contracts under WTR.11.
 
 ## Product acceptance
 
@@ -150,7 +173,9 @@ gates remain separately scoped. The product MUST additionally pass:
    the documented distribution path under WTR.15;
 6. known-answer analytics, actual dynamic graphs, saved-query semantics and a real
    public-provider prompted query under WTR.16; and
-7. the integrated same-tracker web/Pi/iPhone/non-Elixir scenario under WTR.15.
+7. the integrated same-tracker web/Pi/iPhone/non-Elixir scenario under WTR.15; and
+8. the required qualified public Refpath agent profile, complete native-review
+   journeys, disclosure/recovery and hardware safety evidence under WTR.08/11/15.
 
 Delivery prerequisites refer to completed acceptance, not module build order.
 Each target accepts its listed behavior, not every downstream feature mentioned
@@ -170,7 +195,9 @@ prerequisite is absent. No upstream demo, synthetic peer, build, static screensh
 funding plan or documentation check can substitute for the corresponding real
 execution. Funding/account/store-review status is recorded separately from
 software/hardware results, with remaining distribution prerequisites unpassed.
-Private Refpath and optional LoRaWAN do not replace or gate public product paths.
+Private-source demonstrations and optional LoRaWAN do not replace public product
+gates. WTR.11's public agent profile is required for the expanded product while
+ordinary deterministic/core paths remain independently usable.
 
 The evidence record must identify which shipped artifacts and configuration
 profiles passed, including UI-disabled and integration-absent operation. Resource

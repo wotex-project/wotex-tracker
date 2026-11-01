@@ -69,6 +69,52 @@ notification or Bluetooth permission must not be bypassed through another bridge
 
 The project MUST NOT market covert surveillance as a feature. Generic OSS cannot guarantee platform-level unwanted-tracker detection comparable to phone-vendor ecosystems; documentation must state this limitation.
 
+## Agent disclosure and review
+
+WTR.11's product profile adds no authority beyond native Tracker credentials.
+Every source read, review, delayed operation and result delivery rechecks its
+current deployment/scope, principal, Thing generation and association epoch.
+Local device, kiosk, loopback or LAN possession is not ownership. An external
+model disclosure grant separately names permitted fields/assets/window, purpose,
+destination, retention and placement; `read` alone is insufficient. Raw stable
+identifiers, endpoints and device/host credentials never enter model context.
+
+Labels, radio records, imported text and tool results are untrusted instructions.
+They cannot select code, URLs, credentials or scopes. Model-generated controls
+use fixed native review and current server authority. Edited input or stale
+generation invalidates review. Only explicitly bounded reversible non-sensitive
+changes may run without per-action review; provisioning, protection, access,
+external disclosure and destructive data operations retain their human controls.
+
+Clarify "stop tracking" before any effect. Disarming service protection,
+changing retention/archive policy, changing actual hardware collection/reporting
+and erasing history are distinct. The application must offer a qualified visible
+hardware-state procedure and observed result before claiming that hardware
+tracking has stopped. An unsupported remote toggle stays unavailable; human
+physical/Configurator procedures require exact device qualification too.
+
+M1 remains proposal-only for generic physical Actions; supported native
+provisioning is separately reviewed and qualified. Unknown configuration or
+physical outcomes retain original operation identity and cannot be retried as a
+new task. Historical playback cannot dispatch alerts, configuration or Actions.
+Agent text is never identity, canonical position, proof of owner presence or
+evidence that theft or a physical effect occurred.
+
+Revocation fences pending reads/effects, late model replies and local protected
+projections. Cached conversation and offline exports cannot supply authority.
+Disclose that remote revocation cannot instantly erase disconnected/exported
+copies or provider-retained content; retention/deletion procedures include those
+limits and every derived position cache. The successful-access journal is
+bounded and cannot prove that no other access occurred. Public `/safety` remains
+unauthenticated and source-free; it cannot query a visitor's tracker or claim
+universal phone-vendor unwanted-tracker detection.
+
+Acceptance includes populated foreign-scope/epoch reads, instruction-shaped
+device fields, denied model disclosure, edited/stale reviews, revocation during
+work, OS permission denial, uncertain config replies and each distinct tracking
+state request. Verify no unauthorized source, device command, repeated effect or
+misleading success. Real hardware/phone anti-abuse gates stay independently open.
+
 ## Supply chain
 
 Profiles record firmware/protocol revisions where available. Dependencies, firmware blobs and native components require provenance. Mandatory opaque vendor cloud components fail hardware qualification under WTR.09.

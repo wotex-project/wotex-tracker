@@ -3,7 +3,7 @@ package: wotex_tracker
 status: target-contracts
 implementation_status: in-progress
 executed_evidence: [docs/evidence/implementation.md, verification/quality-gates-20261025.json]
-updated: 2026-10-25
+updated: 2026-11-01
 
 principles:
   - headless-first
@@ -20,6 +20,7 @@ principles:
   - local-development-before-external-qualification
   - independent-completion-axes
   - zig-for-safe-greenfield-native-boundaries
+  - required-agent-led-product-with-native-human-review
 
 completion_model:
   version: 1
@@ -78,12 +79,12 @@ contracts:
     depends_on: [WTR.00, WTR.04, WTR.06, WTR.11, WTR.15]
   - id: WTR.11
     file: WTR.11-refpath-integration.md
-    owns: optional AI/agent boundary
-    depends_on: [WTR.04, WTR.05, WTR.08, WTR.16]
+    owns: required agent-led product profile, native review and Refpath reuse boundary
+    depends_on: [WTR.04, WTR.05, WTR.07, WTR.08, WTR.12, WTR.14, WTR.15, WTR.16, WTR.17]
   - id: WTR.12
     file: WTR.12-evidence-and-graduation.md
     owns: executable evidence and support claims
-    depends_on: [WTR.01, WTR.02, WTR.03, WTR.04, WTR.05, WTR.06, WTR.07, WTR.08, WTR.09, WTR.10, WTR.13, WTR.14, WTR.15, WTR.16]
+    depends_on: [WTR.01, WTR.02, WTR.03, WTR.04, WTR.05, WTR.06, WTR.07, WTR.08, WTR.09, WTR.10, WTR.11, WTR.13, WTR.14, WTR.15, WTR.16, WTR.17]
   - id: WTR.13
     file: WTR.13-elixir-otp-and-verification.md
     owns: native Elixir/OTP ownership, bounds, runtime and verification floor
@@ -95,7 +96,7 @@ contracts:
   - id: WTR.15
     file: WTR.15-product-and-mobile-applications.md
     owns: Lab-style single-device map journeys, shared application, Figma organization, native mobile companion and distribution gates
-    depends_on: [WTR.00, WTR.05, WTR.06, WTR.07, WTR.08, WTR.09, WTR.10, WTR.13, WTR.14, WTR.16]
+    depends_on: [WTR.00, WTR.05, WTR.06, WTR.07, WTR.08, WTR.09, WTR.10, WTR.11, WTR.13, WTR.14, WTR.16]
   - id: WTR.16
     file: WTR.16-metrics-and-prompted-analytics.md
     owns: operational metrics, authorized queries, prompted analytics and dynamic graphs
@@ -109,6 +110,9 @@ contracts:
 # Delivery prerequisites are acceptance edges, distinct from contract references.
 # All targets are required for complete product acceptance. Status and linked
 # executed evidence are separate from the target acceptance contracts.
+# The 2026-10-25 receipts retain their original software baseline meaning.
+# The expanded 2026-11-01 agentic targets below are incomplete; no prior receipt
+# is promoted to cover new journeys, live integration or physical qualification.
 delivery_targets:
   - id: core_library
     required_for_product: true
@@ -148,16 +152,16 @@ delivery_targets:
     acceptance: qualified TAT140 direct cellular and BLE-sensor paths plus complete smart-bike capability coverage
   - id: shared_application
     required_for_product: true
-    contracts: [WTR.07, WTR.08, WTR.15, WTR.17]
+    contracts: [WTR.07, WTR.08, WTR.11, WTR.15, WTR.17]
     requires: [headless_service, analytics]
     implementation_status: in-progress
-    development_status: complete
-    local_acceptance_status: passed
-    qualification_status: not-required
+    development_status: in-progress
+    local_acceptance_status: in-progress
+    qualification_status: not-started
     distribution_status: not-required
-    remaining_development: []
+    remaining_development: [scoped agent tools and Refpath consumer, complete reviewed journeys and page families, disclosure and original-operation recovery, static and agent UI parity acceptance]
     evidence_refs: [docs/evidence/implementation.md]
-    acceptance: complete browser workflows, shared LiveView components, authorization, privacy and accessibility
+    acceptance: complete native and agent-led browser workflows with exact review, evidence, privacy and accessible static fallback
   - id: analytics
     required_for_product: true
     contracts: [WTR.05, WTR.07, WTR.08, WTR.16]
@@ -172,52 +176,52 @@ delivery_targets:
     acceptance: known-answer queries, browser graph behavior, saved windows/snapshots, real prompted query and AI-absent operation
   - id: pi5_headless
     required_for_product: true
-    contracts: [WTR.06, WTR.07, WTR.09, WTR.14]
+    contracts: [WTR.06, WTR.07, WTR.09, WTR.11, WTR.14]
     requires: [headless_service]
     implementation_status: in-progress
-    development_status: complete
-    local_acceptance_status: passed
+    development_status: in-progress
+    local_acceptance_status: in-progress
     qualification_status: not-started
     distribution_status: not-started
-    remaining_development: []
+    remaining_development: [explicit agent host profile and credential custody, bounded provider outage and restore behavior, agent profile headless acceptance]
     evidence_refs: [docs/evidence/implementation.md]
-    acceptance: physical boot, target-runtime proof, durable storage and firmware/data recovery without UI
+    acceptance: physical boot, explicit bounded agent profile, deterministic operation during provider loss, durable storage and firmware/data recovery without UI
   - id: pi5_panel
     required_for_product: true
-    contracts: [WTR.08, WTR.14, WTR.15, WTR.16, WTR.17]
+    contracts: [WTR.08, WTR.11, WTR.14, WTR.15, WTR.16, WTR.17]
     requires: [pi5_headless, shared_application, analytics]
     implementation_status: in-progress
-    development_status: complete
-    local_acceptance_status: passed
+    development_status: in-progress
+    local_acceptance_status: in-progress
     qualification_status: not-started
     distribution_status: not-started
-    remaining_development: []
+    remaining_development: [shared agent journey and native review integration, kiosk scope and task recovery, touch and accessible fallback acceptance]
     evidence_refs: [docs/evidence/implementation.md]
-    acceptance: physical display/touch, complete shared workflows, offline use and isolated browser failure
+    acceptance: physical display/touch, complete native and agent-led workflows, scoped offline use and isolated browser/provider failure
   - id: ios_companion
     required_for_product: true
-    contracts: [WTR.08, WTR.09, WTR.15, WTR.16, WTR.17]
+    contracts: [WTR.08, WTR.09, WTR.11, WTR.15, WTR.16, WTR.17]
     requires: [tracking_hardware, shared_application, analytics]
     implementation_status: in-progress
-    development_status: complete
-    local_acceptance_status: passed
+    development_status: in-progress
+    local_acceptance_status: in-progress
     qualification_status: not-started
     distribution_status: not-started
-    remaining_development: []
+    remaining_development: [shared asset-scoped agent task integration, secure native review and permission denial, account-switch and late-response fencing, lifecycle and original-operation recovery acceptance]
     evidence_refs: [docs/evidence/implementation.md]
-    acceptance: real iPhone, native secure storage/BLE/push/lifecycle, signed install and distribution evidence
+    acceptance: real iPhone agent-led and native journeys, secure storage/BLE/push/lifecycle, signed install and distribution evidence
   - id: integrated_product
     required_for_product: true
-    contracts: [WTR.07, WTR.09, WTR.12, WTR.14, WTR.15, WTR.16, WTR.17]
+    contracts: [WTR.07, WTR.08, WTR.09, WTR.11, WTR.12, WTR.14, WTR.15, WTR.16, WTR.17]
     requires: [core_library, headless_service, tracking_hardware, shared_application, analytics, pi5_headless, pi5_panel, ios_companion]
     implementation_status: in-progress
-    development_status: complete
-    local_acceptance_status: passed
+    development_status: in-progress
+    local_acceptance_status: in-progress
     qualification_status: not-started
     distribution_status: not-required
-    remaining_development: []
+    remaining_development: [all agentic milestone packages and negative journeys, independent public-client parity, hardware tracking-state and abuse safeguards, exact live Refpath and cross-surface qualification preparation]
     evidence_refs: [docs/evidence/implementation.md]
-    acceptance: same-tracker web/Pi/iPhone/non-Elixir scenario, resource budgets, failures and recovery
+    acceptance: complete same-tracker native and agent-led web/Pi/iPhone/non-Elixir journeys with resource budgets, privacy, failures and original-operation recovery
 
 reference_fixtures:
   ruuvi_ruuvitag:

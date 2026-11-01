@@ -25,6 +25,12 @@ deliverables, optional installations for library consumers. A partial software
 milestone is not product completion. Missing dependency capabilities, funding or
 hardware evidence block the affected gate; they do not remove its requirement.
 
+WTR.11 additionally defines the required agent-led product profile and its
+WTR.15 journeys. Shared agent machinery is consumed through qualified public
+Refpath contracts at the host boundary. This expands product acceptance, not
+the inert core's dependencies or the authority of model output. Deterministic
+native tracking and static controls remain usable with the agent absent.
+
 ## Required boundary
 
 The reusable core MUST be headless and embeddable. It MUST NOT require Phoenix, Svelte, a browser, a mobile application, Refpath, a database server, Docker, a LoRaWAN deployment, a cellular operator, or a specific hardware vendor merely to construct and test its deterministic domain values.

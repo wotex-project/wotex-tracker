@@ -6,10 +6,11 @@ This contract inherits WTR.12's independent completion axes and WTR.13's
 greenfield Zig policy. Missing Apple account, signing, device or registry access
 never blocks locally executable implementation.
 
-Accepted target contract. The shared browser workflows, accessibility checks,
-mobile software build graph and native development seams have complete bounded
-local acceptance. Signed-device qualification and distribution acceptance remain
-separate and incomplete.
+Accepted target contract. The earlier native shared browser, accessibility,
+mobile build and development seams have bounded local acceptance. The expanded
+agent-led journeys/surfaces below remain incomplete in the current catalogue;
+earlier receipts do not qualify them. Signed-device qualification and
+distribution acceptance remain separate and incomplete.
 The asset page can read declared scalar Properties from the authorized committed
 service snapshot and discloses that the read does not contact the device.
 The browser overview now reads each asset's latest authorized committed state
@@ -175,6 +176,97 @@ An unsupported sensor must not gain fictitious controls to fill a screen. The
 smart-bike product gate nevertheless requires actual qualified hardware covering
 its required positioning, battery, movement and local provisioning workflows;
 showing every required capability as unavailable does not pass that gate.
+
+## Agent-led journeys and required surfaces
+
+The WTR.11 agent-led profile is required product scope. The existing native
+application and recorded local baseline remain valid foundations; this expanded
+profile is not yet implemented or accepted. It extends the selected-tracker map
+workspace, shared LiveView/HEEx controls and one Svelte map island. It adds no
+second chat application, tracking engine or independent mobile UI stack.
+
+### Complete journeys
+
+Every applicable journey supports inspect, clarify, prepare, exact native review,
+apply, result inspection and original-operation recovery. Read-only controls do
+not need unnecessary approval. Missing capability, evidence or authority is
+visible at the affected step and cannot be bypassed by conversational wording.
+
+| Journey | Required progression and outcome | Branches and recovery |
+|---|---|---|
+| J01 Setup | Select operator infrastructure; authenticate; inspect discovery/identity; explicitly enroll/associate; complete native provisioning; receive a real admitted report; review data/agent permissions | Wrong server/scope, ambiguous identity, unsupported hardware, failed provisioning or absent report stays unresolved; recover without duplicate enrollment or invented connectivity |
+| J02 Locate | Resolve the asset; read authorized position/status; show map, source, accuracy, last contact and age; explain qualified next steps | No-fix, stale/last-known, sleeping device, denied data, network and map outage remain distinct; never substitute phone position silently or promise an immediate update |
+| J03 Reconstruct movement | Resolve explicit time bounds and clock basis; inspect retained snapshot/epochs; select reports/segments/confirmed trips; replay and inspect exact evidence | Unknown timezone, untrusted device clock, delayed upload, deleted/expired evidence and page gaps are visible; switching basis/window creates the correct new snapshot and resets playback |
+| J04 Investigate an alert | Open the native alert; inspect triggering evidence and rule; ask follow-ups; run authorized history/analytics; prepare any protection or recipient change; review/apply; inspect receipt and later observations | Missing evidence, false versus unknown presence, stale rule or delivery failure cannot become theft/cause certainty; acknowledging an alert does not resolve its source or contact outside parties |
+| J05 Configure protection | Describe a supported condition; clarify target, geofence/threshold and any finite duration; preview exact policy; obtain current administrator confirmation; persist; inspect deterministic evaluation; edit/disable through the owner | Stale generation/revision, unsupported condition, no current grant and conflicting edits refuse execution; model/session loss does not stop native rules or create another watcher |
+| J06 Analyze and share | Clarify metric, units/window and authorized assets; run WTR.16 closed query; inspect exact table/graph and coverage; save/compare when permitted; select authorized recipient/link/export | Reader-only save is denied; partial/unknown is not zero; recipient authenticates independently; export budgets cannot be bypassed by silent truncation or automated paging |
+| J07 Provision or transfer | Inspect current association/profile; prepare supported human BLE/SMS/Configurator steps; review exact configuration; complete OS/device interaction; inspect observed result; close old epoch and establish permitted successor | Permission denial, missing interface, reset failure, uncertain device reply and ownership ambiguity remain blocked/unknown; prior-owner history is never transferred by identifier reuse |
+| J08 Privacy and tracking state | Clarify disarm, archive policy, actual hardware collection/reporting or history deletion; show distinct consequences; review permitted command/procedure; inspect scope-bound receipt and actual hardware evidence where needed | Unsupported archive/hardware control is unavailable, not a fabricated toggle; retained positions, caches, derived data, backups and already-shared copies have explicit disposition and limitations |
+| J09 Interruption and revocation | Reopen original task/operation after disconnect, host restart or model failure; reauthorize; inspect pending/unknown result; resume only supported eligible work or request cancellation | Credential/asset/account switch fences stale replies; original references survive acknowledgement loss; no duplicate enrollment/rule/delete/device operation, changed provider target or budget reset |
+| J10 Safety and retirement | Open public safety guidance without authentication; prioritize safe response and evidence preservation; inspect/revoke access under native authority; follow qualified hardware disable/reset/transfer/removal and data-retirement procedure | Bounded access journal is not proof of no other access; denied OS permissions and unqualified anti-stalking mechanisms stay explicit; no universal unwanted-tracker detection or instant remote-copy erasure claim |
+
+### Required surface inventory
+
+These are page/view families, not twenty-one new route implementations. Extend
+the existing router and workspace; retain its deep links and native forms.
+Public documentation may be static content. Each applicable family includes
+entry/list, detail/evidence, preparation/review, result/history and recovery,
+plus loading, empty, stale, partial, denied and unavailable states. A route file,
+fixture, screenshot or Figma frame is not live acceptance.
+
+| Surface | Required pages/views | Scope and journey |
+|---|---|---|
+| P01 Sign-in and recovery | Server/deployment identification, native sign-in, credential/session failure and sign-out recovery | No implicit authority from LAN, kiosk or loopback; J01/J09 |
+| P02 Setup guidance | Install/connect, endpoint/carrier prerequisites, first-report checks and troubleshooting | Static guidance exposes no deployment credentials; J01 |
+| P03 Hardware compatibility | Supported exact profiles/firmware, sensor/provisioning interfaces, reporting/sleep and qualification limits | Fixture claims remain distinct from physical capability; J01/J02/J07 |
+| P04 Public safety | Existing unauthenticated `/safety`, unwanted-tracking response, evidence preservation and hardware-specific support | No tracker query or location disclosure; J10 |
+| P05 Privacy and security | Data classes, model disclosure, retention/export/backup limitations, access and incident procedures | Public prose grants no source access; J08/J10 |
+| P06 Help and compatibility | Native/API/client help, supported contracts/releases, unavailable-provider and upgrade/recovery guidance | J01/J09; no secret or raw identifier examples |
+| U01 Map and assistant | Existing `/` selected-asset map, authorized asset selection, task-aware conversation and clarification | J02/J04; preserve map context and selected scope |
+| U02 Asset and evidence | `/assets/:id`, source/observation detail, freshness/accuracy/status and exact evidence | J01/J02/J04; missing data is not invented live position |
+| U03 History and player | Existing route/trip pages, time basis/window, exact reports, gaps and replay controls | J03; historical playback has no live effects |
+| U04 Analytics and dashboards | Per-asset analytics, saved dashboards/compare, question clarification, table/graph and result export | J06; native read/admin distinctions and snapshot identity |
+| U05 Protection and alerts | Protection list/rule/alert detail, geofence/condition review, arming and actual presence evidence | J04/J05; native administrator confirmation and no hardware-state implication |
+| U06 Enrollment and provisioning | Setup/observation association, provisioning, qualified native interaction and transfer/removal review | J01/J07; current evidence/generation and native secrets/OS bridges |
+| U07 Task and operation activity | Existing Activity plus conversation/task progress, original operation/receipt, review and cancellation/status | J09; task, native command and physical outcome stay distinct |
+| U08 Sharing and reports | Authenticated dashboard links, evidence-linked reports, audience/window/field review and bounded exports | J06/J08; no anonymous location permission or credential-bearing URL |
+| U09 Privacy and retirement | Existing privacy/removal controls, retention/history deletion review and hardware-state handoff | J08/J10; explicit consequence and current source authority |
+| A01 Access and audit | Existing access view, scope/credential/session revocation, remaining access and bounded successful-access journal | J09/J10; administration is not inferred from device possession |
+| A02 Device and ingress administration | Profiles, association epochs, authorized source/ingress and supported provisioning/configuration review | J01/J07; no model-provided endpoint, APN, secret or identity proof |
+| A03 Protection and delivery settings | Rule lifecycle, recipients, push/notification permission and delivery diagnostics | J04/J05; acknowledged/provider-accepted/delivered outcomes differ |
+| A04 Data governance | Retention, consent/disclosure, raw-evidence permissions, exports/deletion and backup/remote-copy handling | J06/J08/J10; legal/operational limitations remain visible |
+| A05 Host and map operations | Existing operations/map-cache views, storage/health, map provider/coverage, backup/restore and safe recovery | J02/J09; bounded diagnostics and exact native review for sensitive changes |
+| A06 Agent administration | Selected Refpath profile, actor/scope/tool bindings, permitted model data/destination/placement, limits and provider readiness | J01/J09; installed/admitted/executed/qualified are separate facts |
+
+### Shared conversation, review and recovery
+
+The conversation shows the active deployment, scope/asset and task purpose;
+answers expose source/snapshot, observed time, freshness and missing coverage.
+WTR.11 owns its reusable Refpath mechanics. Tracker retains native operation
+references and review forms. Ambiguous pronouns, time ranges or tracking-state
+requests require clarification before effects. Scope changes clear incompatible
+context and fence late replies; cached conversation is not source authority.
+
+Reviews show exact Thing/association/rule generation, proposed values, current
+state, consequences, expiry, permission and original operation. Editing material
+input creates a successor review. A model statement cannot approve a form,
+solve an OS prompt or mark a physical result complete. Status and recovery use
+the original native receipt rather than submitting another mutation.
+
+The same journeys apply to browser, Pi local touch and native iPhone WebView.
+Preserve keyboard/screen-reader access, focus/drafts across fallback/reflow,
+touch targets, 200% zoom, long content, themes and supported locale behavior.
+Native Keychain/BLE/push/lifecycle and loopback/session security remain required
+mobile gates. A locked/lost/offline companion cannot acquire new authority or
+silently provide replacement GPS. Denied OS permission cannot be routed through
+another bridge. The independent Zig HTTP/SSE consumer exercises the same public
+scope, generation, review/operation status and recovery contracts without
+importing Tracker production modules.
+
+The product gate includes real TAT140/EYE/Swedish-carrier evidence, complete
+smart-bike capability coverage, physical Pi display/touch/recovery and a signed
+iPhone installation. An unavailable required capability or hardware safety
+control is an unpassed gate, not a substitute screenshot or disabled-control pass.
 
 ## Task-first adaptive composition
 

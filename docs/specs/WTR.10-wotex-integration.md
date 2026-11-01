@@ -43,7 +43,7 @@ The Tracker boundary follows the repository contracts at the [recorded source co
 | Typed observations to tensors/masks and inert numerical outputs | `wotex_nx` | optional numerical conversion; consumer owns model/fusion policy |
 | Artifact/vector conformance reports | `wotex_conformance` | optional external verification; no production dependency in either direction |
 | Experimental consumer workbench | `wotex_lab` | optional place to experiment; no Tracker dependency or acceptance authority |
-| AI/agent/tool orchestration | Refpath | optional downstream consumer/integration |
+| AI/agent/tool orchestration | Refpath | required qualified product profile; optional core/host installation |
 
 The critical distinction is that Runtime and Continuum explicitly leave canonical observations, final authority, authorization/policy, persistence and Action-effect truth with the consumer. Tracker is that consumer/domain for tracking-specific evidence and state; it does not move those responsibilities into generic WoTEx core.
 
@@ -149,7 +149,7 @@ for each selected host cohort; a candidate name is not an installed dependency.
 | Operational metrics | Explicit `:telemetry` contract and bounded host collector | No metrics server; PromEx/Prometheus/GreptimeDB exporters optional |
 | Prompted analytics | Closed query engine plus one configured public model adapter; ReqLLM candidate | Selected local or remote model only when prompting is enabled |
 | Investigation | Optional BeamLens integration through authorized tools | Configured provider; privileged runtime tools isolated from end users |
-| Private AI | Refpath connector under WTR.11 | Private prerequisites only for explicitly enabled Refpath operation |
+| Agent-led product | Qualified public Refpath profile under WTR.11 | Explicit enablement and consumer/provider qualification; no private-source requirement or duplicate runtime |
 | Maps | Shared map view with explicit tile/style configuration and bounded permitted cache | Operator-controlled/local sources supported; no mandatory paid map API |
 | Numerical processing | Optional `wotex_nx` conversion and qualified algorithm/backend | No required model-serving cloud |
 

@@ -1,12 +1,15 @@
 # Software implementation sequence
 
-This plan orders accepted work by executable dependency. Repository-owned core,
-service, rules, analytics, shared application and host development now have local
+This plan orders accepted work by executable dependency. The earlier native
+core, service, rules, analytics, shared application and host baseline has local
 acceptance recorded in the [catalogue](../specs/catalogue.yaml) and
 [implementation evidence](../evidence/implementation.md). Completed follow-ups
 cover automatic live projection, world-map caching, retained recordings,
 smooth replay and the independent container tracker. Physical/provider
 qualification and public/signed distribution remain separate unpassed axes.
+The required agent-led product profile adopted below expands that baseline;
+its remaining development and acceptance are open, with scoped status in the
+catalogue. Historical receipts do not establish the new profile's completion.
 The milestones below remain target acceptance criteria; their presence does not
 claim implementation or hardware qualification. [WTR.13](../specs/WTR.13-elixir-otp-and-verification.md)
 applies from the first line of code.
@@ -65,16 +68,92 @@ hardware or optional integrations. This table controls implementation ordering:
 | 6 Tracking rules | 3; fixtures first, qualified inputs for physical acceptance | Yes |
 | 7 LoRaWAN | 3, 6 and selected hardware/network | No; required if offered |
 | 8 Pi service/control panel | 3; shared screens from 10 | Yes |
-| 9 Refpath showcase | 3 and WTR.11 connector contract | No; private and off by default |
+| 9 Agent-led product profile | 3, native rule/query contracts and shared UI foundations; exact public Refpath consumer | Yes; explicit host enablement, native review and live qualification |
 | 10 Shared application | 3; rule workflows from 6 | Yes |
 | 11 Mobile companion | 3, shared screens from 10 and selected native bridges | Yes |
 | 12 Interactive/prompted analytics | 3, 6 and shared UI infrastructure from 10 | Yes |
-| 13 Integrated product | 4, 5, 6, 8, 10, 11, 12 | Yes |
+| 13 Integrated product | 4, 5, 6, 8, 9, 10, 11, 12 | Yes |
 
 UI implementation can begin after the service using admitted fixtures. Its full
 workflow acceptance includes Phase 12 analytics and the physical Pi/mobile gates.
 This is an integration requirement, not a circular build dependency. Optional
 phases do not block unrelated work.
+
+## First agentic product milestone
+
+The outcome is a complete owner-authorized tracking experience: onboard an
+asset, locate it with honest freshness, reconstruct retained history, investigate
+alerts, configure reviewed protection, inspect delivery, share within grants,
+manage privacy/transfer and recover interrupted work across browser, Pi and
+iPhone. The independent public client follows the same native contracts.
+WTR.11 owns the capability/reuse/review boundary; WTR.15 owns full journeys and
+pages. No product runtime implementation is claimed by this specification work.
+
+### Coverage and status
+
+- [C01–C14 capabilities](../specs/WTR.11-refpath-integration.md#agent-capability-map)
+  declare authorized reads, preparation, permitted bounded changes and prohibited
+  or separately qualified physical operations.
+- [J01–J10 journeys and 21 surface families](../specs/WTR.15-product-and-mobile-applications.md#agent-led-journeys-and-required-surfaces)
+  cover six public, nine user and six administrator families and their failure,
+  permission, review, result and recovery branches. These extend existing routes.
+- Existing native projection/connector, service/history/query, shared UI and
+  host receipts retain their earlier bounded meaning. The current connector is
+  schema/proposal-only, without retained tracker state or physical execution.
+  New domain adapters and full conversation are still required.
+- The same nine catalogue targets remain required. Shared application, Pi
+  headless/panel, iPhone and integrated development/local acceptance are reopened
+  for this expanded scope. The four unchanged foundation targets retain their
+  scoped baseline status; their receipts do not qualify new agent features.
+- Real TAT140/EYE/Swedish-carrier, smart-bike, physical Pi, signed iPhone, model
+  provider and distribution evidence remains separately unpassed. The hardware
+  ledger records no physical tracker availability at its last reconciliation.
+
+### Everything remaining to build and qualify
+
+Every package is open. Build native and host work locally using real source-owned
+fixtures/peers before external qualification. A missing device/account does not
+block locally executable development and cannot waive a required product gate.
+
+| State / package | Owners and prerequisites | Required completion |
+|---|---|---|
+| [ ] M1-01 Public Refpath consumer | WTR.10/11/13; exact qualified public producer contracts | Pin compatible conversation/context/admission/work/serving/tool/approval/progress/effect profiles; bind Tracker deployment/principal/scope and data purpose; implement bounded absent/unavailable/restore behavior without duplicate generic machinery or private-source dependency |
+| [ ] M1-02 Native domain tools | WTR.07/08/11; existing Service APIs | Add separately versioned closed status/history/query and operation-status adapters plus typed command preparation/review; preserve v1 primitive affordance projection, permissions, generations, epochs, bounded reads and native receipts |
+| [ ] M1-03 Shared conversation and tasks | WTR.11/15; M1-01/02 and existing shared UI | Implement scoped multi-turn context/clarification, map/evidence navigation, fixed native review, progress and original-operation recovery; no second conversation/task store or mobile app; keep static controls usable |
+| [ ] M1-04 Grounded history and reports | WTR.05/16/17; native snapshot/query owners | Deliver current/last-known/no-fix explanations, explicit clock/window semantics, report/segment/trip distinctions, graph/table parity, source-linked findings and bounded authorized exports; display interpolation never becomes observed evidence |
+| [ ] M1-05 Protection and delivery | WTR.05/07/08/11/15; native rule/alert/delivery owners | Complete reviewed geofence/condition/arming/presence workflows, finite native monitoring and authorized recipient configuration; distinguish committed policy, triggered alert, provider acceptance and actual delivery; no model watcher or theft/presence certainty |
+| [ ] M1-06 Device lifecycle and tracking state | WTR.02/03/08/09/15; exact profile/provisioning contracts | Complete discovery/enrollment/association, human BLE/SMS/Configurator procedures, transfer/reset and a meaningful hardware collection/reporting control. Preserve old epochs, denied OS permission and unknown device results; no unsupported remote toggle or generic physical-Action execution |
+| [ ] M1-07 Privacy and access lifecycle | WTR.08/11/15/17; current native grants | Complete purpose/field/asset/window model disclosure, exact review, revocation/remaining access, consent, retention/export/delete and derived-cache handling. Protect secrets/private identifiers and explain bounded audit, remote-copy and backup limitations |
+| [ ] M1-08 Required clients and hosts | WTR.07/14/15; shared contracts and M1-03 | Finish every applicable browser/Pi/iPhone page/journey and independent Zig HTTP/SSE status/recovery consumer; native secure storage/BLE/push/lifecycle/loopback binding, kiosk isolation, offline/account-switch fencing and accessible static fallback |
+| [ ] M1-09 Provider and resource integration | WTR.11/13/16; public serving and existing query adapter | Complete real model dispatch/result grounding, explicit placement/egress, root budget and finite byte/time/concurrency/fan-out/cancellation controls. Retain independent public-provider question-to-query acceptance and AI-absent native operation; do not fork serving/routing/budget infrastructure |
+| [ ] M1-10 Physical and external qualification | WTR.08/09/12/14/15/16; locally complete adapters and exact accounts/artifacts | Execute required TAT140 direct cellular/EYE Sensor and Swedish SIM/carrier cases, full smart-bike capabilities, hardware stop/reset/transfer and abuse indications, physical Pi boot/touch/power recovery, signed iPhone native denial/lifecycle and real provider/notification cases; record signing/distribution separately |
+| [ ] M1-11 Complete journeys and release | WTR.12/13/15 and all packages | Execute C01–C14, all J01–J10 branches and 21 surface families through native APIs/actual UI; compare public-client results, hostile input, stale review, revocation, replay/crash/cancel/unknown outcomes and resource limits; complete deployment/privacy/safety/help guidance, clean optional-absent packaging and required release/distribution evidence |
+
+These are dependency-ordered packages, not one universal linear agent flow.
+Native queries, reviews, static pages and failure adapters can progress before
+live model access. Protection runs deterministically after configuration;
+history is read-only; provisioning and privacy use their native human reviews;
+generic physical actions remain proposal-only. Explicitly record any producer
+gap under its existing owner and qualify the consuming Tracker workflow rather
+than copying a runtime, tracking rule, archive or query engine.
+
+### Milestone acceptance gates
+
+All gates are open for the expanded profile. Local documentation checks validate
+contracts/references, not these runtime behaviors.
+
+| Gate | Required observable evidence |
+|---|---|
+| G01 Complete coverage | Every capability, journey branch and required page family has its owning implementation, unavailable path and acceptance; no disabled control/screenshot waives required smart-bike or host behavior |
+| G02 Sole authority and absence | Canonical position, identity, rules, archive, queries and permissions remain native; generic conversation/work/serving reuse Refpath; no duplicate runtime/ledger; native tracking/static controls operate with the agent absent or failed |
+| G03 Current scope | Populated foreign scopes/Things, revoked credentials, stale generations, reused association epochs, ingest-only grants and cached sessions cannot read unauthorized history or act on the wrong asset |
+| G04 Grounded evidence | Native and assistant status/history/query values, clocks, units, snapshots and gaps agree; unknown/partial/no-fix is not zero/live; interpolation or user prose cannot create positions, trips, physical presence or theft conclusions |
+| G05 Exact native review | Protection/enrollment/provisioning/access/privacy changes show exact consequences and use current native permission/review; edited/stale inputs invalidate approval; generic physical requests dispatch nothing in M1 |
+| G06 Disclosure and abuse controls | Model egress is separately admitted/minimized, secrets/private identifiers stay protected, OS denial cannot be bypassed, public Safety is source-free and actual hardware tracking-state/unauthorized-association controls are qualified |
+| G07 Interruption and uncertain effects | Lost replies, host/app restart, cancellation, scope switch and provider change recover original tasks/operations without duplicate writes, retargeting, new budgets or automatic retry of unknown physical/configuration results |
+| G08 Real client experience | Browser, physical Pi and iPhone share native policy/review/results; independent Zig consumes only public protocol. Routed API-backed UI, keyboard/screen reader, touch, zoom/reflow/themes, offline and native lifecycle cases are exercised separately from previews |
+| G09 Required external lanes | Exact public Refpath/model profile, real TAT140/EYE/carrier, smart-bike, physical Pi, signed iPhone and notifications have their own executed evidence. Internal schemas, fake peers, QEMU and unsigned builds do not count as those passes |
+| G10 Release and operations | All required WTR.12 target axes and native WTR.13 gates pass for their actual scope; backup/restore, retention/deletion, credential custody, incident/abuse response, signed distribution and recovery retain actual artifact/profile evidence and unresolved obligations |
 
 ## Phase 0 — package and verification foundation
 
@@ -547,12 +626,14 @@ firmware-validation and rollback tests on the actual target. Fix and measure
 boot/render/memory/power budgets before qualification. A cross-build, HTTP response
 or browser on another computer cannot complete local-panel acceptance.
 
-## Phase 9 — optional Refpath showcase
+## Phase 9 — required agent-led product profile
 
-Refpath is private, under development, absent and disabled by default. A separately
-configured connector may present a promotional read-only investigation and governed
-Action proposals over validated public affordances. Public tests need no private
-source or credentials.
+Deliver WTR.11's qualified public Refpath consumer and WTR.15's complete
+agent-led journeys through the existing shared product. Explicit host enablement
+is required; native/core paths remain independently usable. The
+[first agentic milestone](#first-agentic-product-milestone) lists all remaining
+packages and gates. Public profile conformance and real Tracker consumer
+evidence cannot be replaced by private-source or promotional prerequisites.
 
 The provider-neutral projection boundary is now present. A caller supplies an
 exact disclosure policy for one current Thing generation; the service
@@ -567,13 +648,15 @@ Tracker. Monitored workers enforce finite concurrency, deadlines, ordered event
 and response limits, and terminate on cancellation or caller loss. Primitive
 Action output is either denied or retained as `pending_review` under a closed
 affordance-name policy; the connector cannot execute it. A real provider run,
-private compatible Refpath revision and any separately reauthorized execution
-boundary remain unclaimed.
+complete public-profile integration and separately reauthorized execution
+boundaries remain unclaimed.
 
-Acceptance: a synthetic connector example, disabled/absent and failed-connector
-tests, with separately labelled private live execution if available. Version
-the connector schema and test authorization/redaction under WTR.11. No synthetic
-showcase is labelled real interoperability or general public availability.
+Keep these synthetic projection/connector tests and labels. Additional required
+acceptance includes scoped history/query and native command adapters, public
+conversation/work/model integration, explicit disclosure, exact human review,
+original-operation recovery, all client journeys and independent live
+qualification. Generic physical Actions remain proposal-only in M1. A synthetic
+boundary is not a product pass or public interoperability claim.
 
 ## Phase 10 — complete shared LiveView application
 
@@ -873,8 +956,9 @@ evidence, a finished direct cellular lane, exact cross-repository artifact
 compatibility and fixture/log privacy checks. No artifact is published by this plan.
 
 Nerves, UI, mobile and analytics do not block the first pure software milestone,
-but MUST pass before complete product acceptance. LoRaWAN/Refpath remain optional
-integrations, advertised only after their own gates. Gate scope and evidence
+but MUST pass before complete product acceptance. The qualified WTR.11 agent
+profile is also required. LoRaWAN and private-source demonstrations remain
+optional, advertised only after their own gates. Gate scope and evidence
 must distinguish core software, library release, host/device and full product.
 
 No push, tag, workflow trigger, publication, visibility change or device flashing

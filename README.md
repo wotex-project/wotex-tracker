@@ -80,7 +80,7 @@ hardware or public providers.
 | Hosts | Standalone service, shared browser application, Nerves headless/kiosk profiles and native iOS companion |
 | Independent use | A Zig HTTP/SSE consumer that imports no Tracker domain code |
 
-The final local composition drives one simulated tracker through the remote web
+The recorded native baseline composition drives one simulated tracker through the remote web
 client, Pi client, mobile cache/native boundary and Zig client. It proves durable
 recovery, offline/reconnect behavior, credential revocation and idempotent replay
 without configuring a physical Action.
@@ -226,8 +226,10 @@ Hardware names describe qualification targets, not architectural dependencies.
   listener, database, UI or telemetry process.
 - **One authoritative service.** Web, Pi, mobile and third-party clients use the
   same versioned machine contracts.
-- **AI is optional.** Discovery, decoding, materialisation, rules and analytics
-  remain deterministic and usable without a model provider.
+- **Deterministic native tracking.** Discovery, decoding, materialisation, rules
+  and analytics remain usable without a model provider. The complete product's
+  required [agent-led milestone](docs/plans/software-implementation.md#first-agentic-product-milestone)
+  uses an explicitly enabled host profile with native authority and human review.
 - **Safe by default.** Ambiguity fails closed, private evidence stays private and
   physical Actions have a higher evidence and authorization bar than reads.
 
@@ -249,7 +251,7 @@ WoTEx Tracker consumes the wider ecosystem; it does not absorb its packages.
 | `wotex_nx` | Optional conversion of typed observations to numerical inputs and inert outputs |
 | `wotex_conformance` | External artifact evaluation, not production or hardware qualification |
 | `wotex_lab` | Optional experiments, never a product dependency |
-| Refpath | Optional AI/agent consumer of validated affordances |
+| Refpath | Shared agent machinery for the required product profile; optional installation for inert-core consumers |
 
 Core WoTEx packages must never depend on `wotex_tracker`.
 
