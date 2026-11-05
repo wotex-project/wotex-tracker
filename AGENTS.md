@@ -1,5 +1,21 @@
 # Repository working agreements
 
+## Skills and discovery
+
+Track shared procedures in `.agents/skills/<name>/SKILL.md`; keep machine-local
+plans and client settings ignored. Automatically select matching descriptions
+and read their full instructions before acting. Keep implicit invocation enabled;
+the user does not invoke skills manually.
+
+Use [security-review](.agents/skills/security-review/SKILL.md) for requested
+audits and changed service authority, location-data, protocol-input, device-command
+or mobile secure-storage boundaries. Physical qualification remains separate.
+Codex discovers `.agents/skills`; clients without discovery must inspect those
+descriptions and read matching files directly. Claude uses ignored individual
+`.claude/skills/<name>` directory symlinks to `../../.agents/skills/<name>`.
+Preserve local entries and repair only repository-owned links. Do not add hooks,
+wrapper contracts or a new validation toolchain for instructions.
+
 ## Repository visibility
 
 - Never change this repository's visibility on any hosting provider.

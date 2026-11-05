@@ -24,5 +24,7 @@
 
 # Machine-local agent plans and task trackers.
 /.codex/
-/.agents/
+/.agents/*
+!/.agents/skills/
+/.claude/
 /docs/tasks/local/
