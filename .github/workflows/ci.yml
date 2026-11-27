@@ -150,6 +150,7 @@ jobs:
           if [ "$CI_TRACKER_UI" = "true" ]; then export WOTEX_TRACKER_UI=1; fi
           case "$CI_PROFILE" in
             nerves|nerves-ui)
+              mix hex.audit
               mix format --check-formatted
               mix compile --warnings-as-errors
               mix test --no-start
