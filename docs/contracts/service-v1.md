@@ -417,7 +417,7 @@ operations, parameters, responses, schemas and internal references. A separate
 BEAM process validates actual request/response bodies against the packaged
 schemas while exercising HTTP and SSE directly.
 
-The listener uses Bandit **1.13.1**, Plug **1.20.3** and Thousand Island **1.6.0**.
+The listener uses Bandit **1.14.1**, Plug **1.20.4** and Thousand Island **1.6.0**.
 Start `Wotex.Tracker.Service.HTTP.Server` explicitly with a private directory,
 credential value, bind IP/port, public origin and exposure mode. Plain HTTP is
 limited to explicit loopback mode, or an explicitly trusted proxy deployment
@@ -1161,8 +1161,8 @@ acceptance batch. Full-disk tests use SQLite's real page ceiling as well as
 injected commit boundaries; these are not physical power-cut tests.
 
 The listener options follow the pinned
-[Bandit source contract](https://hex.pm/packages/bandit/1.13.1/files/lib/bandit.ex),
-[Plug connection contract](https://hex.pm/packages/plug/1.20.3/files/lib/plug/conn.ex)
+[Bandit source contract](https://hex.pm/packages/bandit/1.14.1/files/lib/bandit.ex),
+[Plug connection contract](https://hex.pm/packages/plug/1.20.4/files/lib/plug/conn.ex)
 and [Thousand Island connection limits](https://thousand-island.hexdocs.pm/1.6.0/ThousandIsland.html).
 The OpenAPI audit and exchange validator are development tools, not service
 runtime processes.

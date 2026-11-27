@@ -27,9 +27,9 @@ defmodule WotexTrackerUI.MixProject do
     [
       service(),
       runtime(),
-      {:phoenix, "== 1.8.15"},
-      {:phoenix_live_view, "== 1.2.12"},
-      {:phoenix_html, "== 4.3.0"},
+      {:phoenix, "== 1.8.17"},
+      {:phoenix_live_view, "== 1.2.15"},
+      {:phoenix_html, "== 4.4.0"},
       {:phoenix_assets, "== 1.1.1"},
       {:jason, "== 1.4.5"},
       {:mint, "== 1.11.0"},
