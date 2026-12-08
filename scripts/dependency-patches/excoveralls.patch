@@ -1,0 +1,72 @@
+Upstream: https://github.com/parroty/excoveralls/pull/347
+
+diff --git a/lib/excoveralls/circle.ex b/lib/excoveralls/circle.ex
+index 6c4bffa3..ec6265d7 100644
+--- a/lib/excoveralls/circle.ex
++++ b/lib/excoveralls/circle.ex
+@@ -48,7 +48,6 @@ defmodule ExCoveralls.Circle do
+   defp get_message! do
+     case System.cmd("git", ["log", "-1", "--pretty=format:%s"]) do
+       {message, _} -> message
+-      _ -> "[no commit message]"
+     end
+   end
+
+diff --git a/lib/excoveralls/gitlab.ex b/lib/excoveralls/gitlab.ex
+index 0dda681e..8b5d15f7 100644
+--- a/lib/excoveralls/gitlab.ex
++++ b/lib/excoveralls/gitlab.ex
+@@ -53,7 +53,6 @@ defmodule ExCoveralls.Gitlab do
+   defp get_committer do
+     case System.cmd("git", ["log", "-1", "--format=%an"]) do
+       {committer, _} -> String.trim(committer)
+-      _ -> "[no committer name]"
+     end
+   end
+
+diff --git a/lib/excoveralls/html/view.ex b/lib/excoveralls/html/view.ex
+index 00edf768..fb02457c 100644
+--- a/lib/excoveralls/html/view.ex
++++ b/lib/excoveralls/html/view.ex
+@@ -2,9 +2,6 @@ defmodule ExCoveralls.Html.View do
+   @moduledoc """
+   Conveniences for generating HTML.
+   """
+-  require EEx
+-  require ExCoveralls.Html.Safe
+-
+   alias ExCoveralls.Html.Safe
+
+   defmodule PathHelper do
+diff --git a/lib/excoveralls/semaphore.ex b/lib/excoveralls/semaphore.ex
+index 024c1721..9e8156b0 100644
+--- a/lib/excoveralls/semaphore.ex
++++ b/lib/excoveralls/semaphore.ex
+@@ -47,7 +47,6 @@ defmodule ExCoveralls.Semaphore do
+   defp get_message! do
+     case System.cmd("git", ["log", "-1", "--pretty=format:%s"]) do
+       {message, _} -> message
+-      _ -> "[no commit message]"
+     end
+   end
+
+--- a/lib/excoveralls/poster.ex
++++ b/lib/excoveralls/poster.ex
+@@ -108,7 +108,7 @@
+   if System.otp_release() >= "25" do
+     defp cacert_option do
+       if Code.ensure_loaded?(CAStore) do
+-        [cacertfile: String.to_charlist(CAStore.file_path())]
++        [cacertfile: String.to_charlist(apply(CAStore, :file_path, []))]
+       else
+         case :public_key.cacerts_load() do
+           :ok ->
+@@ -134,7 +134,7 @@
+   else
+     defp cacert_option do
+       if Code.ensure_loaded?(CAStore) do
+-        [cacertfile: String.to_charlist(CAStore.file_path())]
++        [cacertfile: String.to_charlist(apply(CAStore, :file_path, []))]
+       else
+         raise ExCoveralls.ReportUploadError,
+           message: """

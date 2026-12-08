@@ -45,7 +45,9 @@ jobs:
         with:
           elixir-version: ${{ matrix.elixir }}
           otp-version: ${{ matrix.otp }}
-      - run: mix deps.get --check-locked
+      - run: |
+          mix deps.get --check-locked
+          elixir scripts/patch-quality-deps.exs
       - run: mix check --no-retry
 
   components:
@@ -145,6 +147,7 @@ jobs:
         run: |
           if [ "$CI_TRACKER_UI" = "true" ]; then export WOTEX_TRACKER_UI=1; fi
           mix deps.get --check-locked
+          elixir "$GITHUB_WORKSPACE/wotex-tracker/scripts/patch-quality-deps.exs"
       - name: Verify package or host
         run: |
           if [ "$CI_TRACKER_UI" = "true" ]; then export WOTEX_TRACKER_UI=1; fi

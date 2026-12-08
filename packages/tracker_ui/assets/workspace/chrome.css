@@ -28,7 +28,7 @@ button.geography-marker-label { display: block; min-height: 24px; max-width: 140
 .tracker-board-toggle { display: flex; align-items: center; gap: 8px; height: 38px; padding: 4px 12px; background: var(--wotex-semantic-color-surface); color: inherit; box-shadow: 0 1px 1px #181d270a, 0 2px 4px #181d271a; font-size: 12px; }
 .tracker-board-toggle img { object-fit: contain; }
 .tracker-board-toggle > img[alt=""] { display: none; }
-.tracker-board-toggle::after { content: ""; flex: 0 0 14px; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("/assets/icons/chevron-down.svg") center / contain no-repeat; mask: url("/assets/icons/chevron-down.svg") center / contain no-repeat; }
+.tracker-board-toggle::after { content: ""; flex: 0 0 14px; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("../../priv/static/icons/chevron-down.svg?no-inline") center / contain no-repeat; mask: url("../../priv/static/icons/chevron-down.svg?no-inline") center / contain no-repeat; }
 .tracker-board-menu { position: absolute; top: 36px; left: 0; width: 220px; padding: 4px; background: var(--wotex-semantic-color-surface); border: 1px solid var(--wotex-semantic-color-border); border-radius: 4px; box-shadow: 0 2px 4px #181d271a; }
 .tracker-board-menu > a, .tracker-board-menu .text-button { display: block; width: 100%; min-height: 28px; padding: 6px 8px; text-align: left; text-decoration: none; border: 0; background: none; color: inherit; border-radius: 3px; }
 .tracker-board-menu > a:hover, .tracker-board-menu .text-button:hover { background: var(--wotex-semantic-color-canvas); }

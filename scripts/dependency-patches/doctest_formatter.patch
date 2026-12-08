@@ -1,0 +1,12 @@
+--- a/lib/doctest_formatter/parser.ex
++++ b/lib/doctest_formatter/parser.ex
+@@ -41,8 +41,8 @@
+         acc.in_doctest ->
+           handle_in_doctest(line, acc)
+
+-        !acc.in_doctest ->
++        true ->
+           handle_not_in_doctest(line, acc)
+       end
+
+     parse_lines(rest, acc)
