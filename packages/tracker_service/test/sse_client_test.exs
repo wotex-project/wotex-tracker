@@ -41,7 +41,8 @@ defmodule Wotex.Tracker.SSEClientTest do
 
   test "pending headers have a deadline and owner or caller death releases them immediately" do
     {config, peer} = peer("HTTP/1.1 200 OK\r\n")
-    assert {:error, :timeout} = open(config, self(), deadline: deadline(200))
+    # Leave enough time for the request to reach the peer under the full suite's concurrency.
+    assert {:error, :timeout} = open(config, self(), deadline: deadline(1_000))
     assert_closed(peer)
 
     for participant <- [:owner, :caller] do
