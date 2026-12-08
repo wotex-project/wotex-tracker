@@ -1,0 +1,19 @@
+--- a/lib/ex_check/project.ex
++++ b/lib/ex_check/project.ex
+@@ -45,9 +45,15 @@
+
+   def in_umbrella? do
+     apps = Path.dirname(File.cwd!())
++    root = Path.expand("../..")
++
++    project_key =
++      Enum.find_value(Mix.Dep.cached(), :umbrella_check, fn %{app: app, opts: opts} ->
++        if opts[:dest] == root, do: app
++      end)
+
+     try do
+-      Mix.Project.in_project(:umbrella_check, "../..", fn _ ->
++      Mix.Project.in_project(project_key, root, fn _ ->
+         path = Mix.Project.config()[:apps_path]
+         (path && Path.expand(path) == apps) || false
+       end)

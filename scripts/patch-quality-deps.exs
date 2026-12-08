@@ -2,21 +2,23 @@ defmodule Wotex.Tracker.PatchQualityDeps do
   @moduledoc false
 
   def run do
-    deps_path = System.get_env("MIX_DEPS_PATH", "deps")
+    :ok = Mix.start()
+    Mix.Project.in_project(:quality_dependency_patches, ".", fn _ -> patch_dependencies() end)
+  end
+
+  defp patch_dependencies do
+    deps_path = Mix.Project.deps_path()
+    build_root = Mix.Project.build_path() |> Path.dirname()
 
     patched =
       for patch <- Path.wildcard(Path.join(__DIR__, "dependency-patches/*.patch")),
           dependency = Path.basename(patch, ".patch"),
           path = Path.expand(dependency, deps_path),
           File.dir?(path) and apply_unless_present(patch, path),
+          Path.wildcard(Path.join([build_root, "*", "lib", dependency])) != [],
           do: dependency
 
-    if patched != [] do
-      case System.cmd("mix", ["deps.clean", "--build" | patched], into: IO.stream()) do
-        {_, 0} -> :ok
-        {_, status} -> System.halt(status)
-      end
-    end
+    if patched != [], do: Mix.Task.run("deps.clean", ["--build" | patched])
   end
 
   defp apply_unless_present(patch, path) do
