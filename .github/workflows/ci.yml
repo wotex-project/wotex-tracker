@@ -133,7 +133,7 @@ jobs:
           package-manager-cache: false
       - name: Tracker pnpm
         if: matrix.profile == 'ui'
-        uses: pnpm/action-setup@0e279bb959325dab635dd2c09392533439d90093 # v6.0.8
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 12.14.0
           run_install: false
