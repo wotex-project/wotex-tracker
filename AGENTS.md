@@ -10,6 +10,8 @@ the user does not invoke skills manually.
 Use [security-review](.agents/skills/security-review/SKILL.md) for requested
 audits and changed service authority, location-data, protocol-input, device-command
 or mobile secure-storage boundaries. Physical qualification remains separate.
+Use [delivery-verification](.agents/skills/delivery-verification/SKILL.md) to
+select affected library, service, UI, simulator and device evidence.
 Codex discovers `.agents/skills`; clients without discovery must inspect those
 descriptions and read matching files directly. Claude uses ignored individual
 `.claude/skills/<name>` directory symlinks to `../../.agents/skills/<name>`.
