@@ -1,4 +1,4 @@
-# WTR.12 Executable evidence, fixtures and PoC graduation
+# WTR.12 Executable evidence, fixtures and product qualification
 
 ## Status
 
@@ -93,11 +93,11 @@ Published documentation vectors are source-derived fixtures, not real captures m
 
 ## Software milestone evidence
 
-The first software milestone is imported evidence -> resolution -> pure reference-fixture decode -> capabilities -> self-contained model -> upstream-validated TD. The existing Ruuvi RAWv2 vector is only one deterministic parser fixture. It requires no process, live radio, Runtime, Directory, Lab, Nx, AI or database and proves no real endpoint is reachable. The first complete hardware PoC below is a later, stronger milestone and requires the explicit host/runtime lane.
+The baseline software evidence path is imported evidence -> resolution -> pure reference-fixture decode -> capabilities -> self-contained model -> upstream-validated TD. The existing Ruuvi RAWv2 vector is only one deterministic parser fixture. It requires no process, live radio, Runtime, Directory, Lab, Nx, AI or database and proves no real endpoint is reachable. The physical path below requires the explicit host/runtime lane. It qualifies one part of the [product milestone](../plans/software-implementation.md#first-agentic-product-milestone). The remaining client, agent, provider and distribution obligations still apply.
 
 For each executed claim record the test command, full suite/selection, exit status, runtime/OS/architecture, Tracker revision or artifact digest, exact dependency identities, fixture/model/profile revisions and observed result. Catalogue `target_evidence`, `current_evidence`, `implementation_status` and `evidence_refs` are distinct. Empty evidence references never imply acceptance. Documentation/reference integrity checks validate specifications, not Tracker behavior.
 
-## Required tracker qualification PoC
+## Required physical tracker qualification
 
 The baseline physical acceptance path is:
 

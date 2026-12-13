@@ -73,7 +73,7 @@ Providers own physical scanning/listening mechanics and return observations. The
 
 ## BLE first proof
 
-The first local scan PoC SHOULD use passive BLE because it demonstrates the desired user experience with minimal device cooperation:
+The first local scan workflow SHOULD use passive BLE because it demonstrates the desired user experience with minimal device cooperation:
 
 1. scan advertisements;
 2. preserve address type, advertisement bytes, manufacturer data, service UUIDs/service data, RSSI and scanner identity;

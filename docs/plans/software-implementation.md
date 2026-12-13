@@ -137,6 +137,30 @@ generic physical actions remain proposal-only. Explicitly record any producer
 gap under its existing owner and qualify the consuming Tracker workflow rather
 than copying a runtime, tracking rule, archive or query engine.
 
+### M1-04 acceptance across a late upload
+
+[Traccar's trip reports](https://www.traccar.org/trips-stops/) illustrate
+why a movement interval depends on gap and distance policy. Preserve the
+distinction between a reported position, an inferred trip and what the
+selected [recording page](../specs/WTR.17-route-recording-history-and-replay.md)
+can actually show. The [service cursor test](../../packages/tracker_service/test/recorded_history_test.exs)
+covers a late upload during traversal. G04 and G08 still need the complete
+journey through the actual assistant and clients.
+
+1. Open a day with multiple pages and a no-fix gap. Ask where the asset
+   stopped during the gap. Compare the native rows, player and answer against
+   the same generation, time basis and coverage. A page edge or missing fix
+   alone cannot establish a stop.
+2. While the answer is pending, ingest a delayed fix inside the window,
+   then deliver that upload again. Continue on the original cursor. Neither
+   the next page nor the explanation may splice in the new fix. If the
+   snapshot is no longer available, require a fresh read and say why.
+3. Refresh explicitly. Verify one new report in event order, recompute gaps
+   under the selected policy and identify which earlier conclusion changed,
+   if any. Compare the refreshed answer to the new native result. Record page
+   reads and response time for both short and long histories at the same
+   page size. Flag any full archive scan just to explain the visible page.
+
 ### Milestone acceptance gates
 
 All gates are open for the expanded profile. Local documentation checks validate
@@ -191,7 +215,7 @@ read, hardware, persistence or wire-selected callback module is involved.
 
 Pin source snapshots, profile/decoder versions and units with fixture expectations.
 Ruuvi RAWv2 is retained only as deterministic software regression data; no
-RuuviTag is a purchase, product PoC or hardware qualification target.
+RuuviTag is a purchase, product or hardware qualification target.
 Documentation vectors are not real-device captures. Preserve raw evidence and
 quality without inventing movement state or battery percentage.
 

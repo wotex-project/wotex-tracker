@@ -17,7 +17,7 @@ The project must support mobile, LiveView, CLI, fleet, embedded and AI consumers
 
 - scanning/listening is explicit caller-owned runtime work;
 - canonical state is not held in browser/UI state;
-- the CLI must be able to demonstrate the full PoC;
+- the CLI must support the complete headless workflow through the same service interfaces;
 - a UI can be replaced without changing profiles or Thing semantics; and
 - UI convenience may not bypass evidence/security boundaries.
 

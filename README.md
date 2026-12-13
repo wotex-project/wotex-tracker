@@ -6,9 +6,11 @@
 
 > [!WARNING]
 > **WoTEx Tracker is experimental and is not yet physically qualified or
-> certified.** Software acceptance covers simulated targets; physical tracker
-> and Pi tests, on-device iPhone tests, provider acceptance and distribution
-> evidence remain outstanding. The [specifications](docs/specs/WTR-index.md)
+> certified.** Simulation evidence covers the earlier software baseline.
+> The [agent-led milestone](docs/plans/software-implementation.md#first-agentic-product-milestone)
+> still needs implementation and local acceptance across the shared app, Pi,
+> iPhone and integrated product. Physical tracker and host tests, provider
+> acceptance and distribution evidence remain outstanding. The [specifications](docs/specs/WTR-index.md)
 > define the intended product, while
 > [implementation evidence](docs/evidence/implementation.md) records what has
 > been proven. Missing qualification must not reduce the product contract.

@@ -74,7 +74,7 @@ scanning. Passive advertisements, Linux scanning and macOS scanning each require
 their own public API and evidence. BLE GATT discovery and physical advertisement
 discovery remain distinct.
 
-A LoRaWAN repository should likewise be created only if there is a reusable WoT binding/network-server abstraction beyond tracker-specific payload profiles. LoRaWAN radio/network semantics must not be forced into core merely to satisfy this PoC.
+A LoRaWAN repository should likewise be created only if there is a reusable WoT binding/network-server abstraction beyond tracker-specific payload profiles. LoRaWAN radio/network semantics must not be forced into core to support a single tracking profile.
 
 ## `wotex_directory`
 
@@ -120,7 +120,7 @@ No new repository is required by the first milestone. Review reuse only when a c
 - a LoRaWAN integration package only if generic network-server/application semantics emerge; and
 - no dedicated Teltonika repository initially: AVL tracker decoding is a vertical profile/adapter until broader non-tracking reuse is proven.
 
-Repository creation is a graduation decision, not a prerequisite for the PoC.
+Repository creation is a graduation decision, not a prerequisite for the product milestone.
 
 ## Dependency installation boundary
 

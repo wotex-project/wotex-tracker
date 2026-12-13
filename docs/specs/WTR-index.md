@@ -27,8 +27,8 @@ promotes the corresponding physical/provider/distribution axis.
 
 The 2026-10-25 baseline recorded all nine targets' development complete and
 local acceptance passed for that scope. The
-[current quality receipt](../../verification/quality-gates-20261025.json) records
-the fresh software matrix. Physical/provider qualification and distribution
+[baseline quality receipt](../../verification/quality-gates-20261025.json) records
+that software matrix. Physical/provider qualification and distribution
 remain unpassed where required; older firmware and QEMU receipts retain their
 original dates and artifact identities.
 
@@ -58,7 +58,7 @@ it with manual runtime calls would weaken type, ownership or lifecycle safety.
 - [WTR.09 Hardware qualification and vendor-independence](WTR.09-hardware-qualification.md)
 - [WTR.10 WoTEx ecosystem integration](WTR.10-wotex-integration.md)
 - [WTR.11 Agent-led tracking and Refpath integration](WTR.11-refpath-integration.md)
-- [WTR.12 Executable evidence, fixtures and PoC graduation](WTR.12-evidence-and-graduation.md)
+- [WTR.12 Executable evidence, fixtures and product qualification](WTR.12-evidence-and-graduation.md)
 - [WTR.13 Elixir/OTP implementation and verification floor](WTR.13-elixir-otp-and-verification.md)
 - [WTR.14 Nerves firmware and Pi control panel](WTR.14-nerves-and-liveview-hosts.md)
 - [WTR.15 Tracking application and mobile companion](WTR.15-product-and-mobile-applications.md)
