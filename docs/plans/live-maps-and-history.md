@@ -58,7 +58,9 @@ The service, UI and mobile configured gates passed, including the independent
 HTTP history-management consumer and native checks. Browser/Pi host suites and
 the frontend gate passed. Desktop, 900×900 and 390×844 browser review verified
 the shared map frame; the complete-day file contained all 24 fixture reports,
-three segments, complete-window continuity and no cursor. The existing Tracker
-Figma file has editable automatic-storage, retention and deletion-review states.
+three segments, complete-window continuity and no cursor. The October design
+review covered editable automatic-storage, retention and deletion-review states.
+Use the [FigCraft workspace](lab-frontend-and-figcraft.md#figcraft-workspace)
+for current edits.
 Commands, counts, artifact hashes and qualification limits are recorded in
 [implementation evidence](../evidence/implementation.md).

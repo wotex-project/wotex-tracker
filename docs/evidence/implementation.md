@@ -6196,8 +6196,8 @@ Success exits draft mode; a saved service rule is not a claim of hardware contac
 or a notification. Exact positions, route gaps, offline cache labels, evidence
 provenance, authorization and recoverable receipts remain available.
 
-[02 WoTEx Tracker — Application](https://www.figma.com/design/oNkOpwmsUvZUyGUrlhZdVD?node-id=1-231)
-is in the [WoTEx Figma group](https://www.figma.com/files/team/1693929646446828563/project/676734219),
+`02 WoTEx Tracker — Application` (original node `1:231`) was in the WoTEx
+Figma group `676734219`,
 alongside Lab and Brand. Its two pages contain eleven editable journey frames
 and Tracker-owned components. Native transfer preserved eleven original shared
 component keys and fifteen shared variable keys as remote references. The file
@@ -6221,7 +6221,7 @@ that the unqualified fixture position had been evaluated.
 
 These checks do not rerun physical hardware, signed iPhone distribution, live
 providers or public artifact publication. The source plan and copy boundary are
-in the [refactor record](../plans/lab-frontend-and-figma.md).
+in the [refactor record](../plans/lab-frontend-and-figcraft.md).
 
 ## Geographic workspace correction — 2026-10-24
 
@@ -6288,7 +6288,7 @@ recovery, existing definitions and alerts remain accessible.
 
 Figma now has twelve editable journey frames and 84 prototype links with valid
 destinations. The new interrupted-save screen is
-[Recover an interrupted save](https://www.figma.com/design/oNkOpwmsUvZUyGUrlhZdVD?node-id=17-12593).
+`Recover an interrupted save` (original node `17:12593`).
 Its shared Compact buttons retain native remote references, including the
 Secondary variant for alternative actions. The journey page has 225 instances;
 the recovery frame has editable vectors/text, no image fills, and Inter text.
@@ -6427,7 +6427,7 @@ zero native selects, no horizontal overflow and no captured JavaScript errors.
 Screenshots: `/tmp/tracker-history-desktop-2026-10-24.png` and
 `/tmp/tracker-history-compact-2026-10-24.png`.
 
-Updated the separate [Tracker Figma file](https://www.figma.com/design/oNkOpwmsUvZUyGUrlhZdVD)
+Updated the separate Tracker Figma file
 in WoTEx. `20 History and replay` contains 14 editable states: day, selection,
 playing/paused, exact report, explicit gap, empty, trusted-clock unavailable,
 offline, revoked, calendar and compact/medium/expanded representatives. The
@@ -6795,3 +6795,30 @@ for generated bundles and verbatim upstream license text. The fresh frozen
 frontend install, type check, all 21 tests and build passed; all 26 static-file
 hashes remained identical. The quality receipt records this follow-up and its
 source identity separately from the earlier complete matrix run.
+
+## Local design handoff — 2026-12-13
+
+The [FigCraft workspace](../plans/lab-frontend-and-figcraft.md#figcraft-workspace)
+uses the Tracker source at `b85b5d6` and the Workbench source at `fb6b0a3a`.
+This change affects design review and recovery. No application, package or
+device behavior changed.
+
+The local conversion retained all 12 guided screens and 17 history states.
+The current archive has 78 guided and 135 history navigations after counting
+an instance action once when its override repeats it. Source and destination
+pairs, including repeated actions, matched the reopened file. The October
+count of 84 guided links applies only to its earlier review. The handoff adds
+seven named guided starts and distinguishes the four existing history starts.
+
+FigCraft CLI 0.20.0 `library.list` and `library.updates` resolved the adjacent
+Workbench file. A disposable pair detected and accepted one change to the
+Button code note. The 38 PNG exports from `file.export` matched the earlier
+renders byte for byte both after linking and after this isolated update.
+`codeConnect.list` resolved both shared control sources under
+`packages/tracker_ui/assets`. The Svelte 5.57.2 compiler accepted the
+`inspect.code` examples from 121 Tracker instances. Source archives,
+file digests, node mappings and comparison details stay in the private handoff.
+
+These checks cover saved design structure, local reuse and exports. They do
+not renew interactive playback, application tests, browser, simulator,
+hardware, provider or distribution evidence.

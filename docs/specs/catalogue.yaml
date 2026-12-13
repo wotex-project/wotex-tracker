@@ -3,7 +3,7 @@ package: wotex_tracker
 status: target-contracts
 implementation_status: in-progress
 executed_evidence: [docs/evidence/implementation.md, verification/quality-gates-20261025.json]
-updated: 2026-11-01
+updated: 2026-12-13
 
 principles:
   - headless-first
@@ -95,7 +95,7 @@ contracts:
     depends_on: [WTR.00, WTR.06, WTR.07, WTR.08, WTR.09, WTR.10, WTR.11, WTR.12, WTR.13, WTR.15, WTR.16]
   - id: WTR.15
     file: WTR.15-product-and-mobile-applications.md
-    owns: Lab-style single-device map journeys, shared application, Figma organization, native mobile companion and distribution gates
+    owns: Lab-style single-device map journeys, shared application, FigCraft design library, native mobile companion and distribution gates
     depends_on: [WTR.00, WTR.05, WTR.06, WTR.07, WTR.08, WTR.09, WTR.10, WTR.11, WTR.13, WTR.14, WTR.16]
   - id: WTR.16
     file: WTR.16-metrics-and-prompted-analytics.md

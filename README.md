@@ -88,10 +88,10 @@ recovery, offline/reconnect behavior, credential revocation and idempotent repla
 without configuring a physical Action.
 
 The UI now uses LiveView with one Svelte map island, Vite and Phoenix Assets.
-Lab foundations are copied into Tracker. Its
-[editable Figma journeys](https://www.figma.com/design/oNkOpwmsUvZUyGUrlhZdVD?node-id=1-231)
-live in the WoTEx Figma group and reuse the original WoTEx components. The
-[refactor record](docs/plans/lab-frontend-and-figma.md) defines that boundary.
+Tracker owns its copy of the Lab frontend controls. Its
+[editable FigCraft journeys](docs/plans/lab-frontend-and-figcraft.md#figcraft-workspace)
+use the local WoTEx design library. The application has no design tool or
+Lab runtime dependency.
 
 Configured cellular uploads advance the provisioned tracker's current position,
 battery and last reception, evaluating its existing protection rules at the same

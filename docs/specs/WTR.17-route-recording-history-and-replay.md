@@ -13,8 +13,8 @@ This contract owns automatic recording, historical movement discovery and
 read-only playback for **one selected tracker**. It refines WTR.01, WTR.05,
 WTR.06, WTR.07, WTR.08 and WTR.15. Tracker remains its own application. Copy
 WoTEx Lab's controls and tokens into Tracker; do not extract a UI package or
-introduce SvelteFlow. Put its editable designs in the separate Tracker file
-inside the WoTEx Figma project.
+introduce SvelteFlow. Keep the [editable designs](../plans/lab-frontend-and-figcraft.md#figcraft-workspace)
+in their own local FigCraft file.
 
 ## Original problem and compatibility boundary
 
@@ -350,7 +350,7 @@ the player sits above the sheet's safe area, never over the selected report.
 Expanded screens use a side panel. Back/Forward restore window and selection while paused. Keyboard
 navigation through the panel must not pan the map accidentally.
 
-## Figma and executable acceptance
+## FigCraft and executable acceptance
 
 The following synthetic known-answer sequence is the minimum shared acceptance
 fixture. All times are UTC on 2026-10-24, latitude is 59.3193, source is one
@@ -388,14 +388,14 @@ The visual development fixture uses 24 reports across the same attributed
 Södermalm map, with one missing position and a later return segment; its
 coordinates/timestamps and checksum transformation are explicitly synthetic.
 
-Update `02 WoTEx Tracker — Application` within the WoTEx group. Keep original
-WoTEx component/variable references and editable geography. Add History day,
+Update `20 History and replay` in `WoTEx Tracker Application.figcraft`.
+Keep the local WoTEx library references and editable geography. Add History day,
 selected segment, playing/paused, selected report, explicit gap, empty day,
 all-untrusted-in-trusted-mode, offline and revoked variants. Include compact,
 medium and expanded representatives, Light/Dark/Contrast and connected prototype
 actions for date selection, map/row selection, replay, gap continuation and Back.
-No screenshot-filled UI components. This document is the contract; a Figma
-prototype does not establish backend acceptance.
+Use editable UI components. Verify the prototype in FigCraft and the
+backend behavior independently.
 
 | Gate | Required executable evidence |
 | --- | --- |

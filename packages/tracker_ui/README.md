@@ -49,13 +49,12 @@ Compact editing and review keep their main actions visible in a sticky footer.
 Task transitions focus the new heading and reset the panel scroll; field edits
 within a step retain their focus and scroll position.
 
-Tracker's editable Figma journeys live in
-[02 WoTEx Tracker — Application](https://www.figma.com/design/oNkOpwmsUvZUyGUrlhZdVD?node-id=1-231).
-The file lives in the WoTEx group alongside Lab and Brand. Its Guided journeys
-and Tracker components pages reuse the original remote Compact components and
-variables. See the
-[implementation plan](https://github.com/wotex-project/wotex-tracker/blob/main/docs/plans/lab-frontend-and-figma.md) for source
-mapping and design organization.
+Open `WoTEx Tracker Application.figcraft` for the editable map and history
+journeys. Keep the adjacent WoTEx design folder with it when moving the
+workspace. Resolve shared control examples against this package's `assets`
+directory. The
+[design plan](https://github.com/wotex-project/wotex-tracker/blob/main/docs/plans/lab-frontend-and-figcraft.md#figcraft-workspace)
+covers source ownership, library updates and recovery.
 
 The shared `/safety` page is available without an account so the unwanted-tracker
 limitation and response guidance do not depend on service availability or

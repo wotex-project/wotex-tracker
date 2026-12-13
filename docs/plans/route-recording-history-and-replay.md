@@ -50,9 +50,9 @@ when fitting the map. Keep exact reports and every evidence gap accessible.
 
 Apply the supplied reference's calm cartography, route casing, endpoint symbols
 and timeline density using copied WoTEx controls/tokens. Use centred concentric
-markers. Do not copy fleet/delivery semantics. Update the separate Tracker Figma
-file in WoTEx with editable components and all states listed in WTR.17; review
-compact/medium/expanded composition before calling visual work complete.
+markers. Do not copy fleet or delivery semantics. Keep all WTR.17 states in
+the separate [FigCraft file](lab-frontend-and-figcraft.md#figcraft-workspace).
+Review compact, medium and expanded layouts before visual acceptance.
 
 Acceptance: populated and empty days, selected segment/report, no trusted clock,
 offline/revoked and source replacement are usable through real service results.
@@ -86,7 +86,7 @@ host, then complete the browser journey against the retained data.
 
 Run the affected core, service, frontend, UI and host checks. Record fixture
 identity, built asset digests, commands and desktop/compact visual evidence.
-Reconcile Figma and code states. Only then update WTR.17's local acceptance
+Reconcile FigCraft and code states. Only then update WTR.17's local acceptance
 status. Real hardware/carrier/device and publication claims require their own
 evidence and are not inferred from this local slice.
 
@@ -100,12 +100,12 @@ evidence and are not inferred from this local slice.
 - [x] Versioned history/availability API and legacy compatibility.
 - [x] Guided chronological history panel and synchronized map selection.
 - [x] Timed player with lifecycle and gap handling.
-- [x] Editable Figma states, responsive review and source lineage verification.
+- [x] Editable states, responsive review and source lineage in the October edition.
 - [x] Real-service/restart/browser acceptance and updated evidence.
 
 Delivery uses schema 10, explicit one-capture legacy restoration, indexed public
-report anchors, report-count daily availability and map scene v4. The separate
-Tracker Figma file's last verified `20 History and replay` inventory has 17
+report anchors, report-count daily availability and map scene v4. The October
+review of `20 History and replay` in Figma recorded 17
 editable states, including automatic map storage, retention and deletion review.
 See the dated evidence entry for executed commands, fixtures and practical
 limits; these checkmarks do not qualify physical tracker or native host behavior.

@@ -1,15 +1,16 @@
 # Tracker UI and journey redesign with WoTEx Lab
 
 Status: workspace and journey refactor implemented; follow-ups reconciled 2026-10-25.
-Design contract version: 0.5.0. Dated baseline verification remains below;
+Design contract version: 0.6.0. Dated baseline verification remains below;
 the latest gate run and artifact identities are in the implementation evidence.
 
 Route recording and timed replay were completed in the subsequent implementation slice. The
 [route specification](../specs/WTR.17-route-recording-history-and-replay.md) and
 [delivery plan](route-recording-history-and-replay.md) govern that work. Its
 local acceptance now includes automatic per-record recording, guided history,
-smooth visual playback with exact report selection and editable Figma history states. Physical host
-and tracker qualification remain separate.
+smooth visual playback and exact report selection. Inspect the editable history
+states separately in FigCraft. Physical host and tracker qualification remain
+separate.
 
 Redesign the entire Tracker UI and its user journeys around WoTEx Lab's visual
 and interaction system. Replace the current navigation, page hierarchy, layouts,
@@ -23,8 +24,8 @@ with Svelte 5 islands, Vite and `phoenix_assets`, the same WoTEx visual tokens,
 and the same menu and panel language. Tracker's primary workspace has a geographic
 map behind those controls, where Lab has its graph-paper canvas.
 
-Organize Tracker as its own application in the WoTEx Figma project, reusing the
-existing WoTEx foundations and components. Tracker owns its pages, journeys and
+Keep Tracker in a separate FigCraft document and reuse the WoTEx design
+foundations and components. Tracker owns its pages, journeys and
 geographic components. There is no repository migration, shared UI package
 extraction, dependency on `wotex_lab`, or separate Svelte application.
 
@@ -58,35 +59,18 @@ the interactive subtree, Vite creates its static bundle, and `phoenix_assets`
 resolves that bundle's manifest. These are complementary responsibilities.
 No shared frontend package or production Node process was introduced.
 
-The [Tracker application file](https://www.figma.com/design/oNkOpwmsUvZUyGUrlhZdVD?node-id=1-231)
-has twelve editable screens on `10 Guided journeys`: connection, home, report inspection, movement,
-boundary draft, protection review, applied state, alert investigation, offline
-recovery, first-evidence review, device setup and interrupted-save recovery. It uses native Compact button,
-board-control and icon-button instances, existing variables and floating effects.
-Tracker owns reusable marker, rail and geographic components.
-The file lives in the WoTEx group alongside Lab and Brand. Its application pages
-include `10 Guided journeys`, `20 History and replay` and `90 Tracker components`.
-The history page's last verified inventory contains 17 editable states, including
-automatic map storage, retention and deletion review, with 135 valid links and
-zero invalid destinations. On Guided journeys, the 84 recorded prototype actions
-connect valid destination frames. The original eleven shared component keys and fifteen
-variable keys match the WoTEx originals. Two Tracker map collections supply
-primitive colors and semantic Light/Dark cartographic roles; controls retain
-the original shared WoTEx references.
-Prototype actions connect tasks, map selection and forward/recovery steps.
-Figma geography uses editable vectors and text derived from the same attributed
-Södermalm pack as the application. The temporary Tracker staging page was removed from Lab after verifying the
-transfer; the original Lab pages and foundations remain intact.
-
-Native cross-file transfer preserved the actual remote component and variable
-references. The journey page has 225 component instances and zero image nodes.
-Tracker owns only its marker, rail and geography masters. Code
-Connect publication is not claimed; native component reuse is verified by
-matching source keys, bindings, destination links and a rendered screenshot.
+Use the [FigCraft workspace](#figcraft-workspace) for connection, location,
+report inspection, movement, boundary drafting and confirmation, protection,
+alert investigation, offline recovery, first evidence, setup and interrupted
+save recovery. Tracker owns the map markers, tool rail, geographic background
+and history components. Keep the streets, buildings, water and labels editable.
+The [original handoff](../evidence/implementation.md) records the first
+cross-file transfer and the keys used at the time. Recheck the local library
+and current destinations after design changes.
 
 The map correction replaces the rejected abstract linework with attributed
 Södermalm streets, buildings, parks, waterfronts and names. The application and
-Figma use the same regional dataset. Mercator fitting preserves one projected
+FigCraft use the same regional dataset. Mercator fitting preserves one projected
 scale; metre-based previews are geodesic circles. Label collision culling adapts
 the app to compact screens. Validation counts and current artifact identities
 are maintained in the latest implementation evidence and repository README.
@@ -101,8 +85,8 @@ settings and existing-rule history use disclosures. Invalid geometry removes a
 stale outline. Review locks map edits until Change conditions is chosen. Verified
 definitions retain a solid saved outline; unknown replies retain a distinct
 unknown outline until the receipt is checked. Reconnection recovers the verified
-definition through the operation URL. Figma includes the same recovery path and
-uses the original remote Secondary button variant for alternative actions.
+definition through the operation URL. The FigCraft recovery screen uses the
+shared Secondary button variant for alternative actions.
 Compact editing and review retain their main actions in a sticky footer. Moving
 between task steps restores the panel heading and scroll position; changing a
 field within the current step preserves input focus.
@@ -327,20 +311,39 @@ Retain these semantics throughout:
 - Attribution, coverage, cached age/completeness, units and exact coordinate
   alternatives remain accessible. Offline map content grants no authority.
 
-## Figma organization and shared foundations
+## FigCraft workspace
 
-Use the WoTEx Figma project for the existing
-[Brand Identity](https://www.figma.com/design/R5PCVQOfoJV6rrsJ6ZTSv0),
-[Lab Workbench](https://www.figma.com/design/SudxgeebiNEu33PPIHO229) and a
-Tracker application design file. This is design organization only; Tracker's
-code stays here.
+Open `wotex-tracker/index.html` in the private handoff to browse the saved
+boards offline. Open `wotex-tracker/WoTEx Tracker Application.figcraft` to
+edit the design. Keep the sibling `wotex` folder beside `wotex-tracker`.
+The application document resolves `../wotex/WoTEx Lab.figcraft` relative
+to its own location. `WoTEx Brand.figcraft` holds the artwork separately.
 
-The inspected Lab file has a current
-[Compact system](https://www.figma.com/design/SudxgeebiNEu33PPIHO229?node-id=96-52)
-with 25 component sets, Light/Dark/Contrast semantic modes and native text styles.
-Its [board-menu composition](https://www.figma.com/design/SudxgeebiNEu33PPIHO229?node-id=111-3514)
-is the visual reference for the shared workspace language. Reuse its foundations
-and applicable component instances; Lab experiment bodies remain Lab-specific.
+| Page | Start here | Also check |
+| --- | --- | --- |
+| `10 Guided journeys` | Connect a tracker or find and inspect a report | Boundary review, alerts, offline state, setup and interrupted save |
+| `20 History and replay` | Explore a day and replay movement | Automatic storage, retention, deletion review, explicit gaps and denied access |
+| `90 Tracker components` | Map marker, rail and geographic background | Calendar, timeline row, marker and replay controls |
+
+Start with `A5 — Board menu` on Lab's canvas page and `07 Compact system`
+for the shared workspace language. The local library provides controls, icons,
+brand artwork and variables. Keep Lab experiment bodies out of Tracker.
+Use the Tracker UI package's `assets` directory as the source root when
+inspecting Button and IconButton examples. Their `$lib` imports must resolve to
+the copied Tracker components. Use the actual Svelte contract and choose a
+supported icon and accessible name for the action.
+
+### Review a library update
+
+Copy both folders to a new private location. Open the copy and confirm the
+library path, version and available updates. Reject an unresolved reference,
+unknown revision or unexpected library change. Apply only the reviewed change
+to the copy. Reopen it and compare the affected component properties,
+text, fixed widths, theme assignments, map layers, links and exports.
+Exercise the relevant hotspots and recovery paths. Keep the prior file pair
+and its checks until the new pair passes. An exported HTML preview covers
+only supported interactions. Confirm exact report selection, storage, access
+and lifecycle behavior in the application.
 
 There is an important token trap. Older `WoTEx semantic colour` and `WoTEx
 geometry` collections coexist with the current `Compact` collections. The older
@@ -350,22 +353,15 @@ Collection identity and resolved values must be checked, not just variable names
 The compact palette matches the main current code roles, but additional compact
 roles, geometry and typography still need an explicit source mapping.
 
-The Button Code Connect lookup returned no mapping. Cross-file subscription and
-importability of the WoTEx components/variables also need verification; the
-presence of local masters is not proof of a usable published library.
+### Extend a journey
 
-Set up the Tracker file in this order:
-
-1. Establish the existing compact foundations as the design source for Tracker.
-   Verify cross-file component and variable imports before building screens.
-   Keep original component keys and Lab instances intact. If publication is
-   unavailable, create clearly named Tracker pages in the existing design file
-   as a temporary way to retain real instances; do not make detached foundation
-   copies and call them shared.
+1. Confirm the shared component and variable bindings. Preserve the existing
+   main references. If the library is missing, restore the matching pair of
+   files before accepting a design change.
 2. Reuse the compact variable collections and existing text/effect styles.
    Record their mapping to the copied code tokens and component APIs. Treat
    System as an application preference resolving to Light/Dark, rather than
-   inventing a conflicting Figma palette. Preserve older/archive collections.
+   inventing a conflicting palette. Preserve older/archive collections.
 3. Add Tracker-owned components for asset markers, uncertainty, route gaps,
    geofence overlays, coverage/attribution and geographic controls. Compose the
    existing Status, menu, inspector, dialog, field and chart families around
@@ -379,13 +375,13 @@ Set up the Tracker file in this order:
    and compact representatives, all three visual themes, keyboard/focus states
    and touch layouts. Reuse the actual logo/icon masters and editable geographic
    layers. Illustrative geography is labeled as design data.
-6. Map reusable design components to the real copied Svelte/HEEx sources and
-   stories. Add Code Connect templates for supported mappings once those code
-   APIs exist. Do not map a Tracker instance back to a Lab-private source file.
-   Record supported variants and gaps instead of claiming automatic parity.
+6. Map additional reusable components to Tracker's own Svelte and HEEx
+   sources. Keep examples within the supported props and variants. Verify
+   `inspect.code` on actual instances with the Tracker source root. Record
+   unmapped variants and behavior that still requires host tests.
 
 Do not rename, reorganize or overwrite existing Lab journey pages as part of the
-Tracker setup. The foundation copy in code and shared instances in Figma are
+Tracker setup. The foundation copy in code and shared instances in FigCraft are
 different reuse mechanisms, and both need visual comparison against their
 selected baseline.
 
@@ -394,7 +390,7 @@ selected baseline.
 | Step | Deliverable | Required proof before continuing |
 | --- | --- | --- |
 | 1 Define the new product journeys | Freeze Lab copy inputs; audit capabilities behind all 28 routes; define task outcomes and new information architecture; resolve token mappings and affected contracts | A task-to-capability matrix and explicit replacement journeys without inherited page-structure constraints |
-| 2 Design Tracker in Figma | Shared compact foundations, the map workspace and redesigned end-to-end journeys with adverse states | Imported instances/variables remain connected; prototypes establish navigation and task completion; representative theme/size screenshots pass review |
+| 2 Design Tracker in FigCraft | Shared compact foundations, the map workspace and redesigned end-to-end journeys with adverse states | Imported instances/variables remain connected; prototypes establish navigation and task completion; representative theme/size screenshots pass review |
 | 3 Copy frontend foundations | Tracker-owned tokens, controls, shell, islands, Vite and Phoenix Assets configuration in the existing UI package | Production assets load locally; token values match; copied component stories and relevant keyboard/lifecycle tests pass; headless consumers stay independent |
 | 4 Build the first complete path | Map background, shared menus/rail, asset selection, inspector, deep link and Back/Forward | One admitted fixture works through those steps; the camera persists across panel changes; missing-position and missing-map states are explicit |
 | 5 Implement the remaining redesigned journeys | Routes/trips, protection, analytics, provisioning, evidence and administration tasks following the new flows | Each task reaches its intended outcome; the capability matrix covers all required behavior, including authority, validation, export and operation recovery |
@@ -416,7 +412,7 @@ Run the copied frontend source/type/build checks and Elixir-owned browser
 journeys; keep production asset size and rendering budgets explicit for Pi and
 the iPhone WebView. Do not claim native-device performance from a desktop run.
 
-After the journey and Figma design pass, the first implementation change should
+After the journey and FigCraft design pass, the first implementation change should
 establish the asset build and copied shell/tokens with a complete redesigned
 map-and-inspector journey. This makes the common visual language and geographic
 workspace reviewable before implementing the remaining redesigned tasks.

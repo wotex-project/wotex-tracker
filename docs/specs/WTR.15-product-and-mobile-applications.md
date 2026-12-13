@@ -212,7 +212,7 @@ the existing router and workspace; retain its deep links and native forms.
 Public documentation may be static content. Each applicable family includes
 entry/list, detail/evidence, preparation/review, result/history and recovery,
 plus loading, empty, stale, partial, denied and unavailable states. A route file,
-fixture, screenshot or Figma frame is not live acceptance.
+fixture, screenshot or FigCraft frame is not live acceptance.
 
 | Surface | Required pages/views | Scope and journey |
 |---|---|---|
@@ -303,10 +303,11 @@ eligible reports within a segment, explicitly labelled as an estimate. That
 transient position MUST NOT enter recordings, exports or protection evaluation.
 Pause/resume, reduced motion and camera behavior follow WTR.17.
 
-Organize Tracker's own journey pages in the WoTEx Figma workspace using the
-existing components and variables. Local unpublished foundations may be reused
-in clearly named Tracker pages in the existing design file; do not detach them
-or represent local reuse as a published cross-file library.
+Keep Tracker's [FigCraft journey pages](../plans/lab-frontend-and-figcraft.md#figcraft-workspace)
+in their own application file. Reuse the local WoTEx components and
+variable collections. Keep the reference to the library when copying the
+workspace. Never substitute detached artwork for shared instances or claim
+hosted publication from local reuse. The UI package owns its source copies.
 
 Every profile carries one explicit presentation envelope: current resource and
 revision, selected map/table item, viewport, filters, drafts, focus and history;
