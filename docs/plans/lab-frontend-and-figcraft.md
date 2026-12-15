@@ -1,8 +1,8 @@
 # Tracker UI and journey redesign with WoTEx Lab
 
-Status: workspace and journey refactor implemented; follow-ups reconciled 2026-10-25.
-Design contract version: 0.6.0. Dated baseline verification remains below;
-the latest gate run and artifact identities are in the implementation evidence.
+Design contract 0.7.0 covers the workspace, movement and protection changes.
+See the [implementation ledger](../evidence/implementation.md#tracker-workspace-and-journey-review--2026-12-15)
+for the browser review and open checks. The October baseline is recorded below.
 
 Route recording and timed replay were completed in the subsequent implementation slice. The
 [route specification](../specs/WTR.17-route-recording-history-and-replay.md) and
@@ -321,9 +321,23 @@ to its own location. `WoTEx Brand.figcraft` holds the artwork separately.
 
 | Page | Start here | Also check |
 | --- | --- | --- |
+| `Browse tasks` | Choose a task and a screen width | Use Steps to return to the same task |
+| `01 Workspace` | Sign in and select a tracker | Open the board menu, review setup and inspect map storage |
+| `02 History` | Choose a day and replay movement | Inspect a report, check a gap and compare trips |
+| `03 Protection` | Prepare a heartbeat rule | Review the threshold, arming, owner presence and alerts |
+| `04 Insights` | Review readings | Open a saved view and compare dashboards |
+| `05 Administration` | Inspect operations and activity | Check access, privacy, removal review and safety |
+| `Library · Interface icons` | Inspect vector marks | Check map strokes and marker layers at each size |
 | `10 Guided journeys` | Connect a tracker or find and inspect a report | Boundary review, alerts, offline state, setup and interrupted save |
 | `20 History and replay` | Explore a day and replay movement | Automatic storage, retention, deletion review, explicit gaps and denied access |
 | `90 Tracker components` | Map marker, rail and geographic background | Calendar, timeline row, marker and replay controls |
+
+Compare `Review/index.html` with the editable task frames. The gallery shows
+the browser. The prototype uses an illustrative street grid and a navigation
+strip below the screen. Next and Previous move between examples. They never
+apply a rule, delete data or send a device command. Check state flags text
+such as “unavailable” for review, including expected gaps. Verify what happened
+in the browser before treating that flag as an error.
 
 Start with `A5 — Board menu` on Lab's canvas page and `07 Compact system`
 for the shared workspace language. The local library provides controls, icons,
@@ -439,7 +453,7 @@ workspace reviewable before implementing the remaining redesigned tasks.
 - Service: full gate passed with 398 checks (396 tests, two properties), 95.2% line coverage. Bandit 1.13.1 and Thousand Island 1.6.0 replace the obsolete pins; old advisory exceptions were removed.
 - Presentation hosts: 48 browser-host tests, 56 Nerves kiosk host tests and 94 mobile tests passed. Mobile used Elixir 1.20.4 / OTP 29.1.2.
 - Browser: desktop and 390×844 compact map/sheet reviewed; map pan then marker selection, persistent navigation, map boundary placement, radius edit, review, retained conditions and explicit save exercised on a disposable local tracker.
-- Figma: separate Tracker file in WoTEx folder 676734219; eleven editable frames, 76 valid prototype links, source component/variable keys retained, original Lab staging page removed.
+- The first Tracker document contained eleven editable frames and 76 valid prototype links. It retained the original component and variable keys. The temporary Lab page was removed.
 
 Physical tracker/Pi/iPhone qualification, provider acceptance, public releases and
 Code Connect publication were not part of these local checks. Existing external

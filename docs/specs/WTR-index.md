@@ -40,6 +40,11 @@ bounded to its original baseline. Start with the
 [capability map](WTR.11-refpath-integration.md#agent-capability-map) and
 [complete journeys and surfaces](WTR.15-product-and-mobile-applications.md#agent-led-journeys-and-required-surfaces).
 
+For the browser and editable design, use the [task directory](../plans/lab-frontend-and-figcraft.md#figcraft-workspace)
+and [review record](../evidence/implementation.md#tracker-workspace-and-journey-review--2026-12-15).
+They cover the mounted application. Agent-led and physical host work remains
+on the separate delivery tracks above.
+
 The language policy in WTR.13 also applies to every contract. For this greenfield
 product, Zig is the default language for bounded standalone native code and
 generated C-ABI surfaces where it is demonstrably safer and simpler. Platform

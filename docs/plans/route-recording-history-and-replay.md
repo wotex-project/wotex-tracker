@@ -105,7 +105,11 @@ evidence and are not inferred from this local slice.
 
 Delivery uses schema 10, explicit one-capture legacy restoration, indexed public
 report anchors, report-count daily availability and map scene v4. The October
-review of `20 History and replay` in Figma recorded 17
+review of `20 History and replay` recorded 17
 editable states, including automatic map storage, retention and deletion review.
-See the dated evidence entry for executed commands, fixtures and practical
-limits; these checkmarks do not qualify physical tracker or native host behavior.
+In [FigCraft](lab-frontend-and-figcraft.md#figcraft-workspace), open
+`02 History` and choose **Inspect a day** or **Replay movement**. Follow a
+segment to its exact report, then go back. The current step should change
+from Review movement to Inspect reports and back. Compare the day without
+reports with a gap inside a recorded day. See the [review record](../evidence/implementation.md#tracker-workspace-and-journey-review--2026-12-15)
+for coverage and limits. Physical tracker and native host checks remain separate.

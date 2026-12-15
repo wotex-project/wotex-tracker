@@ -6180,7 +6180,7 @@ firmware, SIM, Swedish carrier, physical SMS/TCT write, live IMEI packet, modem
 ACK, sleep/wake, offline buffer, recovery or BLE behavior was exercised or
 claimed.
 
-## Lab-style Tracker workspace and Figma organization — 2026-10-24
+## Lab-style Tracker workspace and design organization — 2026-10-24
 
 Tracker now centers on one selected device in a persistent geographic workspace.
 The copied Lab foundations live in `packages/tracker_ui`; no shared UI package
@@ -6196,9 +6196,8 @@ Success exits draft mode; a saved service rule is not a claim of hardware contac
 or a notification. Exact positions, route gaps, offline cache labels, evidence
 provenance, authorization and recoverable receipts remain available.
 
-`02 WoTEx Tracker — Application` (original node `1:231`) was in the WoTEx
-Figma group `676734219`,
-alongside Lab and Brand. Its two pages contain eleven editable journey frames
+`02 WoTEx Tracker — Application` (original node `1:231`) was grouped with the other
+WoTEx documents alongside Lab and Brand. Its two pages contain eleven editable journey frames
 and Tracker-owned components. Native transfer preserved eleven original shared
 component keys and fifteen shared variable keys as remote references. The file
 contains 216 component instances, zero raster-image nodes and 76 prototype links
@@ -6243,7 +6242,7 @@ on compact screens. Light, Dark and compact attribution placement were reviewed.
 A CSS specificity correction lets an explicit workspace appearance override the
 outer system theme without changing copied WoTEx token values.
 
-The Tracker Figma file contains editable vectors and text derived from this same
+The Tracker design file contains editable vectors and text derived from this same
 dataset. All eleven journey frames use the corrected background master. Three
 boundary frames now use equal 321.43 px axes for their 250 m previews, with shared
 semantic map ink and native radius captions. The map has 28 primitive color
@@ -6286,7 +6285,7 @@ the heading on step changes. Ordinary field edits keep their input focus. Task
 navigation remains available after the guided operation finishes. Operation
 recovery, existing definitions and alerts remain accessible.
 
-Figma now has twelve editable journey frames and 84 prototype links with valid
+The design file now has twelve editable journey frames and 84 prototype links with valid
 destinations. The new interrupted-save screen is
 `Recover an interrupted save` (original node `17:12593`).
 Its shared Compact buttons retain native remote references, including the
@@ -6305,7 +6304,7 @@ Browser review exercised typed valid/invalid radii, map-handle resizing from
 The compact 390×844 review kept its actions visible. The heading received focus
 with panel scroll zero on review; typing retained focus on the radius field.
 The final disposable 250 m definition reloaded with the same coordinates and a
-verified saved outline. Figma draft and recovery compositions were rendered and
+verified saved outline. The draft and recovery compositions were rendered and
 reviewed after their text, handle and button hierarchy updates.
 
 ## Route specification and map controls — 2026-10-24
@@ -6321,7 +6320,7 @@ epochs, a separate v2 history boundary, explicit reported-time presentation,
 guided history, timed exact-report playback and negative acceptance cases. Its
 known-answer fixture and counts are specification expectations, not executed
 route-archive evidence. The affected service/application/host catalogue axes
-are reopened; the new archive, player and Figma history variants remain pending.
+are reopened; the new archive, player and design history variants remain pending.
 
 Separately completed the map/control corrections: concentric tracker symbols
 are centred on their geographic coordinate; subdued cartographic roles replace
@@ -6356,7 +6355,7 @@ popup were reviewed. Screenshots were saved locally as
 
 These checks establish the corrected controls/map and documentation integrity.
 They do not establish acceptance of the unimplemented recording archive,
-versioned history API, timed player or new Figma history states.
+versioned history API, timed player or new design history states.
 
 ## Recorded history and exact-report replay — 2026-10-24
 
@@ -6427,7 +6426,7 @@ zero native selects, no horizontal overflow and no captured JavaScript errors.
 Screenshots: `/tmp/tracker-history-desktop-2026-10-24.png` and
 `/tmp/tracker-history-compact-2026-10-24.png`.
 
-Updated the separate Tracker Figma file
+Updated the separate Tracker design file
 in WoTEx. `20 History and replay` contains 14 editable states: day, selection,
 playing/paused, exact report, explicit gap, empty, trusted-clock unavailable,
 offline, revoked, calendar and compact/medium/expanded representatives. The
@@ -6439,9 +6438,7 @@ geometry uses the development fixture's actual 8/7/8 eligible report samples
 and leaves the missing-report break open. The original movement entry frame
 `1:264` remains stable and now uses this composition. Desktop and compact
 renders were inspected; the final compact replay uses small secondary controls
-and a primary Play action. Local Figma renders are
-`/tmp/tracker-history-figma-desktop.png` and
-`/tmp/tracker-history-figma-compact.png`.
+and a primary Play action. The review covered desktop and compact renders.
 
 Catalogue development/local-acceptance axes are reconciled to this executed
 source slice. Physical tracker/carrier, Pi touch/display, real iPhone lifecycle,
@@ -6537,15 +6534,12 @@ validated. Final screenshots include
 `/tmp/tracker-live-history-settings-compact-final-2026-10-25.png` and
 `/tmp/tracker-live-map-storage-final-2026-10-25.png`.
 
-The separate Tracker Figma file in WoTEx now has 17 editable history states.
+The separate Tracker design file in WoTEx now has 17 editable history states.
 Added automatic map storage (`54:30802`), retained-history settings (`54:32089`)
 and deletion review (`54:33376`) using copied WoTEx component/token references,
 Inter text and editable map geometry. The page has no overlapping top-level
-frames and 135 valid prototype links with zero invalid links. Final renders are
-`/tmp/tracker-figma-map-storage-2026-10-25.png`,
-`/tmp/tracker-figma-history-settings-2026-10-25.png` and
-`/tmp/tracker-figma-history-delete-2026-10-25.png`; node provenance is recorded in
-`/tmp/tracker-live-figma-final-2026-10-25.json`. No shared UI package was extracted.
+frames and 135 valid prototype links with zero invalid links. The local review covered all three renders
+and recorded the source nodes above. No shared UI package was extracted.
 
 Catalogue development/local-acceptance statuses describe this executed source
 slice. Deletion does not purge retained operational evidence, backups, already
@@ -6719,7 +6713,7 @@ catalogue, application and route contracts, map-pack/cache descriptions, positio
 guide, software/journey plans, source provenance, host READMEs and hardware
 ledger. Completed live projection, automatic world-map caching, retained route
 management, smooth visual replay and the container tracker are described as
-delivered software. Figma inventories distinguish twelve Guided journey states
+delivered software. The design inventories distinguish twelve Guided journey states
 from the seventeen last-verified History states. Earlier baseline reviews,
 command counts and artifact receipts remain explicitly historical.
 
@@ -6784,7 +6778,7 @@ Vite retains its informational runtime-icon resolution and large lazy MapLibre
 vendor-chunk notices; the build and configured frontend checks pass.
 
 The current receipt supersedes older local gate counts for this working tree.
-It does not refresh earlier browser/Figma reviews, release/iOS/firmware builds,
+It does not refresh earlier browser and design reviews, release/iOS/firmware builds,
 QEMU boots, physical tracker/radio/carrier/Pi/iPhone qualification, public-provider
 acceptance, signing or distribution evidence. Those retain their independently
 tracked status and require their own execution.
@@ -6822,3 +6816,36 @@ file digests, node mappings and comparison details stay in the private handoff.
 These checks cover saved design structure, local reuse and exports. They do
 not renew interactive playback, application tests, browser, simulator,
 hardware, provider or distribution evidence.
+
+## Tracker workspace and journey review — 2026-12-15
+
+The selected tracker now leads with the last report and four tasks. The
+compact map tool rail clears the Maps button. Asset tabs expose the current
+screen. The history test follows a report and checks the current step on
+return. The protection test checks that an hour reads “3600 seconds” before
+confirmation.
+
+The local browser review covered 29 mounted page patterns and 11 additional
+states at 1440, 768 and 390 CSS pixels. All 120 synthetic examples loaded
+without uncaught page errors or horizontal page overflow. The gallery includes
+the menu, map storage, a date with no reports, a gap inside a day, report
+inspection and a heartbeat draft and review. Eight examples flag language
+about unavailable information for inspection. A rendered route alone cannot
+establish that a service operation completed.
+
+Open [the FigCraft directory](../plans/lab-frontend-and-figcraft.md#figcraft-workspace)
+to compare the browser captures with the editable examples. FigCraft CLI 0.20.0
+reopened the Tracker document with its sibling Lab library and reported no
+pending updates or library errors. The review preserved the original page
+flows and interactions, checked all eleven new starts and followed one link
+per task in Play. Two earlier links outside their frames remain available by
+caption in the offline player. The gallery, browser player and all 373 files
+in the Tracker inventory passed their local checks.
+
+The frontend check passed. The UI package check used a disposable copy with
+the same changed source and built files. All 252 tests passed, as did
+formatting, compilation, Credo, Dialyzer, documentation, licenses and archive
+checks. The stack language check passed in the checkout. The Hex audit
+reported advisories in the existing dependencies, so the complete package
+gate remains open. This review used synthetic records. It did not exercise
+a physical tracker, Pi display, iPhone, carrier or distribution build.

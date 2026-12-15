@@ -276,6 +276,12 @@ context without starting playback or asserting an unproven alert location.
 URL state includes Thing, UTC day, basis, optional alert context and
 selected public report/segment; opaque service cursors stay server-side.
 
+The step indicator follows the panel being read. Opening an exact report
+sets **Inspect reports** as the current step. Back to movement restores
+**Review movement**. Keep exactly one `aria-current="step"` in the indicator.
+A report with no usable position remains inspectable. Do not join the
+segments on either side of the gap.
+
 | Panel level | Contents and behavior |
 | --- | --- |
 | History | Date heading, previous/next day, Today/date picker, recording explanation, clock badge, chronological movement rows and explicit gaps. Days with data are discoverable. |

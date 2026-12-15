@@ -292,6 +292,14 @@ SvelteFlow canvas: this application follows one selected device.
 The map's route-history panel has its own space requirement: below 1040 CSS px
 it docks below the map; at 1040 CSS px and above it occupies the side panel.
 
+Keep the selected tracker, latest report time and next actions visible together.
+Show extra tracker details on request. The active asset tab must expose
+`aria-current="page"`. The Maps button, tool rail and map controls must each
+have an unobstructed target when the map sits above the task panel.
+Keep field hints smaller than labels and align them with the field edge.
+The protection review must show the entered whole seconds without rounding
+or exponential notation. Changing conditions returns to the editable draft.
+
 Copy WoTEx Lab's controls, compact tokens, icon/brand assets and menu language
 into the existing Tracker UI package. Do not extract a shared package or move
 Tracker into the WoTEx repository. The geographic map replaces Lab's grid.
