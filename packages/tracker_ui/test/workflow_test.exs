@@ -4632,6 +4632,7 @@ defmodule Wotex.Tracker.UI.WorkflowTest do
     view |> element("button", "Prepare rule") |> render_click()
     assert_patch(view)
     view |> form("#rule-definition", rule: %{kind: "heartbeat"}) |> render_submit()
+    assert has_element?(view, "dd", "3600 seconds")
     assert workspace_scene(view)["mode"] == "inspect"
     assert workspace_scene(view)["boundary"] == nil
 

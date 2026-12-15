@@ -66,7 +66,7 @@
     "name": "rolldown-runtime"
   },
   "assets/app.js": {
-    "file": "built/tracker-CxLIr0Yz.js",
+    "file": "built/tracker-VVt3dh65.js",
     "name": "app",
     "src": "assets/app.js",
     "isEntry": true,
@@ -77,7 +77,7 @@
       "_maplibre-DEjCDmhS.js"
     ],
     "css": [
-      "built/tracker-4cEHfvz5.css"
+      "built/tracker-Dh6o5iDI.css"
     ],
     "assets": [
       "built/maplibre-gl-worker-BWso-Bu4.js",

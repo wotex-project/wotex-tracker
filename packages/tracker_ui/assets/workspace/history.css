@@ -131,9 +131,10 @@ button.history-replay-button { width: 28px; height: 28px; min-height: 28px; padd
 .history-alert-context span { color: var(--wotex-semantic-color-muted); }
 
 @container tracker-workspace (max-width: 1039px) {
-  .tracker-task:has(.tracker-history) .tracker-journey { padding-bottom: 8px; margin-bottom: 8px; }
-  .tracker-task:has(.tracker-history) .tracker-journey p,
-  .tracker-task:has(.tracker-history) .tracker-journey ol,
+  .tracker-task:has(.tracker-history) .tracker-journey { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .tracker-task:has(.tracker-history) .tracker-steps { margin: 0; font-size: 11px; }
+  .tracker-task:has(.tracker-history) .tracker-steps li { padding: 0; border: 0; white-space: nowrap; color: var(--muted); }
+  .tracker-task:has(.tracker-history) .tracker-steps li:not([aria-current]),
   .tracker-history .history-heading .eyebrow,
   .tracker-history .history-recording { display: none; }
   .tracker-history .history-heading { margin-bottom: 8px; }

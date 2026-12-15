@@ -27,6 +27,7 @@
 .tracker-world-map.visible { visibility: visible; }
 .tracker-geography > svg { position: relative; }
 .tracker-map-library { position: absolute; z-index: 3; left: 76px; top: 76px; }
+.tracker-map-library:has(.tracker-map-library-panel) { z-index: 25; }
 .tracker-map-library-panel { width: min(340px, calc(100vw - 100px)); max-height: 65dvh; overflow: auto; margin-top: 8px; padding: 16px; border: 1px solid var(--wotex-semantic-color-border); border-radius: 6px; background: var(--wotex-semantic-color-surface); color: var(--wotex-semantic-color-text); box-shadow: 0 8px 28px #0002; font-size: 12px; }
 .tracker-map-library-panel p { margin: 10px 0; }
 .tracker-map-library-panel .wl-button { margin: 4px 4px 4px 0; }
@@ -37,7 +38,8 @@
 .history-management { padding: 12px 0; border-bottom: 1px solid var(--wotex-semantic-color-border); font-size: 12px; }
 .history-management form { display: grid; gap: 8px; margin: 12px 0; }
 @container tracker-workspace (max-width: 599px) {
-  .tracker-map-library { left: 16px; top: 76px; }
+  .tracker-map-library { left: 72px; top: 68px; }
+  .tracker-map-library-panel { width: min(320px, calc(100vw - 88px)); max-height: calc(100dvh - 128px); }
   .tracker-world-map-status { left: 12px; top: calc(48dvh - 26px); bottom: auto; max-width: calc(100% - 24px); }
 }
 .geography-water_area { fill: var(--map-water); stroke: none; }

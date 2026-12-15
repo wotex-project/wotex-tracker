@@ -33,11 +33,6 @@ button:disabled { opacity: .65; cursor: wait; }
 button.secondary, .button.secondary { background: var(--wotex-semantic-color-surface); color: var(--green); }
 button.text-button { border: 0; background: none; color: var(--ink); padding: 4px; }
 
-:focus-visible {
-  outline: 3px solid var(--wotex-semantic-color-border);
-  outline-offset: 4px;
-}
-
 button + button { margin-left: .5rem; }
 
 .topbar {
@@ -62,7 +57,6 @@ button + button { margin-left: .5rem; }
   padding: 2.5rem clamp(1rem, 4vw, 3rem) 5rem;
 }
 .narrow { max-width: 900px; }
-.sign-in { max-width: 580px; margin: 5rem auto; padding: 0 1.5rem; }
 
 .eyebrow {
   text-transform: uppercase;
@@ -118,9 +112,9 @@ h3 { text-transform: capitalize; font-size: .9rem; font-weight: 650; margin: 0; 
   margin: 1rem 0;
 }
 
-.notice { color: var(--wotex-semantic-color-border); }
+.notice { color: var(--ink); }
 #connection-status { margin: 0; }
-label { display: block; font-weight: 650; margin: 1rem 0 4px; }
+label { display: block; font-weight: 500; margin: 12px 0 4px; line-height: 16px; }
 
 input:not([type=checkbox]), select {
   width: 100%;
@@ -325,5 +319,4 @@ td ul { margin: 0; padding-left: 1rem; }
   }
   .workspace { padding-top: 1.5rem; }
   .map-first-workspace { padding-top: .75rem; }
-  .sign-in { margin: 2.5rem auto; }
 }

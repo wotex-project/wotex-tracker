@@ -62,8 +62,7 @@ defmodule Wotex.Tracker.UI.ProtectionLive do
         <div>
           <h1>Tracking rules</h1>
           <p>
-            Status is the service's latest committed deterministic evaluation. It is not live
-            device connectivity. This page cannot change, arm or acknowledge a rule.
+            Last recorded evaluations. Open a rule for details.
           </p>
         </div>
         <button class="secondary" phx-click="refresh">Refresh</button>

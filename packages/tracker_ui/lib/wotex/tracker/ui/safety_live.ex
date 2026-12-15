@@ -15,8 +15,8 @@ defmodule Wotex.Tracker.UI.SafetyLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <main id="main" class="workspace narrow">
-      <p class="eyebrow">Safety</p>
+    <main id="main" class="workspace tracker-reader">
+      <a class="reader-return" href="/">← WoTEx Tracker</a>
       <h1>Tracking safety and limitations</h1>
       <section class="panel" aria-labelledby="unwanted-tracker-title">
         <h2 id="unwanted-tracker-title">Not an unwanted-tracker detection network</h2>

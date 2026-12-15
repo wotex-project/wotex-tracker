@@ -177,7 +177,10 @@ defmodule Wotex.Tracker.UI.DesignSystem do
     }
     .wotex-lab[data-wotex-design-system] :focus-visible {
       outline: 2px solid var(--wotex-semantic-color-focus);
-      outline-offset: 3px;
+      outline-offset: 2px;
+    }
+    .wotex-lab[data-wotex-design-system] :is(input, select, textarea):focus-visible {
+      outline-offset: -2px;
     }
     """
   end

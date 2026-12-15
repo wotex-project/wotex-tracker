@@ -192,7 +192,6 @@ defmodule Wotex.Tracker.UI.AssetLive do
   def render(assigns) do
     ~H"""
     <main id="main" class="workspace">
-      <a href="/">← All assets</a>
       <p class="eyebrow">Asset details</p>
       <div class="heading">
         <h1>{if @enrollment, do: @enrollment["title"], else: "Asset unavailable"}</h1>

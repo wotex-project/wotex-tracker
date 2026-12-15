@@ -6,7 +6,6 @@ button, .button { border-radius: 4px; border: 1px solid var(--wotex-semantic-col
 button.secondary, .button.secondary, .wl-button[data-wotex-variant="secondary"] { background: var(--wotex-semantic-color-surface); color: var(--wotex-semantic-color-text); }
 button:disabled { cursor: not-allowed; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--wotex-semantic-color-focus); outline-offset: 3px; }
 input:not([type=checkbox]), select, textarea { min-height: 28px; border: 1px solid var(--wotex-semantic-color-control-border); border-radius: 4px; background: var(--wotex-semantic-color-surface); color: inherit; padding: 5px 8px; }
 .tracker-workspace { position: relative; height: 100dvh; overflow: hidden; container: tracker-workspace / inline-size; --ink: var(--wotex-semantic-color-text); --muted: var(--wotex-semantic-color-muted); --paper: var(--wotex-semantic-color-canvas); --line: var(--wotex-semantic-color-border); --green: var(--wotex-semantic-color-text); }
 #workspace-map, #workspace-map-island, .tracker-map-fallback, .tracker-geography { position: absolute; inset: 0; }
@@ -29,7 +28,7 @@ button.geography-marker-label { display: block; min-height: 24px; max-width: 140
 .tracker-board-toggle img { object-fit: contain; }
 .tracker-board-toggle > img[alt=""] { display: none; }
 .tracker-board-toggle::after { content: ""; flex: 0 0 14px; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("../../priv/static/icons/chevron-down.svg?no-inline") center / contain no-repeat; mask: url("../../priv/static/icons/chevron-down.svg?no-inline") center / contain no-repeat; }
-.tracker-board-menu { position: absolute; top: 36px; left: 0; width: 220px; padding: 4px; background: var(--wotex-semantic-color-surface); border: 1px solid var(--wotex-semantic-color-border); border-radius: 4px; box-shadow: 0 2px 4px #181d271a; }
+.tracker-board-menu { position: absolute; top: 44px; left: 0; width: min(256px, calc(100vw - 32px)); max-height: calc(100dvh - 72px); overflow-y: auto; padding: 4px; background: var(--wotex-semantic-color-surface); border: 1px solid var(--wotex-semantic-color-border); border-radius: 4px; box-shadow: 0 2px 4px #181d271a; }
 .tracker-board-menu > a, .tracker-board-menu .text-button { display: block; width: 100%; min-height: 28px; padding: 6px 8px; text-align: left; text-decoration: none; border: 0; background: none; color: inherit; border-radius: 3px; }
 .tracker-board-menu > a:hover, .tracker-board-menu .text-button:hover { background: var(--wotex-semantic-color-canvas); }
 .tracker-menu-context { color: var(--wotex-semantic-color-muted); font-size: 11px; padding: 4px 8px 8px; margin: 0; }
@@ -46,17 +45,26 @@ button.geography-marker-label { display: block; min-height: 24px; max-width: 140
 .tracker-task > .workspace { max-width: none; padding: 16px; margin: 0; }
 .tracker-task-close { position: sticky; float: right; top: 6px; margin: 4px 6px 0 0; z-index: 3; width: 24px; height: 24px; text-align: center; line-height: 24px; border-radius: 3px; text-decoration: none; font-size: 18px; background: var(--wotex-semantic-color-surface); }
 .tracker-journey { padding: 12px 36px 12px 16px; border-bottom: 1px solid var(--wotex-semantic-color-border); }
-.tracker-journey p { margin: 4px 0 0; font-size: 11px; color: var(--wotex-semantic-color-muted); }
+.tracker-journey strong { font-size: 13px; font-weight: 600; }
 .tracker-steps { display: flex; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 10px; color: var(--wotex-semantic-color-muted); }
 .tracker-steps li { border-bottom: 2px solid var(--wotex-semantic-color-border); padding: 0 0 5px; flex: 1; }
 .tracker-steps [aria-current=step] { border-color: var(--wotex-semantic-color-text); color: var(--wotex-semantic-color-text); }
-.tracker-subject-nav { display: flex; flex-wrap: wrap; gap: 2px; padding: 8px; border-bottom: 1px solid var(--wotex-semantic-color-border); }
+.tracker-subject-nav { display: flex; flex-wrap: wrap; gap: 2px; padding: 8px 36px 8px 10px; border-bottom: 1px solid var(--wotex-semantic-color-border); }
 .tracker-subject-nav a { padding: 4px 6px; text-decoration: none; border-radius: 3px; }
-.tracker-subject-nav a:hover { background: var(--wotex-semantic-color-canvas); }
-.tracker-task h1 { margin: 0 0 8px; font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: 0; }
-.tracker-task h2, .tracker-task h3 { font-size: 12px; font-weight: 500; }
+.tracker-subject-nav a[aria-current=page], .tracker-subject-nav a:hover { background: var(--wotex-semantic-color-canvas); }
+.tracker-task h1 { margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 22px; letter-spacing: 0; }
+.tracker-task h2, .tracker-task h3 { font-size: 13px; line-height: 18px; font-weight: 600; text-transform: none; }
 .tracker-task .eyebrow { margin: 0 0 4px; font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; }
-.tracker-task .heading { align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.tracker-task .heading { flex-flow: row wrap; align-items: flex-start; gap: 8px 12px; margin-bottom: 12px; }
+.tracker-task .heading > :first-child { flex: 1 1 192px; min-width: 0; overflow-wrap: anywhere; }
+.tracker-task .heading > button { margin: 0; }
+.tracker-task .heading > :first-child p { font-size: 11px; line-height: 16px; }
+.tracker-task .workspace > a:first-child { display: inline-block; margin-bottom: 12px; }
+.tracker-task .workspace > .eyebrow:first-child { margin-right: 28px; }
+.tracker-task .workspace > .heading:first-child { padding-right: 24px; }
+.tracker-task dt { margin-top: 8px; font-size: 11px; }
+.tracker-task dd { overflow-wrap: anywhere; }
+.tracker-task :is(input, textarea, select) + .muted { display: block; margin: 4px 0 0; font-size: 11px; line-height: 16px; text-align: left; }
 .tracker-task .heading p { color: var(--wotex-semantic-color-muted); line-height: 1.5; margin: 4px 0 0; }
 .tracker-task .cards { display: block; margin: 8px 0; }
 .tracker-task .card { padding: 12px 0; background: none; border: 0; border-radius: 0; border-top: 1px solid var(--wotex-semantic-color-border); }
@@ -73,8 +81,11 @@ button.geography-marker-label { display: block; min-height: 24px; max-width: 140
 .tracker-task .notice { border: 1px solid var(--wotex-semantic-color-border); border-left: 2px solid var(--wotex-semantic-color-text); background: var(--wotex-semantic-color-canvas); color: inherit; padding: 8px; }
 .tracker-task .position { border: 0; padding: 8px 0; background: none; }
 .tracker-task .coordinates { font-size: 14px; }
-.tracker-task .asset-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.tracker-task table { min-width: 32rem; font-size: 11px; }
+.tracker-task .asset-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr)); gap: 6px; }
+.tracker-task .asset-actions a { display: flex; align-items: center; justify-content: center; text-align: center; }
+.tracker-task table { min-width: 0; font-size: 11px; overflow-wrap: anywhere; }
+.tracker-task .table-scroll table { min-width: 32rem; }
+.tracker-task td button { white-space: normal; }
 .tracker-task th, .tracker-task td { padding: 8px; }
 .tracker-task .operation { margin-top: 16px; font-size: 11px; color: var(--wotex-semantic-color-muted); }
 .tracker-task details { margin-top: 12px; }
@@ -84,9 +95,15 @@ button.geography-marker-label { display: block; min-height: 24px; max-width: 140
 .tracker-map-controls { position: absolute; bottom: 32px; left: 20px; display: flex; flex-direction: column; gap: 1px; padding: 3px; background: var(--wotex-semantic-color-surface); border: 1px solid var(--wotex-semantic-color-border); border-radius: 4px; }
 .tracker-map-controls button { background: transparent; color: inherit; width: 26px; border: 0; padding: 2px; margin: 0; }
 .tracker-map-attribution { position: absolute; bottom: 8px; left: 20px; max-width: calc(100% - 40px); font-size: 10px; color: var(--wotex-semantic-color-muted); background: var(--wotex-semantic-color-canvas); }
-.tracker-choice { display: block; margin: 8px 0; padding: 12px; border: 1px solid var(--wotex-semantic-color-border); border-radius: 4px; text-decoration: none; }
-.tracker-choice:hover { border-color: var(--wotex-semantic-color-text); }
-.tracker-choice strong { display: block; font-weight: 500; }
+.tracker-home .tracker-refresh { float: right; margin: 0; }
+.tracker-summary { margin: 0 0 16px; }
+.tracker-summary h1 { font-size: 18px; line-height: 24px; }
+.tracker-summary .muted { margin: 4px 0 0; }
+.tracker-choice { display: block; position: relative; margin: 0; padding: 12px 20px 12px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.tracker-home > .tracker-choice::after { content: "›"; position: absolute; right: 6px; top: calc(50% - 9px); font-size: 18px; color: var(--muted); }
+.tracker-home details.card { margin-top: 0; padding: 4px 0 0; }
+.tracker-choice:hover { background: var(--paper); }
+.tracker-choice strong { display: block; font-size: 13px; font-weight: 500; }
 .tracker-choice span { display: block; margin-top: 4px; color: var(--wotex-semantic-color-muted); font-size: 11px; }
 .tracker-time-review { position: absolute; bottom: 36px; left: 100px; right: 520px; padding: 12px; border: 1px solid var(--wotex-semantic-color-border); border-radius: 4px; background: var(--wotex-semantic-color-surface); }
 .tracker-time-review input { width: 100%; }
@@ -101,13 +118,26 @@ button.geography-marker-label { display: block; min-height: 24px; max-width: 140
 #rule-definition:not(:has(input[value="suspicious_movement"]:checked)) [data-rule-kind="suspicious_movement"] { display: none; }
 .geography-zone { fill: var(--wotex-semantic-color-text); fill-opacity: .04; stroke: var(--wotex-semantic-color-text); stroke-width: 1.5; stroke-dasharray: 6 4; }
 #connection-status { position: fixed; top: 0; right: 0; z-index: 100; font-size: 12px; padding: 6px 12px; background: var(--wotex-semantic-color-surface); color: inherit; border: 1px solid var(--wotex-semantic-color-border); }
-.sign-in { max-width: 360px; margin: 15vh auto; padding: 20px; }
+.sign-in { max-width: 396px; margin: clamp(32px, 12vh, 128px) auto 48px; padding: 24px; font-size: 14px; line-height: 20px; }
+.sign-in h1 { margin: 20px 0 8px; font-size: 24px; font-weight: 600; line-height: 30px; }
+.sign-in p { margin: 0; color: var(--muted); }
+.sign-in #sign-in { margin-top: 24px; }
+.sign-in label { margin: 16px 0 4px; font-size: 13px; }
+.sign-in input:not([type=checkbox]), .sign-in button { width: 100%; min-height: 38px; border-radius: 6px; }
+.sign-in .muted { margin-top: 12px; font-size: 12px; line-height: 16px; }
+.sign-in .notice { margin-top: 12px; color: var(--ink); background: var(--wotex-semantic-color-surface); }
+.tracker-reader { max-width: 816px; padding: 40px clamp(20px, 4vw, 48px); font-size: 15px; line-height: 24px; }
+.tracker-reader .reader-return { color: var(--muted); font-size: 13px; text-decoration: none; }
+.tracker-reader .reader-return:hover { text-decoration: underline; }
+.tracker-reader h1 { margin: 16px 0 20px; font-size: 28px; line-height: 36px; letter-spacing: -.025em; }
+.tracker-reader .panel { padding: 20px 0 0; margin: 24px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+.tracker-reader h2 { margin: 0 0 8px; font-size: 18px; line-height: 26px; }
+.tracker-reader p { margin: 0 0 12px; }
 .tracker-workspace[data-screen=rule_create]:has(#rule-definition, #confirm-protection) .tracker-subject-nav { display: none; }
 .tracker-task .tracker-protection-actions { position: sticky; bottom: 0; z-index: 2; padding: 12px 0; margin-top: 12px; border-top: 1px solid var(--wotex-semantic-color-border); background: var(--wotex-semantic-color-surface); }
 .tracker-task .tracker-protection-actions > button[type=submit] { width: 100%; }
 .tracker-task .tracker-protection-actions p { margin: 8px 0; color: var(--wotex-semantic-color-muted); font-size: 10px; line-height: 15px; }
 .tracker-task .tracker-protection-type { border-bottom: 1px solid var(--wotex-semantic-color-border); padding-bottom: 4px; }
-.sign-in h1 { font-size: 20px; font-weight: 500; }
 .tracker-public-links { display: flex; justify-content: center; gap: 16px; padding: 16px; color: var(--wotex-semantic-color-muted); }
 body:has([data-tracker-workspace]) .tracker-public-links { display: none; }
 @container tracker-workspace (max-width: 599px) {

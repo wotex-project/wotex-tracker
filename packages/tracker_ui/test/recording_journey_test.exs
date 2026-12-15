@@ -214,11 +214,13 @@ defmodule Wotex.Tracker.UI.RecordingJourneyTest do
     |> render_click()
 
     assert_patch(view)
+    assert has_element?(view, ".tracker-steps [aria-current=step]", "Inspect reports")
     assert has_element?(view, "#history-report-title", "Report at 00:00:00")
     assert render(view) =~ "59.3193"
     view |> element("button[phx-click='history:back']") |> render_click()
     assert_patch(view)
     assert has_element?(view, ".history-timeline")
+    assert has_element?(view, ".tracker-steps [aria-current=step]", "Review movement")
     view |> element("button[phx-click='history:export']") |> render_click()
     assert_push_event(view, "download-route-page", %{"content" => content})
     assert Jason.decode!(content)["schema"] == "wtr.recorded-route-page-export.v2"

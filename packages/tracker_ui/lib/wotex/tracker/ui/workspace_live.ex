@@ -336,7 +336,7 @@ defmodule Wotex.Tracker.UI.WorkspaceLive do
           <.link patch="/activity">Activity</.link>
           <.link patch="/access">Access</.link>
           <.link patch="/privacy">Privacy</.link>
-          <.link href="/safety">Safety and documentation</.link>
+          <.link href="/safety">Safety</.link>
           <form id="workspace-appearance" phx-change="workspace:theme">
             <label for="workspace-theme">Appearance</label>
             <Components.select_control id="workspace-theme" name="theme">
@@ -405,16 +405,17 @@ defmodule Wotex.Tracker.UI.WorkspaceLive do
         >
           <.link
             :for={
-              {label, suffix} <- [
-                {"Overview", ""},
-                {"Route", "/route"},
-                {"Trips", "/trips"},
-                {"Protection", "/protection"},
-                {"Statistics", "/analytics"},
-                {"Setup", "/provisioning"}
+              {label, suffix, screen} <- [
+                {"Overview", "", :asset},
+                {"Route", "/route", :route},
+                {"Trips", "/trips", :trip},
+                {"Protection", "/protection", :rule_create},
+                {"Statistics", "/analytics", :analytics},
+                {"Setup", "/provisioning", :provisioning}
               ]
             }
             patch={Presenter.path(:asset, @workspace_subject) <> suffix}
+            aria-current={if @workspace_screen == screen, do: "page"}
           >{label}</.link>
         </nav>
         <%= if @workspace_review do %>
@@ -702,6 +703,9 @@ defmodule Wotex.Tracker.UI.WorkspaceLive do
         []
     end
   end
+
+  defp journey_context(%{workspace_screen: :route, history: %{view: "report"}}),
+    do: %{Journey.context(:route) | current: 3}
 
   defp journey_context(assigns) do
     context = Journey.context(assigns.workspace_screen)

@@ -19,7 +19,6 @@ defmodule Wotex.Tracker.UI.Journey do
            ],
       do: %{
         title: "Connect your tracker",
-        hint: "Choose the device, review its evidence, then finish setup.",
         steps: ["Connect", "Review", "Set up"],
         current: setup_step(screen)
       }
@@ -52,7 +51,6 @@ defmodule Wotex.Tracker.UI.Journey do
       when screen in [:analytics, :dashboard, :dashboard_compare, :dashboard_index],
       do: %{
         title: "Explore its history",
-        hint: "Ask a question, check the data and keep a useful view.",
         steps: ["Choose a question", "Inspect", "Save"],
         current: if(screen == :dashboard, do: 2, else: 1)
       }
@@ -73,9 +71,9 @@ defmodule Wotex.Tracker.UI.Journey do
 
   def progress(assigns) do
     ~H"""
-    <header class="tracker-journey">
-      <strong>{@task.title}</strong><p>{@task.hint}</p>
-      <ol :if={@task.steps != []} class="tracker-steps" aria-label="Journey progress">
+    <header :if={@task.steps != []} class="tracker-journey">
+      <strong>{@task.title}</strong>
+      <ol class="tracker-steps" aria-label="Journey progress">
         <li
           :for={{step, index} <- Enum.with_index(@task.steps, 1)}
           aria-current={if index == @task.current, do: "step"}
@@ -100,7 +98,7 @@ defmodule Wotex.Tracker.UI.Journey do
       <Components.offline_status projection={@projection} />
       <button class="secondary tracker-refresh" phx-click="refresh" aria-label="Refresh tracker">Refresh</button>
       <%= if @device do %>
-        <section class="card">
+        <section class="tracker-summary">
           <p class="eyebrow">Your tracker</p>
           <h1>{@device.title}</h1>
           <p class="muted">
@@ -112,10 +110,10 @@ defmodule Wotex.Tracker.UI.Journey do
             No reported position is available. Your tracker is never placed at a guessed location.
           </p>
         </section>
-        <.link patch={Presenter.path(:asset, @device.id)} class="tracker-choice"><strong>Where is it?</strong><span>Inspect its last report and exact position.</span></.link>
-        <.link patch={Presenter.path(:asset, @device.id) <> "/route"} class="tracker-choice"><strong>Where did it go?</strong><span>Choose a time and review the reports on the map.</span></.link>
-        <.link patch={Presenter.path(:asset, @device.id) <> "/protection"} class="tracker-choice"><strong>Keep it protected</strong><span>Set a boundary or watch for movement and silence.</span></.link>
-        <.link patch="/protection/alerts" class="tracker-choice"><strong>What needs my attention?</strong><span>Investigate alerts and review what happened.</span></.link>
+        <.link patch={Presenter.path(:asset, @device.id)} class="tracker-choice"><strong>Where is it?</strong><span>Last reported position and source</span></.link>
+        <.link patch={Presenter.path(:asset, @device.id) <> "/route"} class="tracker-choice"><strong>Where did it go?</strong><span>History, trips and replay</span></.link>
+        <.link patch={Presenter.path(:asset, @device.id) <> "/protection"} class="tracker-choice"><strong>Keep it protected</strong><span>Boundaries, movement and missed reports</span></.link>
+        <.link patch="/protection/alerts" class="tracker-choice"><strong>What needs my attention?</strong><span>Alerts and review history</span></.link>
         <details class="card">
           <summary>More about this tracker</summary>
           <Components.asset_summary
@@ -168,7 +166,6 @@ defmodule Wotex.Tracker.UI.Journey do
     ~H"""
     <main id="main" class="workspace">
       <h1>Review your protection</h1>
-      <p>Check the conditions and confirm when you are ready.</p>
       <dl>
         <dt>Watch for</dt><dd>{Presenter.rule_kind(@review.input["kind"])}</dd>
         <%= if @review.input["kind"] == "geofence" do %>
@@ -182,7 +179,9 @@ defmodule Wotex.Tracker.UI.Journey do
           <dt>On the boundary</dt><dd>Treat as {@review.parameters["boundary"]}</dd>
         <% end %>
         <%= if @review.input["kind"] == "heartbeat" do %>
-          <dt>Maximum silence</dt><dd>{@review.parameters["maximum_silence_ms"] / 1000} seconds</dd>
+          <dt>Maximum silence</dt><dd>
+            {div(@review.parameters["maximum_silence_ms"], 1_000)} seconds
+          </dd>
         <% end %>
         <%= if @review.input["kind"] == "battery" do %>
           <dt>Low threshold</dt><dd>{@review.parameters["low_threshold"]} V</dd>
