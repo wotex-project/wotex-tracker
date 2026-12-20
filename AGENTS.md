@@ -44,6 +44,7 @@ wrapper contracts or a new validation toolchain for instructions.
 
 ## Local commits
 
+- Limit commit subjects to 70 characters, including the prefix.
 - Use a GitOps/conventional prefix and a natural sentence describing the change.
 - Never include specification or work-package identifiers in commit messages.
 - Never add an AI, agent, tool or bot as a git author, committer or co-author:
