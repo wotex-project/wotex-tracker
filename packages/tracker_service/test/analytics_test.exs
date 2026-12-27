@@ -263,8 +263,11 @@ defmodule Wotex.Tracker.Service.AnalyticsTest do
     GenServer.stop(c.store.pid)
     bulk_history(c.directory, c.scope, c.now, 100_000)
 
-    {store, _} =
-      store(directory: c.directory, credentials: c.credentials, timeout: 10, busy_timeout: 10)
+    {store, _} = store(directory: c.directory, credentials: c.credentials)
+
+    # Retention runs on the writer before the scan. Give it its normal
+    # deadline so this test always exercises cancellation of the reader.
+    store = %{store | analytics: %{store.analytics | timeout: 10, busy_timeout: 10}}
 
     {:ok, spec} = QuerySpec.from_map(query_document("sensor", c.now, c.now + 1, 1))
     assert {:error, :deadline_exceeded} = Store.authorized_analytics(store, access, spec, c.now)
