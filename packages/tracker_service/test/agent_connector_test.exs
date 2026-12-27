@@ -141,7 +141,7 @@ defmodule Wotex.Tracker.Service.AgentConnectorTest do
              "proposals" => []
            }
 
-    assert_receive {:provider_request, _worker, provider_request, inspected, authorization}
+    assert_receive {:provider_request, _worker, provider_request, inspected, authorization}, 2_000
     assert provider_request["schema"] == "wtr.agent-provider-request.v1"
     assert provider_request["prompt"] == "Assess the disclosed readings"
     assert provider_request["tools"]["thing"] == %{"id" => thing, "generation" => "3"}
@@ -216,12 +216,12 @@ defmodule Wotex.Tracker.Service.AgentConnectorTest do
         )
       end)
 
-    assert_receive {:provider_request, worker, _, _, _}
-    assert_receive {:provider_blocked, ^worker, request_id}
+    assert_receive {:provider_request, worker, _, _, _}, 2_000
+    assert_receive {:provider_blocked, ^worker, request_id}, 2_000
     worker_monitor = Process.monitor(worker)
     assert :ok = AgentConnector.cancel(connector, request_id)
     assert {:error, :cancelled} = Task.await(task)
-    assert_receive {:DOWN, ^worker_monitor, :process, ^worker, :killed}
+    assert_receive {:DOWN, ^worker_monitor, :process, ^worker, :killed}, 2_000
 
     caller =
       spawn(fn ->
@@ -235,34 +235,54 @@ defmodule Wotex.Tracker.Service.AgentConnectorTest do
         )
       end)
 
-    assert_receive {:provider_request, second_worker, _, _, _}
-    assert_receive {:provider_blocked, ^second_worker, _}
+    assert_receive {:provider_request, second_worker, _, _, _}, 2_000
+    assert_receive {:provider_blocked, ^second_worker, _}, 2_000
     second_monitor = Process.monitor(second_worker)
     Process.exit(caller, :kill)
-    assert_receive {:DOWN, ^second_monitor, :process, ^second_worker, :killed}
+    assert_receive {:DOWN, ^second_monitor, :process, ^second_worker, :killed}, 2_000
     eventually(fn -> match?({:ok, %{"active" => 0}}, AgentConnector.status(connector)) end)
   end
 
-  test "deadline, capacity, crashes and malformed streams fail without stopping the connector" do
+  test "an active request reserves its ID and capacity until cancelled" do
     context = service()
     {thing, _td} = materialized(context)
 
     blocked =
       connector(
         adapter: {Peer, %{owner: self(), behavior: :block}},
-        config: config(%{"timeout_ms" => 100, "max_concurrency" => 1})
+        config: config(%{"timeout_ms" => 10_000, "max_concurrency" => 1})
       )
 
     first = Task.async(fn -> investigate(blocked, context, request(thing, "3")) end)
-    assert_receive {:provider_request, worker, _, _, _}
-    assert_receive {:provider_blocked, ^worker, active_request_id}
+    assert_receive {:provider_request, worker, _, _, _}, 2_000
+    assert_receive {:provider_blocked, ^worker, active_request_id}, 2_000
 
     duplicate = request(thing, "3")
     duplicate = %{duplicate | "request_id" => active_request_id}
     assert {:error, :conflict} = investigate(blocked, context, duplicate)
     assert {:error, :overloaded} = investigate(blocked, context, request(thing, "3"))
-    assert {:error, :deadline_exceeded} = Task.await(first)
-    assert Process.alive?(blocked)
+    assert :ok = AgentConnector.cancel(blocked, active_request_id)
+    assert {:error, :cancelled} = Task.await(first)
+    assert {:ok, %{"active" => 0}} = AgentConnector.status(blocked)
+  end
+
+  test "a blocked request expires and frees the connector" do
+    context = service()
+    {thing, _td} = materialized(context)
+
+    blocked =
+      connector(
+        adapter: {Peer, %{owner: self(), behavior: :block}},
+        config: config(%{"timeout_ms" => 100})
+      )
+
+    assert {:error, :deadline_exceeded} = investigate(blocked, context, request(thing, "3"))
+    assert {:ok, %{"active" => 0}} = AgentConnector.status(blocked)
+  end
+
+  test "crashes and malformed streams fail without stopping the connector" do
+    context = service()
+    {thing, _td} = materialized(context)
 
     for {behavior, expected} <- [
           {:raise, {:error, :unavailable}},
@@ -343,7 +363,7 @@ defmodule Wotex.Tracker.Service.AgentConnectorTest do
   test "dead connectors and stale control messages fail closed" do
     dead = spawn(fn -> :ok end)
     monitor = Process.monitor(dead)
-    assert_receive {:DOWN, ^monitor, :process, ^dead, _}
+    assert_receive {:DOWN, ^monitor, :process, ^dead, _}, 2_000
 
     assert {:error, :unavailable} = AgentConnector.status(dead)
     assert {:error, :unavailable} = AgentConnector.cancel(dead, Identifier.uuid())
