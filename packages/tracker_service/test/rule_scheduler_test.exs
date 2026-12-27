@@ -192,10 +192,15 @@ defmodule Wotex.Tracker.Service.RuleSchedulerTest do
       )
     end)
 
-    assert {:ok, %{"jobs" => [%{"kind" => "transport_degradation", "due_at" => due_at}]}} =
-             RuleScheduler.snapshot(scheduler)
+    # The store commits before the scheduler handles its own refresh message.
+    due_at = now + 1_081
 
-    assert due_at == now + 1_081
+    eventually(fn ->
+      match?(
+        {:ok, %{"jobs" => [%{"kind" => "transport_degradation", "due_at" => ^due_at}]}},
+        RuleScheduler.snapshot(scheduler)
+      )
+    end)
   end
 
   test "restart rebuilds an elapsed deadline and store loss stops its scheduler" do
