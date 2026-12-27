@@ -156,6 +156,40 @@ defmodule Wotex.Tracker.PositionOrderTest do
     end
   end
 
+  test "only an exact half turn is ambiguous in either direction" do
+    required = policy(%{sequence: :required})
+
+    for modulus <- 3..10 do
+      values = 0..(modulus - 1)
+
+      samples =
+        Map.new(values, fn value ->
+          {value,
+           sample("counter-#{modulus}-#{value}", 1_000, 1_000,
+             sequence: sequence(value, modulus: modulus)
+           )}
+        end)
+
+      for previous <- values, current <- values, previous != current do
+        assert {:ok, result} =
+                 PositionOrder.evaluate(samples[current], samples[previous], required, 1_001)
+
+        clockwise = Integer.mod(current - previous, modulus)
+        opposite = Integer.mod(previous - current, modulus)
+
+        expected =
+          cond do
+            clockwise == opposite -> "sequence_ambiguous"
+            clockwise > opposite -> "sequence_older"
+            current < previous -> "sequence_wrapped"
+            true -> "sequence_advanced"
+          end
+
+        assert result["sequence_relation"] == expected
+      end
+    end
+  end
+
   test "sequence policy makes omission and use deliberate" do
     unsequenced = sample("plain", 1_000, 1_000)
     sequenced = sample("sequenced", 1_000, 1_000, sequence: sequence(1))
