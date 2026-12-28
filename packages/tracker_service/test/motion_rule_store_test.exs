@@ -15,6 +15,39 @@ defmodule Wotex.Tracker.Service.MotionRuleStoreTest do
 
   alias Wotex.Tracker.Service.{RuleTransition, Store}
 
+  test "an ambiguous or older counter updates reception without displacing the durable head" do
+    {store, directory} = store()
+    policy = policy(:required)
+    head = sample("start", 0, now(), 4_294_967_295)
+    baseline = commit_sample(store, policy, nil, head, now())
+
+    tie = sample("tie", 0.0001, now() + 1_000, 2_147_483_647)
+    ambiguous = commit_sample(store, policy, baseline["state"], tie, now() + 1_000)
+    assert ambiguous["order"]["sequence_relation"] == "sequence_ambiguous"
+    assert ambiguous["state"].last_received_sample == tie
+    assert ambiguous["state"].order_sample == head
+
+    late = sample("older", 0.0002, now() + 2_000, 2_147_483_648)
+    older = commit_sample(store, policy, ambiguous["state"], late, now() + 2_000)
+    assert older["order"]["sequence_relation"] == "sequence_older"
+    GenServer.stop(store.pid)
+
+    {reopened, _} = store(directory: directory)
+    assert {:ok, durable} = Store.rule_state(reopened, "workshop", "motion", policy.id)
+    assert {:ok, restored} = MotionTransition.state_from_map(durable["state"])
+    assert restored.last_received_sample == late
+    assert restored.order_sample == head
+
+    # The longest forward step on a 32-bit counter is one short of a half turn.
+    wrapped = sample("wrapped", 0.0003, now() + 3_000, 2_147_483_646)
+    accepted = commit_sample(reopened, policy, restored, wrapped, now() + 3_000)
+    assert accepted["order"]["sequence_relation"] == "sequence_wrapped"
+    assert accepted["state"].order_sample == wrapped
+    assert {:ok, latest} = Store.rule_state(reopened, "workshop", "motion", policy.id)
+    assert {:ok, advanced} = MotionTransition.state_from_map(latest["state"])
+    assert advanced.order_sample == wrapped
+  end
+
   test "pending motion state and trip-start intent commit atomically across restart" do
     {store, directory} = store()
     policy = policy()
@@ -104,14 +137,14 @@ defmodule Wotex.Tracker.Service.MotionRuleStoreTest do
              )
   end
 
-  defp policy do
+  defp policy(sequence \\ :none) do
     {:ok, order_policy} =
       PositionOrder.new(%{
         revision: "motion-order-v1",
         event_time: :trusted_fix,
         future_skew_ms: 0,
         late_window_ms: 10_000,
-        sequence: :none
+        sequence: sequence
       })
 
     {:ok, movement_policy} =
@@ -140,8 +173,10 @@ defmodule Wotex.Tracker.Service.MotionRuleStoreTest do
     policy
   end
 
-  defp sample(id, longitude, event_at) do
+  defp sample(id, longitude, event_at, counter \\ nil) do
     capture = observation(%{id: "capture-#{id}", observed_at: event_at})
+    parents = counter_evidence(capture, counter)
+    sequence_ids = Enum.map(parents, & &1.id)
 
     {:ok, evidence} =
       Evidence.new(%{
@@ -178,6 +213,43 @@ defmodule Wotex.Tracker.Service.MotionRuleStoreTest do
           "raw" => %{}
         },
         source_observation_ids: [capture.id],
+        evidence_ids: sequence_ids,
+        profile: {"position", "1"},
+        decoder: {"position", "1"},
+        confidence: :exact,
+        reasons: ["fixture"],
+        association_id: nil
+      })
+
+    {:ok, bundle} = EvidenceBundle.new([capture], parents ++ [evidence])
+    {:ok, position} = Position.new(evidence.id, bundle)
+    {:ok, sample} = PositionSample.new(position, bundle, List.first(sequence_ids))
+    sample
+  end
+
+  defp commit_sample(store, policy, previous, sample, at) do
+    assert {:ok, result} = MotionTransition.evaluate(previous, sample, policy, :live, at)
+    assert {:ok, transition} = RuleTransition.new("workshop", previous, result)
+    assert {:ok, %{"event_disposition" => "none"}} = Store.commit_rule(store, transition)
+    result
+  end
+
+  defp counter_evidence(_capture, nil), do: []
+
+  defp counter_evidence(capture, value) do
+    {:ok, counter} =
+      Evidence.new(%{
+        id: "counter-#{capture.id}",
+        kind: :transport,
+        claim: %{
+          "schema" => "wtr.sequence.v1",
+          "scope_id" => "tracker",
+          "session_id" => "session",
+          "value" => value,
+          "modulus" => 4_294_967_296,
+          "receiver_observation_id" => capture.id
+        },
+        source_observation_ids: [capture.id],
         evidence_ids: [],
         profile: {"position", "1"},
         decoder: {"position", "1"},
@@ -186,10 +258,7 @@ defmodule Wotex.Tracker.Service.MotionRuleStoreTest do
         association_id: nil
       })
 
-    {:ok, bundle} = EvidenceBundle.new([capture], [evidence])
-    {:ok, position} = Position.new(evidence.id, bundle)
-    {:ok, sample} = PositionSample.new(position, bundle)
-    sample
+    [counter]
   end
 
   defp now, do: 1_700_000_000_000
