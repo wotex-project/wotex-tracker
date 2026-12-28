@@ -36,7 +36,7 @@ defmodule WotexTrackerMobile.MixProject do
       {:mob_dev, "== 0.7.25", only: :dev, runtime: false},
       {:mob_notify, "== 0.2.1"},
       {:bandit, "== 1.16.0"},
-      {:mint, "== 1.12.1"},
+      {:mint, "== 1.12.2"},
       {:phoenix, "== 1.8.19"},
       {:phoenix_live_view, "== 1.2.18"},
       {:phoenix_pubsub, "== 2.4.1"},

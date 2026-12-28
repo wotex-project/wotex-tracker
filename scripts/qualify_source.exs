@@ -70,8 +70,9 @@ defmodule Wotex.Tracker.SourceQualifier do
   # Upstream source gates use its canonical formatter/analyser toolchain.
   # The isolated archive consumers below still prove both Tracker runtimes.
   @source_lane {"1.20.2-otp-29", "29.0.4"}
-  @base_packages ~w(jason-1.4.5 ex_json_schema-0.11.5 decimal-3.2.1)
-  @service_packages ~w(exqlite-0.42.0 db_connection-2.10.3 telemetry-1.4.2 elixir_make-0.10.0 cc_precompiler-0.1.11 bandit-1.16.0 plug-1.21.0 thousand_island-1.6.0 hpax-1.1.1 mime-2.0.7 plug_crypto-2.2.1 websock-0.5.3 mint-1.12.1)
+  @minimum_dependencies [jason: "1.4.5", ex_json_schema: "0.11.5", decimal: "3.2.1"]
+  @base_packages Enum.map(@minimum_dependencies, fn {app, version} -> "#{app}-#{version}" end)
+  @service_packages ~w(exqlite-0.42.0 db_connection-2.10.3 telemetry-1.4.2 elixir_make-0.10.0 cc_precompiler-0.1.11 bandit-1.16.0 plug-1.21.0 thousand_island-1.6.0 hpax-1.1.1 mime-2.0.7 plug_crypto-2.2.1 websock-0.5.3 mint-1.12.2)
   @archive_byte_limit 128 * 1024 * 1024
   @decoded_byte_limit 256 * 1024 * 1024
   @member_byte_limit 16 * 1024 * 1024
@@ -327,28 +328,26 @@ defmodule Wotex.Tracker.SourceQualifier do
     IO.puts(String.trim(output))
   end
 
+  @doc false
+  def consumer_dependencies(app, "minimum"), do: [{app, "~> 0.1.0"} | @minimum_dependencies]
+  def consumer_dependencies(app, mode) when mode in ["fresh", "locked"], do: [{app, "~> 0.1.0"}]
+
   defp write_consumer(directory, mode, service?, ui?) do
     dependency =
       cond do
-        ui? -> "wotex_tracker_ui"
-        service? -> "wotex_tracker_service"
-        true -> "wotex_tracker"
+        ui? -> :wotex_tracker_ui
+        service? -> :wotex_tracker_service
+        true -> :wotex_tracker
       end
 
-    dependencies =
-      if mode == "minimum" do
-        ~s([{:#{dependency}, "~> 0.1.0"}, {:jason, "1.4.5"}, ) <>
-          ~s({:ex_json_schema, "0.11.5"}, {:decimal, "3.2.0"}])
-      else
-        ~s([{:#{dependency}, "~> 0.1.0"}])
-      end
+    dependencies = consumer_dependencies(dependency, mode)
 
     File.write!(
       Path.join(directory, "mix.exs"),
       """
       defmodule ArchiveConsumer.MixProject do
         use Mix.Project
-        def project, do: [app: :archive_consumer, version: "0.0.0", elixir: "~> 1.18", deps: #{dependencies}]
+        def project, do: [app: :archive_consumer, version: "0.0.0", elixir: "~> 1.18", deps: #{inspect(dependencies)}]
         def application, do: []
       end
       """

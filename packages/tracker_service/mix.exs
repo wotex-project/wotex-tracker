@@ -36,7 +36,7 @@ defmodule WotexTrackerService.MixProject do
       {:bandit, "== 1.16.0"},
       {:thousand_island, "== 1.6.0"},
       {:plug, "== 1.21.0"},
-      {:mint, "== 1.12.1"},
+      {:mint, "== 1.12.2"},
       {:exqlite, "== 0.42.0"},
       {:db_connection, "== 2.10.3"},
       {:telemetry, "== 1.4.2"},

@@ -2,7 +2,7 @@ defmodule Wotex.Tracker.CIWorkflowTest do
   use ExUnit.Case, async: true
 
   @workflow Path.expand("../.github/workflows/ci.yml", __DIR__) |> File.read!()
-  @monorepo_revision "ff614cff77b88f56d3b48b22b052042baa7ce7d9"
+  @monorepo_revision "926af674acd2101bf428b360afd4b85992c9d6a1"
 
   test "CI checks out one exact WoTEx monorepo cohort per job" do
     assert occurrences(@workflow, "repository: wotex-project/wotex\n") == 2

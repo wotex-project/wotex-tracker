@@ -29,6 +29,21 @@ defmodule Wotex.Tracker.SourceQualifierTest do
     {:ok, workspace: workspace, destination: destination}
   end
 
+  test "the minimum consumer starts at the supported Decimal version" do
+    project = Mix.Project.config()[:deps]
+    {:decimal, requirement} = List.keyfind(project, :decimal, 0)
+    minimum = SourceQualifier.consumer_dependencies(:wotex_tracker, "minimum")
+
+    refute Version.match?("3.2.0", requirement)
+    assert minimum[:decimal] == "3.2.1"
+    assert Version.match?(minimum[:decimal], requirement)
+
+    for mode <- ["fresh", "locked"] do
+      assert SourceQualifier.consumer_dependencies(:wotex_tracker, mode) ==
+               [wotex_tracker: "~> 0.1.0"]
+    end
+  end
+
   test "qualification children cannot inherit host composition" do
     environment = %{
       "HOME" => "/private/home",

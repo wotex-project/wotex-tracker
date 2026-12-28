@@ -32,7 +32,7 @@ defmodule WotexTrackerUI.MixProject do
       {:phoenix_html, "== 4.4.0"},
       {:phoenix_assets, "== 1.1.1"},
       {:jason, "== 1.4.5"},
-      {:mint, "== 1.12.1"},
+      {:mint, "== 1.12.2"},
       {:lazy_html, "~> 0.1.13", only: :test},
       {:stream_data, "~> 1.4.0", only: :test},
       {:excoveralls, "~> 0.18.5", only: :test},

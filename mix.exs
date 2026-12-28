@@ -75,7 +75,7 @@ defmodule WotexTracker.MixProject do
       wotex(),
       # Keep fresh and minimum consumers above Decimal's allocation fix.
       {:ex_json_schema, "~> 0.11.5"},
-      {:decimal, "~> 3.2.0"},
+      {:decimal, "~> 3.2.1"},
       {:stream_data, "~> 1.4.0", only: :test},
       {:excoveralls, "~> 0.18.5", only: :test},
       {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false},

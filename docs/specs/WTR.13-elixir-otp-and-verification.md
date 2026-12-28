@@ -228,7 +228,10 @@ threshold, add a hiding suppression, or change constraints just to pass.
 Build and inspect the actual Hex archive, including required models, notices
 and documentation while excluding secrets, local evidence workspaces and build
 state. In isolated consumers test locked, freshly resolved and selected compatible
-minimum dependency sets with unchanged repository locks. Test optional integrations
+minimum dependency sets with unchanged repository locks. The minimum
+consumer and the local registry must use the same selected versions.
+Decimal starts at 3.2.1 in the package requirement and in that consumer.
+Test optional integrations
 both absent and explicitly present, including production compilation without
 development path switches. Record unsatisfied releases or incompatible combinations
 honestly; no resolver override counts as compatibility. Build is not publication.

@@ -70,9 +70,27 @@ ingress gate remains blocked on a separately owned public scanner contract and
 physical qualification. This focused source observation is not a promoted
 Tracker dependency cohort or published-package compatibility result.
 
-## Current development dependency cohort — 2026-10-25
+## Current development dependency cohort — 2026-12-28
 
-Tracker's CI source pin and local path-dependency verification now select the
+The two CI jobs that build against WoTEx select
+[`926af674acd2101bf428b360afd4b85992c9d6a1`](https://github.com/wotex-project/wotex/tree/926af674acd2101bf428b360afd4b85992c9d6a1/packages).
+This was the remote main revision at the time of the check. The upstream
+source gate rejected the October lock for
+[Decimal 3.2.0](https://cna.erlef.org/cves/CVE-2026-137152.html) and
+[yaml_elixir 2.12.2](https://cna.erlef.org/cves/CVE-2026-140436.html).
+The new revision uses 3.2.1 and 2.13.0 respectively. Tracker also pins
+[Mint 1.12.2](https://github.com/elixir-mint/mint/security/advisories/GHSA-342q-p7p7-qqcm)
+where it requires that client. The package requirement excludes Decimal
+3.2.0 even if a consumer already has that version locked. The local
+registry and the minimum consumer both use Decimal 3.2.1.
+
+The counter job compiles just the comparison and its laws. It uses
+[Sequent at ffb4dbf](https://github.com/futhr/sequent/tree/ffb4dbf6dd3db627fe24b10d736e457da47b4e8c)
+and [Z3](https://github.com/Z3Prover/z3). Neither ships in the application.
+
+## Previous development dependency cohort — 2026-10-25
+
+Tracker's October CI and local path-dependency checks used the
 clean WoTEx monorepo revision
 [`ff614cff77b88f56d3b48b22b052042baa7ce7d9`](https://github.com/wotex-project/wotex/tree/ff614cff77b88f56d3b48b22b052042baa7ce7d9/packages).
 The local checkout and the remote default-branch HEAD agreed during this check.

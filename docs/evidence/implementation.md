@@ -6849,3 +6849,51 @@ checks. The stack language check passed in the checkout. The Hex audit
 reported advisories in the existing dependencies, so the complete package
 gate remains open. This review used synthetic records. It did not exercise
 a physical tracker, Pi display, iPhone, carrier or distribution build.
+
+## Sequence counters and dependency refresh — 2026-12-28
+
+The root checks passed on Elixir 1.18.4 with OTP 27.3.4.15 and Elixir
+1.20.4 with OTP 29.1.2 against WoTEx `926af674acd2101bf428b360afd4b85992c9d6a1`.
+Each ran 250 cases with 95.1% line coverage. The public classifier handled
+all 328 ordered pairs of unequal values for moduli 3 through 10 and 20
+cases near wrap and half turns at the two largest supported moduli.
+
+On OTP 29, `mix verify` proved all three laws. Ethos accepted two certificate
+checks. Treating a tie as older refuted two laws, including the comparison
+of 0 and 2 modulo 4. Z3 4.13.3 on Linux and 5.5.0 on macOS each ruled out
+four arithmetic counterexamples and confirmed that accepting ties allows
+both directions.
+
+The previous and current counter functions agreed on 707,283 inputs. These
+covered every pair for moduli 3 through 128 plus 24 large-counter cases.
+After two warmups, eleven alternating batches on an Apple M5 Pro took a
+median of 9.79 ms before and 5.52 ms after. This times the comparison
+alone, excluding sample validation and storage.
+
+The service and UI gates passed with 95.1% coverage each. The service ran
+two properties and 431 tests with two exclusions. Both container checks
+passed separately. The simulated peer sent ten reports and the service
+retained nine points across two segments, including a restart. The UI ran
+252 tests. All 21 frontend tests passed and the rebuild left the checked-in
+assets unchanged.
+
+A separate store regression supplied sequence evidence to the live motion
+rule. A half turn and an older report updated the last reception without
+advancing the stored position. After restart the longest admissible forward
+step crossed zero and committed the new head. The test supplies sequence
+evidence directly. The TCP simulator does not establish that a device
+exports this counter.
+
+Host tests passed with the UI enabled (48) and disabled (33), on mobile (96) and
+under the Nerves host target with and without the UI (56 and 52). The
+QEMU and Raspberry Pi 5 targets resolved their locked dependencies and
+passed Hex audit with and without the UI. No firmware was built or booted.
+
+The separate service archive check stopped at the pinned upstream
+`wotex_binding_http` gate. Dialyzer reported an unmatched return in the
+test client's `subscribe/4`. Fixing that helper requires a new WoTEx
+revision. The path-dependency results do not qualify the archive.
+
+This run used synthetic records and a local TCP peer. Physical trackers,
+carrier delivery, provider accounts and distribution still need their own
+qualification.
