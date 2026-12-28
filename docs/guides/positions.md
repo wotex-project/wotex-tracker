@@ -212,6 +212,19 @@ these decisions but does not buffer, mutate state, emit an event or dispatch an
 Action. Stateful rules must use this ordering decision and define their stable
 event identity before committing transitions.
 
+### How the counter comparison is checked
+
+For two different counters on the same ring, the forward and backward
+distances add up to the modulus. With a modulus of 16, moving from 14 to 1
+takes three steps forward and thirteen back. Moving from 14 to 6 takes eight
+either way. Treating that tie as an advance would let each sample supersede
+the other.
+
+Run `mix verify` to check the Elixir comparison against both distances for
+every admitted modulus from 3 through 2³². A separate Z3 check compares the
+single wrap correction with Euclidean remainder for arbitrary integer moduli
+of at least 3. It also checks that accepting ties permits a move both ways.
+
 ## Bounded route replay
 
 `RouteReplay` admits a content-identified policy with an exact sample-page bound,

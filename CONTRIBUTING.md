@@ -31,3 +31,13 @@ Keep the root library inert. Configuration and time are explicit inputs; hosts
 own resources. Add independent protocol expectations and regression tests.
 One logical spec milestone per local commit. Do not change repository visibility.
 Publishing, pushing, workflows and device flashing are separate operations.
+
+## Verify counter direction
+
+Install Z3 on the executable path and run `mix verify` at the root on Elixir
+1.20 with OTP 29. This separate Mix profile fetches the pinned Sequent revision
+and sets up cvc5 and Ethos. It needs no sibling checkout. A change to the set
+of laws requires a review of the claims digest in `mix.exs`.
+
+Keep the public ordering tests alongside the proof. Only the public path checks
+sample identity, admission, session changes and the resulting action.

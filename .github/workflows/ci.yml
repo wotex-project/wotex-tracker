@@ -163,3 +163,21 @@ jobs:
       - name: Verify container tracker scenario
         if: matrix.profile == 'service'
         run: mix test test/container_simulator_test.exs --include container
+
+  counter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MIX_ENV: verify
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          elixir-version: "1.20.4-otp-29"
+          otp-version: "29.1.2"
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends z3
+      - run: mix format --check-formatted check.exs 'lib/*.ex'
+        working-directory: verification/counter
+      - run: mix verify

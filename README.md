@@ -106,6 +106,12 @@ No tracker hardware is needed for development: the
 TCP packets to an isolated service, verifies live state/history/restart behavior,
 and can drive the normal browser application with a finite live route.
 
+For a counter that rolls over, the shorter direction wins. An exact half
+turn stays ambiguous. Run `mix verify` with Z3 installed to check this rule
+on the production comparison. The [ordering guide](docs/guides/positions.md#how-the-counter-comparison-is-checked)
+explains the arithmetic and the [contribution guide](CONTRIBUTING.md#verify-counter-direction)
+lists the prerequisites.
+
 The 2026-10-25 quality-gate refresh passed both declared core runtimes, every
 service/UI/host CI profile, frontend type/tests/build and the explicit container
 scenario. Every coverage-gated project remains above 95%. The

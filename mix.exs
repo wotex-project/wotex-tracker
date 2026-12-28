@@ -6,7 +6,38 @@ defmodule WotexTracker.MixProject do
     docs/plans docs/provenance docs/security docs/specs
   )
 
-  def project do
+  def project, do: project(Mix.env())
+
+  defp project(:verify) do
+    claims = "6059f1dd9142993b6979799da77a2f3a326e0731b43ef120b750c959998a233b"
+
+    [
+      app: :wotex_tracker_counter,
+      version: "0.1.0",
+      elixir: "~> 1.18",
+      lockfile: "verification/counter/mix.lock",
+      deps_path: "verification/counter/deps",
+      elixirc_paths: [
+        "lib/wotex/tracker/position_order/counter.ex",
+        "verification/counter/lib"
+      ],
+      deps: [
+        {:sequent,
+         github: "futhr/sequent", ref: "ffb4dbf6dd3db627fe24b10d736e457da47b4e8c", runtime: false}
+      ],
+      aliases: [
+        verify: [
+          "deps.get --check-locked",
+          "compile --warnings-as-errors",
+          "sequent.setup",
+          "sequent --all --strict --fresh --jobs 1 --expect-claims #{claims}",
+          "cmd elixir verification/counter/check.exs"
+        ]
+      ]
+    ]
+  end
+
+  defp project(_) do
     [
       app: :wotex_tracker,
       version: "0.1.0",
@@ -32,7 +63,7 @@ defmodule WotexTracker.MixProject do
     ]
   end
 
-  def cli, do: [preferred_envs: [check: :test, coveralls: :test]]
+  def cli, do: [preferred_envs: [check: :test, coveralls: :test, verify: :verify]]
 
   def application, do: [extra_applications: [:crypto]]
 
