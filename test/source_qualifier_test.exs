@@ -11,7 +11,7 @@ end
 defmodule Wotex.Tracker.SourceQualifierTest do
   use ExUnit.Case, async: true
 
-  alias Wotex.Tracker.SourceQualifier
+  alias Wotex.Tracker.{SourceQualifier, StaticServer}
 
   setup do
     directory =
@@ -42,6 +42,73 @@ defmodule Wotex.Tracker.SourceQualifierTest do
       assert SourceQualifier.consumer_dependencies(:wotex_tracker, mode) ==
                [wotex_tracker: "~> 0.1.0"]
     end
+  end
+
+  test "the registry accepts the next request after a failed accept", context do
+    File.write!(Path.join(context.workspace, "versions"), "available")
+    owner = self()
+
+    accept = fn socket ->
+      send(owner, {:accept, self()})
+
+      receive do
+        :proceed -> :gen_tcp.accept(socket)
+        {:error, _} = error -> error
+      end
+    end
+
+    {:ok, server, port} = StaticServer.start_link(context.workspace, 0, accept)
+    on_exit(fn -> Process.exit(server, :shutdown) end)
+    ref = Process.monitor(server)
+
+    for reason <- [:einval, :econnaborted] do
+      assert_receive {:accept, ^server}
+      send(server, {:error, reason})
+    end
+
+    assert_receive {:accept, ^server}
+    send(server, :proceed)
+    {:ok, socket} = :gen_tcp.connect({127, 0, 0, 1}, port, [:binary, active: false], 1_000)
+    :ok = :gen_tcp.send(socket, "GET /versions HTTP/1.1\r\nHost: localhost\r\n\r\n")
+
+    expected =
+      "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\n" <>
+        "Content-Length: 9\r\nConnection: close\r\n\r\navailable"
+
+    assert {:ok, ^expected} = :gen_tcp.recv(socket, byte_size(expected), 1_000)
+    :ok = :gen_tcp.close(socket)
+
+    assert_receive {:accept, ^server}
+    send(server, {:error, :eintr})
+    assert_receive {:accept, ^server}
+    send(server, {:error, :closed})
+    assert_receive {:DOWN, ^ref, :process, ^server, :normal}
+  end
+
+  test "the registry stops after two unsuccessful retries", context do
+    owner = self()
+
+    accept = fn _socket ->
+      send(owner, {:accept, self()})
+
+      receive do
+        :proceed -> :ok
+      end
+
+      {:error, :einval}
+    end
+
+    {:ok, server, _} = StaticServer.start_link(context.workspace, 0, accept)
+    on_exit(fn -> Process.exit(server, :shutdown) end)
+    ref = Process.monitor(server)
+
+    for _ <- 1..3 do
+      assert_receive {:accept, ^server}
+      send(server, :proceed)
+    end
+
+    assert_receive {:DOWN, ^ref, :process, ^server, {:accept_failed, :einval}}, 1_000
+    refute_received {:accept, ^server}
   end
 
   test "qualification children cannot inherit host composition" do

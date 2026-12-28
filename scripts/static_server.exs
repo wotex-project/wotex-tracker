@@ -1,13 +1,16 @@
 defmodule Wotex.Tracker.StaticServer do
   @moduledoc false
 
-  def start_link(root, port \\ 0) do
+  @accept_retries 2
+
+  def start_link(root, port \\ 0, accept_socket \\ &:gen_tcp.accept/1) do
     root = Path.expand(root)
 
     {:ok, listener} =
       :gen_tcp.listen(port, [
         :binary,
         active: false,
+        backlog: 64,
         reuseaddr: true,
         ip: {127, 0, 0, 1},
         packet: :raw
@@ -18,7 +21,7 @@ defmodule Wotex.Tracker.StaticServer do
     pid =
       spawn(fn ->
         receive do
-          {:listen, socket} -> accept(socket, root)
+          {:listen, socket} -> accept(socket, root, accept_socket, @accept_retries)
         end
       end)
 
@@ -27,14 +30,23 @@ defmodule Wotex.Tracker.StaticServer do
     {:ok, pid, actual_port}
   end
 
-  defp accept(listener, root) do
-    case :gen_tcp.accept(listener) do
+  defp accept(listener, root, accept_socket, retries) do
+    case accept_socket.(listener) do
       {:ok, socket} ->
         spawn(fn -> serve(socket, root) end)
-        accept(listener, root)
+        accept(listener, root, accept_socket, @accept_retries)
 
       {:error, :closed} ->
         :ok
+
+      # Parallel Hex downloads have also returned :einval on macOS.
+      # A permanently invalid listener must not spin.
+      {:error, reason} when reason in [:einval, :econnaborted, :eintr] and retries > 0 ->
+        Process.sleep(10)
+        accept(listener, root, accept_socket, retries - 1)
+
+      {:error, reason} ->
+        exit({:accept_failed, reason})
     end
   end
 

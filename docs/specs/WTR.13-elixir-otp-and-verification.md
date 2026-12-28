@@ -231,8 +231,13 @@ state. In isolated consumers test locked, freshly resolved and selected compatib
 minimum dependency sets with unchanged repository locks. The minimum
 consumer and the local registry must use the same selected versions.
 Decimal starts at 3.2.1 in the package requirement and in that consumer.
-Test optional integrations
-both absent and explicitly present, including production compilation without
+The loopback registry retries an interrupted or aborted accept and the
+occasional invalid-argument result observed during parallel Hex downloads.
+Two retries are allowed per connection. Closing the listener is final.
+Persistent errors must stop the registry and fail the run.
+
+Test optional integrations both absent and explicitly present, including
+production compilation without
 development path switches. Record unsatisfied releases or incompatible combinations
 honestly; no resolver override counts as compatibility. Build is not publication.
 All consumer orchestration and contract generation obey the repository language
