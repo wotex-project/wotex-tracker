@@ -8,6 +8,7 @@ defmodule Wotex.Tracker.PositionOrder do
   """
 
   alias Wotex.Tracker.{Admission, Error, Limits, PositionSample}
+  alias Wotex.Tracker.PositionOrder.Counter
 
   @fields ~w(revision event_time future_skew_ms late_window_ms sequence)a
   @serialized_fields ~w(schema algorithm revision event_time future_skew_ms late_window_ms sequence identity)
@@ -280,22 +281,8 @@ defmodule Wotex.Tracker.PositionOrder do
       current["modulus"] != previous["modulus"] ->
         "modulus_changed"
 
-      current["value"] == previous["value"] ->
-        "sequence_conflict"
-
       true ->
-        modular_relation(current["value"], previous["value"], current["modulus"])
-    end
-  end
-
-  defp modular_relation(current, previous, modulus) do
-    delta = Integer.mod(current - previous, modulus)
-
-    cond do
-      delta * 2 == modulus -> "sequence_ambiguous"
-      delta * 2 < modulus and current < previous -> "sequence_wrapped"
-      delta * 2 < modulus -> "sequence_advanced"
-      true -> "sequence_older"
+        Counter.compare(current["value"], previous["value"], current["modulus"])
     end
   end
 

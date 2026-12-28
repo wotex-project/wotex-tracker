@@ -190,6 +190,29 @@ defmodule Wotex.Tracker.PositionOrderTest do
     end
   end
 
+  test "the largest counters preserve the one-step boundary on both sides of a half turn" do
+    required = policy(%{sequence: :required})
+
+    for modulus <- [4_294_967_295, 4_294_967_296],
+        previous <- [0, modulus - 1],
+        delta <- [1, div(modulus, 2) - 1, div(modulus, 2), div(modulus, 2) + 1, modulus - 1] do
+      current = Integer.mod(previous + delta, modulus)
+      older = sample("previous", 1_000, 1_000, sequence: sequence(previous, modulus: modulus))
+      newer = sample("current", 1_001, 1_001, sequence: sequence(current, modulus: modulus))
+      assert {:ok, result} = PositionOrder.evaluate(newer, older, required, 1_001)
+
+      expected =
+        cond do
+          delta == modulus - delta -> {"unknown", "sequence_ambiguous"}
+          delta > modulus - delta -> {"unknown", "sequence_older"}
+          current < previous -> {"accepted", "sequence_wrapped"}
+          true -> {"accepted", "sequence_advanced"}
+        end
+
+      assert {result["status"], result["sequence_relation"]} == expected
+    end
+  end
+
   test "sequence policy makes omission and use deliberate" do
     unsequenced = sample("plain", 1_000, 1_000)
     sequenced = sample("sequenced", 1_000, 1_000, sequence: sequence(1))

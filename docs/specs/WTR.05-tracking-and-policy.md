@@ -123,6 +123,18 @@ Late/offline observations may update history without necessarily generating a pr
 
 Before implementing stateful policy, specify deterministic ordering/tie behavior, a bounded late-arrival window, sequence wrap/reset and reconnect scope, and the event idempotency key. Measurement deduplication must not discard distinct reception provenance or treat matching sequence numbers from different devices as one measurement. Apply deduplication, canonical state changes and resulting event intent in the same host transaction. Replay and live evaluation have explicit modes; historical reprocessing does not dispatch physical Actions. WTR.06 defines admission and publication outcomes.
 
+For distinct samples in the same scope and session, compare counter values
+only when the modulus is unchanged. For a modulus m from 3 through 2³²,
+each value lies in 0 through m − 1. Equal values conflict. For unequal
+values the shorter distance around the counter determines direction.
+Equal distances give an ambiguous result in both directions. A forward
+step that crosses zero is a wrap. An older or ambiguous counter cannot
+advance the live head. An odd modulus has no exact half turn.
+
+Check the arithmetic against modular subtraction, exercise both directions
+through the public classifier, and include the largest admitted odd and
+even moduli. A comparison that treats a half turn as forward must fail.
+
 Acceptance MUST include movement fluctuations, threshold equality, first fix,
 missing accuracy, valid zero coordinates, repeated timestamps, out-of-order fixes,
 clock jumps, long gaps, fence edits, boundary/antimeridian cases and sequence
