@@ -112,6 +112,31 @@ explicit bounded host policy. Enrollment, reassociation, protection/arming,
 provisioning, access, external sharing/disclosure, retention/deletion and hardware
 state use their exact native human review. A chat confirmation cannot replace it.
 
+### C10 help for a missing update
+
+From P06 or the stale report, ask “Why has my tracker stopped updating?”
+Use the same read-only steps on the browser, Pi and phone. Show the age of
+the last authorized report and the difference between no recent contact
+and contact without a fix. Offer one check from the matching device guide.
+If the cause is unknown, say so. Keep the checklist available without a
+provider. The assistant must never wake a tracker, disarm it, extend a grant
+or infer that someone is safe.
+
+Offer a person at any step. Preview a summary of the release, device family,
+failure class and checks tried. Omit coordinates, routes, times, identifiers,
+presence, contact details and chat history. Sharing reports under C11 is a
+separate decision. The customer may copy the summary for the published
+contact. Without an approved recipient and service, nothing is sent.
+
+For integrated help, require a current recipient grant and explicit approval
+of the exact preview. Recover a lost receipt by the original submission
+reference before retrying. Recheck requester scope on every status or reply,
+including after host reconnect or ownership transfer. Staff take over the
+thread on handoff. Show waiting, reply and proposed fix separately. Ask
+whether updates resumed and return a failed fix to the same request.
+Only confirmed fixes count. Review repeated failures by guide step without
+retaining a movement record.
+
 ## Public contracts, context and tools
 
 Reuse Refpath's public conversation (CV.01), invocation/context/work
@@ -247,3 +272,7 @@ packages. At minimum, execute the following cases; all are new open acceptance:
 10. Real qualified Refpath/model, hardware, carrier, Pi and signed iPhone evidence
     remains separate from local peers; anti-abuse and distribution gates cannot
     pass through a synthetic demonstration or optional private integration.
+11. On each P06 surface, compare missing contact with a current report lacking
+    a fix. A provider outage leaves the checklist and contact available.
+    Drop the support receipt and reconnect. Verify one request, no location
+    in the preview, no device traffic and no private replies after transfer.
