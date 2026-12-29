@@ -128,14 +128,26 @@ presence, contact details and chat history. Sharing reports under C11 is a
 separate decision. The customer may copy the summary for the published
 contact. Without an approved recipient and service, nothing is sent.
 
-For integrated help, require a current recipient grant and explicit approval
-of the exact preview. Recover a lost receipt by the original submission
-reference before retrying. Recheck requester scope on every status or reply,
-including after host reconnect or ownership transfer. Staff take over the
-thread on handoff. Show waiting, reply and proposed fix separately. Ask
-whether updates resumed and return a failed fix to the same request.
+For integrated help, follow Refpath SP.01 §3.6. Require a current recipient
+grant and explicit approval of the exact preview. Recover a lost receipt
+using the original submission reference before retrying. Recheck access
+on every status or reply, including after reconnect or ownership transfer.
+When staff take over, stop the bot. On an authorized private surface,
+**My requests** shows the topic, time of the last support reply and
+whose turn it is. Keep report times and locations out. Open the dated
+exchange to **Reply** or answer **Are updates coming through now?**
+Return **Still no updates** to the same request. A reply is never a
+location report.
 Only confirmed fixes count. Review repeated failures by guide step without
 retaining a movement record.
+
+For C10 apply Refpath SP.01 §4.4 with test-only Sequent laws on the
+Elixir disclosure and reply decisions. Changing a coordinate must not
+change the support preview or notification. A reply is never a position
+report. Model device transfer while a reply waits and reconnect on the
+previous phone. Verify the new owner sees no old history and no delayed
+reply reaches the previous grant. Repeat with a current authorised
+request and verify one reply without device traffic.
 
 ## Public contracts, context and tools
 
@@ -276,3 +288,5 @@ packages. At minimum, execute the following cases; all are new open acceptance:
     a fix. A provider outage leaves the checklist and contact available.
     Drop the support receipt and reconnect. Verify one request, no location
     in the preview, no device traffic and no private replies after transfer.
+    Answer Still no updates on the phone and check the same request from
+    an authorized browser. Require one reply and no new report.
