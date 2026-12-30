@@ -85,7 +85,7 @@ where it requires that client. The package requirement excludes Decimal
 registry and the minimum consumer both use Decimal 3.2.1.
 
 The counter job compiles just the comparison and its laws. It uses
-[Sequent at ffb4dbf](https://github.com/futhr/sequent/tree/ffb4dbf6dd3db627fe24b10d736e457da47b4e8c)
+[Sequent 0.1.0-dev.1](https://hex.pm/packages/sequent/0.1.0-dev.1)
 and [Z3](https://github.com/Z3Prover/z3). Neither ships in the application.
 
 ## Previous development dependency cohort — 2026-10-25

@@ -35,7 +35,7 @@ Publishing, pushing, workflows and device flashing are separate operations.
 ## Verify counter direction
 
 Install Z3 on the executable path and run `mix verify` at the root on Elixir
-1.20 with OTP 29. This separate Mix profile fetches the pinned Sequent revision
+1.20 with OTP 29. This separate Mix profile fetches the locked Sequent release
 and sets up cvc5 and Ethos. It needs no sibling checkout. A change to the set
 of laws requires a review of the claims digest in `mix.exs`.
 
